@@ -189,6 +189,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .field--outlined .field__box:has(.field__label) .field__input { padding: 18px 0 4px; }
 /* поле-список: строка набора лежит глубже, рядом с плашками; обёртку ставит скрипт кита */
 .field--outlined .field__box:has(.field__label) > :not(.field__input):has(.field__input) { padding: 20px 0 4px; }
+/* набранные значения — залитые плашки */
+.field .chip {
+	--chip-height: 28px;
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+	--_line: transparent;
+}
 .field--outlined .field__box:has(.field__label) > :not(.field__input) .field__input { padding: 0; }
 .field--outlined :is(.field__input:focus, :has(.field__input:focus)) ~ .field__label,
 .field--outlined .field__input:not(:placeholder-shown) ~ .field__label,
