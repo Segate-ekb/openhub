@@ -565,3 +565,12 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .versions__install { min-width: 280px; }
 .table__value > details { padding-block: var(--kit-space-2); }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
+
+/* --- трек пакет: карточка и версии в настройках пакета --- */
+/* «Сохранить» — слева, под полями; полоса — цвета панели, а не страницы */
+.hub-package-card .form__actions {
+	--form-actions-color: var(--hub-card);
+	justify-content: flex-start;
+}
+/* номер версии — заглавие строки: моноширинный, но без подложки кода */
+.hub-version-name { padding: 0; background: none; }
