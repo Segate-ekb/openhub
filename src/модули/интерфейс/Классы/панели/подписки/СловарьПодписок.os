@@ -24,7 +24,7 @@
 		"Страница устарела: ничего не изменено. Обновите её и повторите действие.");
 	Словарь.Добавить("subscriptions.button.edit", "Изменить");
 	Словарь.Добавить("subscriptions.button.recipients", "Получатели");
-	Словарь.Добавить("subscriptions.menu", "Действия с подпиской «%1»");
+	Словарь.Добавить("subscriptions.entry.menu", "Действия с подпиской «%1»");
 	Словарь.Добавить("subscriptions.toggle.label", "Подписка «%1» включена");
 	Словарь.Добавить("subscriptions.fact.events", "события");
 	Словарь.Добавить("subscriptions.fact.recipients", "получатели");
