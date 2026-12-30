@@ -578,6 +578,12 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	.hub-sub { grid-template-columns: minmax(0, 1fr); }
 	.hub-sub > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
 }
+/* способы доставки в окне шириной с телефон: длинная подпись переносится, а не обрывается */
+@media (max-width: 599px) {
+	.segments:has(> .segments__row > [data-sub-channel]) { --segments-height: 48px; }
+	.segment[data-sub-channel] { padding-inline: 8px; }
+	.segment[data-sub-channel] > .segment__label { white-space: normal; text-align: center; }
+}
 /* отметка получателя: чип, крестик которого — отправка формы */
 .hub-chip {
 	display: inline-flex; flex-flow: row nowrap; align-items: center; gap: var(--kit-space-1);
