@@ -21,6 +21,8 @@
 	Задать("dialog.close", Тексты.Текст("window.close"));
 	Задать("form.save", Тексты.Текст("toggle.save"));
 
+	Задать("form.unsaved", Тексты.Текст("form.actions.unsaved"));
+
 	// отказы проверки: их говорит под полем скрипт кита
 	Задать("form.error.required", Тексты.Текст("form.error.required"));
 	Задать("form.error.number", Тексты.Текст("form.error.number"));
