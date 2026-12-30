@@ -159,7 +159,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .btn:not(.btn--text) { --btn-padding: 20px; }
 .btn--small { --btn-height: 28px; }
 .btn--small:not(.btn--text) { --btn-padding: 16px; }
-.icon-btn { --icon-btn-size: 36px; }
+.icon-btn { --icon-btn-size: 32px; --icon-btn-icon: 20px; }
+:is(.hub-header, .hubmenu) .icon-btn { --icon-btn-size: 36px; --icon-btn-icon: 24px; }
 .field {
 	--field-height: 44px;
 	--field-shape: var(--md-sys-shape-corner-small);
