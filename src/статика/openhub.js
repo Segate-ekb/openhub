@@ -355,10 +355,30 @@
 })();
 
 /* --- Формы и окна ----------------------------------------------------------------------
+ * Подтверждение с вводом имени: кнопка [data-echo-ok] выключена, пока поле [data-echo] той же формы не
+ * совпало с образцом (его судит pattern поля). Закрытое окно введённое забывает.
  * Удача ([data-notice], role=status), пришедшая без перезагрузки, — снекбаром: правят и внизу длинного
  * списка, где верха страницы не видно. Отказ и всё, что было на странице сразу, стоит на месте. */
 (function () {
 	'use strict';
+
+	function запереть(эхо) {
+		var кнопка = эхо.form && эхо.form.querySelector('[data-echo-ok]');
+		if (кнопка) { кнопка.disabled = !эхо.validity.valid; }
+	}
+
+	function запереться() { document.querySelectorAll('[data-echo]').forEach(запереть); }
+
+	document.addEventListener('input', function (событие) {
+		if (событие.target.matches('[data-echo]')) { запереть(событие.target); }
+	});
+	document.addEventListener('close', function (событие) {
+		var эхо = событие.target.querySelector && событие.target.querySelector('[data-echo]');
+		if (эхо) { эхо.value = ''; запереть(эхо); }
+	}, true);
+	document.addEventListener('kit:update', запереться);
+	window.addEventListener('pageshow', запереться); // «Назад» возвращает введённое
+	запереться();
 
 	var прежние = new WeakSet();
 
