@@ -368,6 +368,16 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hub-window--wide { --dialog-width: 640px; }
 .hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
 
+/* Во весь экран на телефоне (мастер, получатели): поверхность, заголовок и крестик — как у
+   окна посередине, кнопки — сразу под полями. */
+@media (max-width: 599.98px) {
+	.hub-window.dialog--fullscreen { background: var(--md-sys-color-surface-container-high); }
+	.hub-window .dialog__header { flex-direction: column; align-items: stretch; min-height: 0; }
+	.hub-window .dialog__headline { font: var(--md-sys-typescale-headline-small); }
+	.hub-window.dialog--fullscreen .dialog__body { flex: 0 1 auto; }
+	.hub-window .dialog__actions { border-top: 0; }
+}
+
 /* Отбор списка: поля в ряд делят место поровну, на телефоне каждое в своей строке. */
 .hub-filter > .field { flex: 1 1 180px; }
 @media (max-width: 599px) {
