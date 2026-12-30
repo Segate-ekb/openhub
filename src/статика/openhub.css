@@ -139,3 +139,9 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .header-form {
 	width: auto;
 }
+
+/* Шапка стоит в колонке страницы: её край — край колонки, поле последней кнопке не нужно,
+   а на телефоне из-за него ряд переносился на вторую строку. */
+.container > .top-bar__actions > .btn:last-child {
+	margin-right: 0;
+}
