@@ -417,19 +417,19 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	}
 }
 
-/* «Сохранить» формы в панели — слева, под полями. Ряд, который остаётся на виду, — полосой; пояснение в
-   нём отодвигает кнопку вправо. В форме есть несохранённое — полоса подкрашена (openhub.js). */
-.panel .form__actions { justify-content: flex-start; }
+/* «Сохранить» формы в панели — слева, под полями. Ряд, который остаётся на виду, — полосой; пока в форме
+   есть несохранённое (класс ставит кит), полоса подкрашена. */
+.panel .form__actions { --form-actions-justify: flex-start; align-items: center; }
 .panel .form__actions--sticky {
 	--form-actions-color: var(--md-sys-color-surface-container);
-	align-items: center;
-	padding-inline: var(--kit-space-4);
-	border-top: 0;
-	border-radius: var(--md-sys-shape-corner-large);
+	--form-actions-border-color: transparent;
+	--form-actions-shape: var(--md-sys-shape-corner-large);
+	--form-actions-padding: var(--kit-space-4);
 }
-.form__actions--sticky > .text { margin: 0 auto 0 0; }
+/* на телефоне полоса заняла бы пятую часть экрана: там ряд стоит в конце формы */
+@media (max-width: 640px) { .form__actions--sticky { position: static; } }
 .form--dirty .form__actions--sticky { --form-actions-color: var(--md-sys-color-secondary-container); }
-.form--dirty .form__actions--sticky > .text { color: var(--md-sys-color-on-secondary-container); }
+.form--dirty .form__actions--sticky :is(.text, .form__unsaved-text) { color: var(--md-sys-color-on-secondary-container); }
 
 /* Запись реестра с действиями — источник пула, провайдер входа, подписка: формы стоят в ряду действий
    кнопками. На телефоне действия — строкой над именем: рядом имени и адресу не хватает места. */
