@@ -31,7 +31,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .brand:hover { color: var(--md-sys-color-primary); }
 
 .hub-page { padding-block: 32px 64px; }
-.hub-footer { --footer-color: transparent; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.hub-footer { --footer-color: transparent; margin-top: 64px; border-top: 1px solid var(--md-sys-color-outline-variant); }
 
 .hub-footer .footer__inner { padding-block: 20px; }
 @media (max-width: 599.98px) { .hub-page { padding-block-start: 20px; } }
@@ -41,7 +41,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .narrow-page__head > img { width: auto; height: 48px; }
 .narrow-page__head > p { max-width: 100%; color: var(--md-sys-color-on-surface-variant); text-wrap: balance; overflow-wrap: anywhere; }
 
-.hubmenu__opener { --badge-inset: 8px; }
+.hubmenu__opener { --badge-inset: 5px; }
 .hubmenu {
 	color: var(--md-sys-color-on-surface-variant);
 	border: 0;
@@ -113,7 +113,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 @media (min-width: 840px) {
 	.hub-header__narrow { display: none; }
-	.hub-header { --icon-size: 16px; }
+	.hub-header { --icon-size: 14px; }
+	.hub-header .nav__list { gap: 20px; }
+	.hub-header .nav__link { min-height: 36px; }
 
 	/* под шапкой, у правого края колонки страницы */
 	.hubmenu {
@@ -277,8 +279,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .settings__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--kit-space-3); }
 .settings__object {
 	color: var(--md-sys-color-primary);
-	font: var(--md-sys-typescale-body-large);
-	font-family: var(--md-ref-typeface-mono);
+	font: 400 .9375rem/2.25rem var(--md-ref-typeface-mono);
 }
 .settings__lead { max-width: 70ch; margin-top: var(--kit-space-2); }
 .settings__current {
@@ -292,7 +293,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .settings__layout { display: flex; align-items: flex-start; gap: var(--kit-space-6); }
 .settings__panes { flex: 1; }
 .settings__nav {
-	--icon-size: 16px;
+	--icon-size: 14px;
 	position: sticky;
 	top: calc(var(--scaffold-header-height, 0px) + var(--kit-space-4));
 	flex: 0 0 220px;
