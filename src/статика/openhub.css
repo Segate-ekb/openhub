@@ -150,6 +150,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	/* пятый шаг отступов — 20: поля панели и колонки страницы */
 	--kit-space-5: calc(20px * var(--kit-space-scale));
 
+	/* шкала шрифта прежнего хаба: основной текст 15, заголовок панели 20, заголовки чуть разрежены */
+	--md-sys-typescale-body-large: 400 .9375rem/1.375rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-title-large: 400 1.25rem/1.75rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-headline-medium-tracking: .5px;
+	--md-sys-typescale-headline-small-tracking: .5px;
+	--md-sys-typescale-title-large-tracking: .5px;
+
 	/* поверхность панели и карточки: в тёмной теме на тон выше */
 	--hub-card: light-dark(var(--md-sys-color-surface-container-low), var(--md-sys-color-surface-container));
 	--hub-ring: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
@@ -157,7 +164,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 .btn { --btn-height: 36px; --btn-icon: 14px; }
 .btn:not(.btn--text) { --btn-padding: 20px; }
-.btn--small { --btn-height: 28px; }
+.btn--small { --btn-height: 28px; font: var(--md-sys-typescale-label-medium); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
 .btn--small:not(.btn--text) { --btn-padding: 16px; }
 .icon-btn { --icon-btn-size: 32px; --icon-btn-icon: 20px; }
 :is(.hub-header, .hubmenu) .icon-btn { --icon-btn-size: 36px; --icon-btn-icon: 24px; }
@@ -174,8 +181,11 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .panel {
 	--panel-color: var(--hub-card);
 	--panel-border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
-	--panel-text-gap: var(--kit-space-3);
+	--panel-text-gap: var(--kit-space-2);
 }
+/* кегль пояснения и размер значка панели переменных не имеют */
+.panel__text { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.panel__icon { --icon-size: 20px; }
 .panel--danger { --panel-border-color: var(--md-sys-color-error); }
 .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
 
@@ -198,6 +208,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 @container table (min-width: 600px) { .table__cell { padding-block: 10px; } }
 /* имя в таблице, карточке и шапке объекта узнают по цвету; подчёркивание — под указателем */
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
+
+/* код — кеглем соседнего текста, команда и блок — 14 */
+.code { --code-size: 1em; }
+.code-block, .prose pre { --code-size: .875rem; }
+.copyable { --copyable-size: .875rem; }
+.prose h1 { font: var(--md-sys-typescale-headline-medium); }
+.prose h2 { font: var(--md-sys-typescale-title-large); }
 
 .alert { --alert-shape: var(--md-sys-shape-corner-small); --alert-padding: 12px; }
 
