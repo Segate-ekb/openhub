@@ -419,10 +419,11 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--form-actions-shape: var(--md-sys-shape-corner-large);
 	--form-actions-padding: var(--kit-space-4);
 }
-/* на телефоне полоса заняла бы пятую часть экрана: там ряд стоит в конце формы */
+/* на телефоне полоса заняла бы пятую часть экрана: там ряд стоит в конце формы, а пояснение, слово о
+   несохранённом и кнопка — каждый своей строкой */
 @media (max-width: 640px) {
 	.form__actions--sticky { position: static; }
-	.form__unsaved { margin-inline-end: 0; }
+	.form__actions-start:has(> .text) + .form__unsaved { flex: 1 0 100%; }
 }
 /* «Сохранить» у начала ряда с места не сходит: слово о несохранённом — за ним */
 .panel .form__unsaved:first-child { order: 1; margin-inline-end: 0; }
