@@ -525,3 +525,48 @@
 		кнопка.click();
 	}, true);
 })();
+
+/* --- трек кабинет: окно тега -------------------------------------------------------------
+ * Поиск по сетке значков и образец плашки: имя и значок из полей той же формы. Обработчики —
+ * на document: окно может прийти по адресу и смениться вместе со страницей. */
+(function () {
+	'use strict';
+
+	function найти(поле) {
+		var сетка = поле.closest('[data-icongrid]');
+		var искомое = поле.value.trim().toLowerCase();
+		var счёт = 0;
+		сетка.querySelectorAll('.icongrid__group').forEach(function (раздел) {
+			var видно = 0;
+			раздел.querySelectorAll('[data-icongrid-name]').forEach(function (ячейка) {
+				ячейка.hidden = искомое !== '' && ячейка.getAttribute('data-icongrid-name').indexOf(искомое) < 0;
+				if (!ячейка.hidden) { видно++; }
+			});
+			раздел.hidden = видно === 0;
+			счёт += видно;
+		});
+		сетка.querySelector('[data-icongrid-found]').textContent = искомое === '' ? ''
+			: сетка.getAttribute('data-icongrid').replace('%1', счёт);
+	}
+
+	function показать(форма) {
+		var образец = форма && форма.querySelector('[data-tag-sample]');
+		var плашка = образец && образец.querySelector('.tag');
+		if (!плашка) { return; }
+		var имя = форма.elements['имя'];
+		var выбран = форма.querySelector('.icongrid__radio:checked');
+		var значок = выбран && выбран.parentNode.querySelector('svg');
+		плашка.textContent = (имя && имя.value.trim()) || образец.getAttribute('data-tag-sample');
+		if (значок) {
+			значок = значок.cloneNode(true);
+			значок.classList.add('tag__icon');
+			плашка.prepend(значок);
+		}
+	}
+
+	['input', 'change'].forEach(function (событие) {
+		document.addEventListener(событие, function (е) {
+			if (е.target.closest('.icongrid__search')) { найти(е.target); } else { показать(е.target.form); }
+		});
+	});
+})();
