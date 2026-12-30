@@ -295,11 +295,11 @@
 
 	Свой = Акцент(Карточки, Состояние);
 	Возврат Кит.Тег("div",
-			Кит.Кнопка(Тексты.Текст("settings.hub.branding.preview.button")).Иконка("плюс").Тип("button"),
+			Кит.Кнопка(Тексты.Текст("settings.hub.branding.preview.button")).Иконка("плюс").БезОтправки(),
 			Кит.Ссылка("#" + ЯкорьОбразца(), Тексты.Текст("settings.hub.branding.preview.link")),
 			Новый Плашка(Тексты.Текст("settings.hub.branding.preview.badge"), "accent"),
 			Кит.Тег("span", Тексты.Текст("settings.hub.branding.preview.text")))
-		.Класс("brand-preview__row").Атрибут("data-mirror-color", ИмяАкцента())
+		.Класс("brand-preview__row").Атрибут("data-mirror", ИмяАкцента()).Атрибут("data-mirror-color")
 		.Атрибут("style", ?(ЗначениеЗаполнено(Свой), "--mirror-accent:" + Свой, Неопределено))
 		.Атрибут("data-brand-preview", "accent");
 

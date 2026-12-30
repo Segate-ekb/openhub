@@ -396,15 +396,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	background-color: var(--md-sys-color-surface-container-highest) !important;
 }
 
-/* ОЖИДАЕТ ПЕРЕНОСА вместе с узлом формы: класс savebar кит 1.0 не печатает. */
-/* --- панель сохранения: «есть несохранённое» ------------------------------------
-   Сама панель — компонент кита, а вот состояние «форма тронута» навешивает скрипт
-   ЭТОЙ инсталляции (openhub.js, раздел «панель сохранения»). Кит скриптов не везёт
-   и такого класса никогда не создаёт, поэтому правило состояния живёт здесь — рядом
-   с тем, кто его ставит. */
-
-.savebar--dirty { box-shadow: var(--md-sys-elevation-level3); }
-
 /* ОЖИДАЕТ ПЕРЕНОСА вместе с экраном подписок: .field__control кит 1.0 не печатает. */
 /* --- живая форма подписки: сообщение предпросмотра и итог пробы ---------------------
    Предпросмотр показывает уведомление так, как его покажет Telegram: простой текст
@@ -430,28 +421,6 @@ form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
 [data-sub-trial] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2); }
 [data-sub-trial-result] [data-sub-result="ok"] { color: var(--md-sys-color-success); }
 
-/* --- брендирование: образец шапки и слоты картинок ----------------------------------
-   Образец — узел кита, а что внутри рамки, решает хаб: мини-шапка, ряд акцента и подвал,
-   их находят по признакам data-brand-preview. Ряд акцента перекрашивает сам кит: зеркало
-   поля accent пересобирает палитру узла внутри образца. Название рядом со знаком прячется
-   вместе с выключенным тумблером — так, как его спрячет шапка; пометка «+ свой акцент» у
-   пресета — вместе с опустевшим полем акцента. */
-
-[data-brand-preview="head"], [data-brand-preview="accent"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
-[data-brand-preview="head"] { padding-bottom: var(--kit-space-3); border-bottom: 1px solid var(--md-sys-color-outline-variant); }
-[data-brand-preview="head"] > img { height: 28px; width: auto; }
-[data-brand-preview="name"] { margin-right: auto; font: var(--md-sys-typescale-title-medium); }
-[data-brand-preview="accent"] { padding: var(--kit-space-3) 0; }
-[data-brand-preview="foot"] {
-	margin: 0; padding-top: var(--kit-space-3); border-top: 1px solid var(--md-sys-color-outline-variant);
-}
-form:has(input[type="checkbox"][name="show_name"]:not(:checked)) [data-brand-preview="name"] { display: none; }
-form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent"] { display: none; }
-[data-brand-slot] {
-	display: grid; gap: var(--kit-space-2); padding: var(--kit-space-3);
-	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
-}
-
 /* ОЖИДАЕТ ПЕРЕНОСА вместе с окном тега: признак data-mirror-стиль печатал кит 0.13. */
 /* --- образец плашки тега в окне «Оформление» ----------------------------------------
    Плашку образца сервер печатает в виде выбранного стиля, а выбранный стиль кит зеркалит в её
@@ -465,36 +434,6 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .tag[data-mirror-стиль="prerelease"] { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
 .tag[data-mirror-стиль="deprecated"] { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
 .tag[data-mirror-стиль="special"] { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
-
-
-/* ОЖИДАЕТ ПЕРЕНОСА вместе с полями настроек: классов toggle, from-config, section__* в ките 1.0 нет. */
-/* --- источник значения у настройки ----------------------------------------------------
-   Поле настройки и плашку его источника сервер печатает одним узлом с признаками
-   data-setting и data-source (ПоляНастроек.Настройка). Плашка стоит справа от поля по высоте
-   его управления; колонка плашек у всех полей одной ширины, поэтому правые края полей раздела
-   совпадают. На телефоне плашка встаёт над полем. У занятого конфигурацией поля управление
-   лежит в пунктирной рамке — плашка опускается на её внутренний отступ. */
-
-[data-setting] {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) 10.5rem;
-	column-gap: var(--kit-space-3);
-	align-items: start;
-}
-[data-setting] > :last-child { justify-self: start; margin-top: 11px; }
-[data-setting]:has(.toggle) > :last-child { margin-top: 9px; }
-[data-setting]:has(> .from-config) > :last-child { margin-top: calc(var(--kit-space-4) + 11px); }
-@media (max-width: 640px) {
-	[data-setting] { grid-template-columns: minmax(0, 1fr); }
-	[data-setting] > :last-child { grid-row: 1; justify-self: end; margin: 0 0 var(--kit-space-1); }
-	[data-setting]:has(.toggle) > :last-child,
-	[data-setting]:has(> .from-config) > :last-child { margin: 0 0 var(--kit-space-1); }
-}
-
-/* Формы сброса скрыты: их шлют кнопки плашек «изменено» атрибутом form. В шапке секции-формы
-   они единственное, что лежит вне её <form>, и место действий шапке от них не нужно. */
-.section__head--actions:not(:has(> .section__actions > :not([data-setting-reset]))) { display: block; }
-.section__actions:not(:has(> :not([data-setting-reset]))) { display: none; }
 
 /* --- Формы и окна ----------------------------------------------------------------------
    Узлы общее/формы: размеры прежнего вида — переменными кита. */
@@ -574,3 +513,160 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 }
 /* номер версии — заглавие строки: моноширинный, но без подложки кода */
 .hub-version-name { padding: 0; background: none; }
+
+/* --- трек хаб-дом: поля с источником значения, ряд «Сохранить», брендирование, журнал аудита --- */
+
+/* Поле настройки и плашка его источника — один узел (ПоляНастроек.Настройка). Плашка справа, вровень
+   с управлением; колонка плашек одной ширины, поэтому правые края полей раздела совпадают.
+   На телефоне плашка встаёт над полем. */
+[data-setting] {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 10.5rem;
+	column-gap: var(--kit-space-3);
+	align-items: start;
+}
+[data-setting] > :last-child { justify-self: start; margin-top: 11px; }
+[data-setting]:has(> .fieldset) > :last-child { margin-top: 0; }
+@media (max-width: 640px) {
+	[data-setting] { grid-template-columns: minmax(0, 1fr); }
+	[data-setting] > :last-child,
+	[data-setting]:has(> .fieldset) > :last-child { grid-row: 1; justify-self: end; margin: 0 0 var(--kit-space-1); }
+}
+
+/* Ряд «Сохранить» остаётся на виду; в форме есть несохранённое — ряд подкрашен (openhub.js). */
+.panel .form__actions--sticky {
+	--form-actions-color: var(--hub-card);
+	padding-inline: var(--kit-space-4);
+	border-top: 0;
+	border-radius: var(--md-sys-shape-corner-large);
+}
+.form__actions--sticky > .text { margin: 0 auto 0 0; }
+.form--dirty .form__actions--sticky { --form-actions-color: var(--md-sys-color-secondary-container); }
+.form--dirty .form__actions--sticky > .text { color: var(--md-sys-color-on-secondary-container); }
+
+/* перечень под панелью: мелко и без отбивки */
+.hub-notes {
+	margin: 0; padding-left: var(--kit-space-5);
+	color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium);
+}
+
+/* Подробности записи журнала: строка «Подробнее» без рамки, раскрытое — под ней. */
+.hub-details > summary {
+	width: fit-content; color: var(--md-sys-color-primary); font: var(--md-sys-typescale-label-large); cursor: pointer;
+}
+.hub-details[open] > summary { margin-bottom: var(--kit-space-2); }
+
+/* Образец оформления: рамка в цветах выбранного пресета, их печатает ОбразецБренда. */
+.brand-preview {
+	display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+	gap: var(--kit-space-2) var(--kit-space-3); margin: 0;
+}
+.brand-preview__label { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); }
+.brand-preview__themes { display: none; }
+@media (scripting: enabled) { .brand-preview__themes { display: flex; } }
+.brand-preview__theme {
+	min-height: 32px; padding: 0 var(--kit-space-3); cursor: pointer;
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-small);
+	background: none; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large);
+}
+.brand-preview__theme:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.brand-preview__theme[aria-pressed="true"] {
+	border-color: transparent;
+	background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+}
+.brand-preview__frame {
+	grid-column: 1 / -1; min-width: 0; padding: var(--kit-space-4);
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
+	background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+}
+.brand-preview__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
+.brand-preview__logo { width: auto; height: 28px; }
+[data-brand-preview="head"] {
+	padding: 0 var(--kit-space-5) var(--kit-space-3); border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+[data-brand-preview="name"] { margin-right: auto; font: var(--md-sys-typescale-title-medium); }
+[data-brand-preview="accent"] { padding: var(--kit-space-3) 0; }
+[data-brand-preview="foot"] {
+	margin: 0; padding-top: var(--kit-space-3); border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+/* название без тумблера прячется, как спрячет его шапка; пометка своего акцента — с пустым полем */
+form:has(input[type="checkbox"][name="show_name"]:not(:checked)) [data-brand-preview="name"] { display: none; }
+form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent"] { display: none; }
+
+/* Свой акцент поверх пресета: порог 0,6 — светлота, где белый и чёрный текст дают равный контраст. */
+[style*="--mirror-accent:"] {
+	--md-sys-color-primary: var(--mirror-accent);
+	--md-sys-color-primary-container: color-mix(in srgb, var(--mirror-accent) 30%, var(--md-sys-color-surface));
+	--md-sys-color-on-primary-container: var(--md-sys-color-on-surface);
+	--md-sys-color-on-primary: oklch(from var(--mirror-accent) clamp(0, (0.6 - l) * 1000, 1) 0 0);
+}
+
+/* Готовые цвета акцента кружками: пишут код скриптом, без него ряда не видно. */
+.swatches { display: none; flex-wrap: wrap; gap: var(--kit-space-2); }
+@media (scripting: enabled) { .swatches { display: flex; } }
+.swatches__item { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.swatches__radio, .swatches__dot {
+	--_empty: var(--md-sys-color-surface-container-highest);
+	appearance: none; width: 32px; height: 32px; margin: 0; border-radius: 50%; cursor: pointer;
+	background: var(--swatch, var(--_empty)); box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+}
+.swatches__radio:checked,
+.swatches:not(:has(.swatches__radio:checked)) .swatches__dot[style*="--swatch"] {
+	box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 4px var(--md-sys-color-on-surface);
+}
+.swatches__item--default .swatches__radio {
+	background: linear-gradient(to top right, transparent calc(50% - 1px),
+		var(--md-sys-color-outline) 0 calc(50% + 1px), transparent 0), var(--_empty);
+}
+.swatches__dot:not([style*="--swatch"]) {
+	--_line: linear-gradient(var(--md-sys-color-on-surface-variant) 0 0);
+	background: var(--_line) center / 14px 2px no-repeat, var(--_line) center / 2px 14px no-repeat, var(--_empty);
+}
+/* выбор цвета браузера лежит поверх кружка невидимым */
+.swatches__picker { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.swatches__item:has(.swatches__picker:focus-visible) .swatches__dot {
+	outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px;
+}
+.swatches__name { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+.brand-accent .field { flex: 0 1 10rem; }
+.brand-accent .field__input { font-family: var(--md-ref-typeface-mono); }
+
+/* Слот картинки: снимок на шахматке, подпись, «Заменить» и меню. */
+.brand-slots {
+	display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start;
+	gap: var(--kit-space-4);
+}
+.brand-slot {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3) var(--kit-space-4);
+	padding: var(--kit-space-3);
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
+}
+.brand-slot__picture {
+	--_a: var(--md-sys-color-surface-container-highest);
+	--_b: var(--md-sys-color-surface-container-low);
+	display: grid; place-items: center; width: 72px; height: 72px; overflow: hidden;
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
+	background: repeating-conic-gradient(var(--_a) 0 25%, var(--_b) 0 50%) 0 0 / 16px 16px;
+}
+.brand-slot__picture > img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.brand-slot:has([aria-busy="true"]) .brand-slot__picture { opacity: .6; }
+.brand-slot__text { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.brand-slot__text > * { margin: 0; }
+.brand-slot__label { font: var(--md-sys-typescale-title-small); }
+.brand-slot__form { width: auto; max-width: 100%; }
+/* со скриптом файл уходит сам: вместо файлового поля — кнопка, поле остаётся под ней для клавиатуры */
+@media (scripting: enabled) {
+	.brand-slot .file { position: relative; }
+	.brand-slot .file__control { position: absolute; inset: 0; min-height: 0; overflow: hidden; opacity: 0; }
+	.brand-slot .file__input { height: 100%; }
+	.brand-slot .file__label {
+		display: grid; place-items: center; height: 28px; padding: 0 var(--kit-space-4); width: fit-content;
+		border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-full);
+		color: var(--md-sys-color-primary); font: var(--md-sys-typescale-label-medium);
+	}
+	.brand-slot .file:hover .file__label { background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); }
+	.brand-slot .file__input:focus-visible { outline: 0; }
+	.brand-slot .file:has(.file__input:focus-visible) .file__label {
+		outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px;
+	}
+}
