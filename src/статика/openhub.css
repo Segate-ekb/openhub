@@ -492,6 +492,8 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 /* --- Формы и окна ----------------------------------------------------------------------
    Узлы общее/формы: размеры прежнего вида — переменными кита. */
 
+/* окно без формы — той же ширины, что и с формой */
+.hub-window { width: 100%; }
 .hub-window--wide { --dialog-width: 640px; }
 .hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
 
@@ -502,5 +504,5 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 }
 
 /* Настройка, которая сохраняется сразу: запасная кнопка — в строке с ней. */
-.hub-instant { display: flex; flex-wrap: wrap; align-items: center; }
+.hub-instant { flex-flow: row wrap; align-items: center; }
 .hub-instant > .form__actions { margin: 0; }
