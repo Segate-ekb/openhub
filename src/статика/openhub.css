@@ -262,8 +262,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 }
 .settings__danger:not([aria-current]) { color: var(--md-sys-color-error); }
 
-/* на телефоне разделы — в едином меню, а шапка называет открытый */
-@media (max-width: 900px) {
+/* уже 840 — граница телефона у рамки: разделы — в едином меню, а шапка называет открытый */
+@media (max-width: 839.98px) {
 	.settings__layout { flex-direction: column; align-items: stretch; }
 	.settings__nav { display: none; }
 	.settings__current { display: flex; }
