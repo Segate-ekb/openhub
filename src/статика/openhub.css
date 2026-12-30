@@ -472,6 +472,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	.hub-filter > .btn { flex: none; }
 }
 
+/* Значение из конфигурации — врезкой: видно, что правят его не здесь. */
+.hub-fixed { padding: var(--kit-space-4); border: 1px dashed var(--md-sys-color-outline-variant); border-radius: 12px; }
+
 /* Настройка, которая сохраняется сразу: без скрипта кнопка — в строке с ней. */
 .hub-instant { flex-flow: row wrap; align-items: center; }
 .hub-instant .form__actions { margin: 0; }
