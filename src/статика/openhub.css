@@ -355,11 +355,10 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
    <pre>, а фон темы GitHub пишет в его атрибут style. Других <pre> с атрибутом style в
    README нет — санитайзер его не пропускает. Блок остаётся блоком страницы: фон у него
    тот же, что у кода без языка, а от темы GitHub приходят только цвета слов, и те
-   выбирает color-scheme темы хаба. Атрибут style перебивает только !important. */
+   выбирает color-scheme темы хаба. Атрибут style перебивает только !important; поля, шрифт и
+   прокрутку блоку даёт кит. */
 
-.prose pre { --code-size: .875rem; }
 .prose pre[style] { background-color: var(--md-sys-color-surface-container-highest) !important; }
-
 
 /* --- Формы и окна ----------------------------------------------------------------------
    Узлы общее/формы: размеры прежнего вида — переменными кита. */
@@ -383,6 +382,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* команды и блоки кода темнее своей панели, строки таблиц — на поверхности карточки */
 .code-block, .prose pre:not([class]) { --code-bg: var(--md-sys-color-surface-container-highest); }
+.prose pre { --code-size: .875rem; }
 .code-block { --code-size: .875rem; }
 .copyable { --copyable-size: .875rem; }
 .code--text { --code-size: 1em; }
