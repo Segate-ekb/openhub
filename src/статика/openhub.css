@@ -200,6 +200,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .fieldset__legend { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
 .fieldset__body { gap: 8px; padding-top: 8px; }
 .choice__note { font: var(--md-sys-typescale-body-small); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+.switch:not(.switch--label-start) .choice__note { padding: 0; }
+.choice:has(.choice__input:disabled) .choice__label { color: var(--md-sys-color-on-surface); }
+.switch:has(.switch__input:disabled) .switch__state { color: var(--md-sys-color-on-surface-variant); }
 .checkbox .choice__row { gap: 0; padding: 0; }
 .checkbox .choice__control { margin: -7px -3px -7px -11px; }
 .checkbox .choice__label { padding: 2px 0; }
@@ -248,7 +251,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
 
 /* пояснение внутри карточки, пустого состояния и рядом с кнопкой — 14, в прочих местах 15 */
-.objcard__desc, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+.objcard__desc, .command__note, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
 
 /* код — кеглем соседнего текста, команда и блок — 14 */
 .code, .prose :not(pre) > code { --code-size: 1em; padding: 0; background: none; }
@@ -459,9 +462,11 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 }
 
 /* Отбор списка: поля в ряд делят место поровну, на телефоне каждое в своей строке. */
+.hub-filter { gap: 8px; }
 .hub-filter > .field { flex: 1 1 180px; }
 @media (max-width: 599px) {
 	.hub-filter > * { flex: 1 1 100%; }
+	.hub-filter > .btn { flex: none; }
 }
 
 /* Настройка, которая сохраняется сразу: без скрипта кнопка — в строке с ней. */
