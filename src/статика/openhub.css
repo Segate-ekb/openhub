@@ -191,6 +191,14 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .help { --help-icon: 20px; }
 .search { --search-height: 44px; --search-shape: var(--md-sys-shape-corner-small); }
 
+/* Группа полей и отметки — плотно, как раньше: флажок у края, пояснение мелко. */
+.fieldset__legend { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.fieldset__body { gap: 8px; padding-top: 8px; }
+.choice__note { font: var(--md-sys-typescale-body-small); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+.checkbox .choice__row { gap: 0; padding: 0; }
+.checkbox .choice__control { margin: -7px -3px -7px -11px; }
+.checkbox .choice__label { padding: 2px 0; }
+.checkbox .choice__note { margin-top: 0; padding: 0 0 0 26px; }
 .tag { --tag-height: 22px; --tag-icon: 12px; --tag-shape: var(--md-sys-shape-corner-full); }
 
 .panel {
