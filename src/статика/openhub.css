@@ -596,8 +596,8 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	.tagkinds .segment__check { display: none; }
 }
 
-/* Слово состояния у тумблера не рвётся посередине: подпись рядом с ним переносится сама. */
-.switch__state { white-space: nowrap; }
+/* На узком экране подпись тумблера и слово состояния рядом с ней переносятся по словам, а не рвутся посередине. */
+.switch__state, .choice__label:has(+ .switch__state) { min-width: min-content; overflow-wrap: break-word; }
 
 /* --- трек кабинет: образец плашки тега в окне «Оформление» (ПлашкаТега.Предпросмотр) ------
    Сервер печатает сохранённое; выбранный в окне стиль повторяет этот лист, без скрипта. Роли
