@@ -226,7 +226,11 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
 
 .props { --props-gap: 4px; --props-name-width: max-content; }
-@media (max-width: 599.98px) { .props { --props-gap: 12px; } }
+@media (max-width: 599.98px) {
+	.props { --props-gap: 12px; }
+	.props__name { font: var(--md-sys-typescale-body-medium); }
+}
+.hub-window .props__value { color: var(--md-sys-color-on-surface); }
 
 .table {
 	--table-border-width: 1px;
