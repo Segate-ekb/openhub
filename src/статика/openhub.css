@@ -210,7 +210,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--panel-text-gap: var(--kit-space-2);
 }
 /* кегль пояснения и размер значка панели переменных не имеют */
-.panel__text { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.settings__panes .panel__text { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
 .panel__icon { --icon-size: 20px; }
 .panel--danger { --panel-border-color: var(--md-sys-color-error); }
 .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
@@ -234,6 +234,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 @container table (min-width: 600px) { .table__cell { padding-block: 10px; } }
 /* имя в таблице, карточке и шапке объекта узнают по цвету; подчёркивание — под указателем */
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
+
+/* пояснение внутри карточки, пустого состояния и рядом с кнопкой — 14, в прочих местах 15 */
+.objcard__desc, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
 
 /* код — кеглем соседнего текста, команда и блок — 14 */
 .code { --code-size: 1em; }
