@@ -15,6 +15,16 @@
 (function () {
 	'use strict';
 
+	// Часть страницы без перезагрузки заменяет кит: после замены (kit:update) запуск повторяется
+	// и трогает только новые узлы.
+	var ожившие = new WeakSet();
+
+	function впервые(узел) {
+		if (ожившие.has(узел)) { return false; }
+		ожившие.add(узел);
+		return true;
+	}
+
 	function все(селектор, корень) {
 		return Array.prototype.slice.call((корень || document).querySelectorAll(селектор));
 	}
@@ -64,7 +74,7 @@
 		var панели = document.querySelectorAll('[data-savebar]');
 		Array.prototype.forEach.call(панели, function (панель) {
 			var форма = панель.closest('form');
-			if (!форма) { return; }
+			if (!форма || !впервые(панель)) { return; }
 			var изменено = false;
 			форма.addEventListener('input', function () {
 				if (изменено) { return; }
@@ -140,7 +150,8 @@
 		все('[data-filter]').forEach(function (область) {
 			var поле = область.querySelector('[name="' + область.getAttribute('data-filter') + '"]');
 			if (!поле) { return; }
-			поле.addEventListener('input', function () { отобрать(область); });
+			if (впервые(поле)) { поле.addEventListener('input', function () { отобрать(область); }); }
+			else { отобрать(область); }
 		});
 	}
 
@@ -171,12 +182,15 @@
 			&& (!макс || текст.length <= макс);
 	}
 
+	var подсказки = new WeakMap(); // список требований → как его перечитать
+
 	function оживитьПодсказки() {
 		все('[data-pwreq]').forEach(function (блок) {
 			var форма = блок.closest('form');
 			var поле = форма && форма.querySelector(
 				'[name="' + блок.getAttribute('data-pwreq') + '"]');
 			if (!поле) { return; }
+			if (!впервые(блок)) { подсказки.get(блок)(); return; }
 			// нейтральную отметку печатает сервер
 			var пусто = (блок.querySelector('[data-pwmark]') || {}).textContent || '';
 			var обновить = function () {
@@ -195,6 +209,7 @@
 					if (метка) { метка.textContent = итог ? '✓' : '✗'; }
 				});
 			};
+			подсказки.set(блок, обновить);
 			поле.addEventListener('input', обновить);
 			обновить();
 		});
@@ -331,11 +346,23 @@
 		if (!подтвердить(форма)) { событие.preventDefault(); }
 	});
 
-	function запустить() {
+	function оживить() {
 		следитьЗаФормами();
 		оживитьОтборы();
 		оживитьПодсказки();
+	}
+
+	function запустить() {
+		оживить();
 		оживитьМестаВидимые(document);
+		document.addEventListener('kit:update', function () {
+			оживить();
+			// место, которое ещё не оживало, сервер печатает скрытым
+			все('[data-sub-preview][hidden]').forEach(function (место) {
+				var окно = место.closest('dialog');
+				if (!окно || окно.open) { обновитьМесто(место); }
+			});
+		});
 		следитьЗаОкнами();
 		document.addEventListener('input', вводВФорму);
 		document.addEventListener('change', вводВФорму);

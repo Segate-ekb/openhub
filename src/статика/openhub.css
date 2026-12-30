@@ -494,6 +494,8 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 
 /* окно без формы — той же ширины, что и с формой */
 .hub-window { width: 100%; }
+/* образец ввода не спутать с набранным: в эхо-поле он — точное имя */
+.hub-window ::placeholder { opacity: .6; }
 .hub-window--wide { --dialog-width: 640px; }
 .hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
 
@@ -503,6 +505,6 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	.hub-filter > * { flex: 1 1 100%; }
 }
 
-/* Настройка, которая сохраняется сразу: запасная кнопка — в строке с ней. */
+/* Настройка, которая сохраняется сразу: без скрипта кнопка — в строке с ней. */
 .hub-instant { flex-flow: row wrap; align-items: center; }
-.hub-instant > .form__actions { margin: 0; }
+.hub-instant .form__actions { margin: 0; }
