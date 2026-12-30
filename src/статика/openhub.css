@@ -355,17 +355,10 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
    <pre>, а фон темы GitHub пишет в его атрибут style. Других <pre> с атрибутом style в
    README нет — санитайзер его не пропускает. Блок остаётся блоком страницы: фон у него
    тот же, что у кода без языка, а от темы GitHub приходят только цвета слов, и те
-   выбирает color-scheme темы хаба. Атрибут style перебивает только !important. */
+   выбирает color-scheme темы хаба. Атрибут style перебивает только !important; поля, шрифт и
+   прокрутку блоку даёт кит. */
 
-.prose pre[style] {
-	padding: 16px;
-	overflow-x: auto;
-	border-radius: var(--md-sys-shape-corner-medium);
-	font: .8125rem/1.25rem var(--md-ref-typeface-mono);
-	letter-spacing: 0;
-	background-color: var(--md-sys-color-surface-container-highest) !important;
-}
-
+.prose pre[style] { background-color: var(--md-sys-color-surface-container-highest) !important; }
 
 /* --- Формы и окна ----------------------------------------------------------------------
    Узлы общее/формы: размеры прежнего вида — переменными кита. */
@@ -427,7 +420,12 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--form-actions-padding: var(--kit-space-4);
 }
 /* на телефоне полоса заняла бы пятую часть экрана: там ряд стоит в конце формы */
-@media (max-width: 640px) { .form__actions--sticky { position: static; } }
+@media (max-width: 640px) {
+	.form__actions--sticky { position: static; }
+	.form__unsaved { margin-inline-end: 0; }
+}
+/* «Сохранить» у начала ряда с места не сходит: слово о несохранённом — за ним */
+.panel .form__unsaved:first-child { order: 1; margin-inline-end: 0; }
 .form--dirty .form__actions--sticky { --form-actions-color: var(--md-sys-color-secondary-container); }
 .form--dirty .form__actions--sticky :is(.text, .form__unsaved-text) { color: var(--md-sys-color-on-secondary-container); }
 
@@ -590,8 +588,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 }
 [data-setting] > :last-child { justify-self: start; margin-top: 11px; }
 [data-setting]:has(> .fieldset) > :last-child { margin-top: 0; }
-/* чем занята настройка и как её освободить, читают и у запертого тумблера */
-[data-setting] .choice .choice__note { color: var(--md-sys-color-on-surface-variant); }
 @media (min-width: 600px) { [data-setting] .segments { width: fit-content; } }
 @media (max-width: 640px) {
 	[data-setting] { grid-template-columns: minmax(0, 1fr); }
@@ -618,7 +614,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 /* тему рамки брендирования ставит скрипт: без него кнопок не видно */
 @media not (scripting: enabled) { [data-brand-preset] .sample__themes { display: none; } }
 .brand-sample__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
-.brand-sample__logo { width: auto; height: 28px; background: none; }
+.brand-sample__logo { --image-color: transparent; width: auto; height: 28px; }
 [data-brand-preview="head"] {
 	padding: 0 var(--kit-space-5) var(--kit-space-3); border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
@@ -657,28 +653,14 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	background: repeating-conic-gradient(var(--_a) 0 25%, var(--_b) 0 50%) 0 0 / 16px 16px;
 }
 .brand-slots ~ p { --icon-size: 14px; }
-.brand-slot__picture > img { background: none; max-width: 100%; max-height: 100%; object-fit: contain; }
+.brand-slot__picture > img { --image-color: transparent; max-width: 100%; max-height: 100%; object-fit: contain; }
 .brand-slot:has([aria-busy="true"]) .brand-slot__picture { opacity: .6; }
 .brand-slot__text { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
 .brand-slot__text > * { margin: 0; }
 .brand-slot__label { font: var(--md-sys-typescale-title-small); }
 .brand-slot__form { width: auto; max-width: 100%; }
-/* со скриптом файл уходит сам: вместо файлового поля — кнопка, поле остаётся под ней для клавиатуры */
-@media (scripting: enabled) {
-	.brand-slot .file { position: relative; }
-	.brand-slot .file__control { position: absolute; inset: 0; min-height: 0; overflow: hidden; opacity: 0; }
-	.brand-slot .file__input { height: 100%; }
-	.brand-slot .file__label {
-		display: grid; place-items: center; height: 28px; padding: 0 var(--kit-space-4); width: fit-content;
-		border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-full);
-		color: var(--md-sys-color-primary); font: var(--md-sys-typescale-label-medium);
-	}
-	.brand-slot .file:hover .file__label { background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); }
-	.brand-slot .file__input:focus-visible { outline: 0; }
-	.brand-slot .file:has(.file__input:focus-visible) .file__label {
-		outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px;
-	}
-}
+/* кнопка слота — малая, как прочие кнопки в карточке */
+.brand-slot .file { --file-button-height: 28px; }
 
 /* --- трек аккаунт: вход, регистрация и настройки аккаунта --- */
 

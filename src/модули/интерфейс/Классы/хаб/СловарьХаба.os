@@ -273,6 +273,7 @@
 
 	// брендирование: образец шапки, логотип и иконка
 	Словарь.Добавить("settings.hub.branding.assets.replace", "Заменить");
+	Словарь.Добавить("settings.hub.branding.assets.send", "Отправить файл");
 	Словарь.Добавить("settings.hub.branding.assets.actions", "Действия: %1");
 	Словарь.Добавить("settings.hub.branding.assets.reset", "Вернуть стандартную");
 	Словарь.Добавить("settings.hub.branding.assets.reset.title", "Вернуть стандартную картинку: %1?");
