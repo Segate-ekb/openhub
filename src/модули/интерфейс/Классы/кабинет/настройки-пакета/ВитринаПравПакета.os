@@ -71,7 +71,7 @@
 		Новый Пояснение(Кит.Шаблон(Тексты.Текст("settings.package.access.inherited.pool"),
 			Кит.Ссылка(АдресДоступаПула, Тексты.Текст("settings.package.access.inherited.link")))),
 		Кит.Подсказка(Кит.КнопкаИконка("help", Подпись).БезОтправки(),
-			Тексты.Текст("settings.package.access.inherited.note")).Заголовок(Подпись)).Зазор(1);
+			Тексты.Текст("settings.package.access.inherited.note")).Заголовок(Подпись)).Зазор(1).БезПереноса();
 
 КонецФункции
 
