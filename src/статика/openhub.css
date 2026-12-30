@@ -554,8 +554,13 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 /* запись реестра: значок канала — как у источников, действия-формы стоят кнопками */
 .hub-sub .expander__start { --icon-size: 24px; }
 .hub-sub form { width: auto; }
-.hub-sub__fact { white-space: nowrap; color: var(--md-sys-color-on-surface-variant); }
+.hub-sub__fact { color: var(--md-sys-color-on-surface-variant); }
 .hub-sub__value { color: var(--md-sys-color-on-surface); }
+/* на телефоне тумблер и меню — строкой над записью: рядом имени и адресу не хватает места */
+@media (max-width: 599px) {
+	.hub-sub { grid-template-columns: minmax(0, 1fr); }
+	.hub-sub > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
+}
 /* отметка получателя: чип, крестик которого — отправка формы */
 .hub-chip {
 	display: inline-flex; flex-flow: row nowrap; align-items: center; gap: var(--kit-space-1);
