@@ -457,7 +457,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* Тихая раскрывашка — «Подробнее» в ячейке и под полем: строка со стрелкой вместо обведённой карточки. */
 .hub-details { --expander-padding: 0px; --expander-height: 32px; --expander-shape: var(--md-sys-shape-corner-small); border: 0; background: none; }
-.hub-details > .expander__summary { gap: 4px; min-height: 32px; padding-block: 0; }
+.hub-details > .expander__summary { gap: 4px; padding-block: 0; }
 .hub-details > .expander__summary > * { flex: 0 1 auto; }
 .hub-details .expander__title { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
 

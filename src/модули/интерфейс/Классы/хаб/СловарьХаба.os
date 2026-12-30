@@ -51,7 +51,6 @@
 		+ " и уходит вместе с ней; настраивается из ⚙.");
 	Словарь.Добавить("settings.hub.pools.personal.list.toggle", "Показать личные пространства");
 	Словарь.Добавить("settings.hub.pools.personal.search.example", "Логин или его часть");
-	Словарь.Добавить("settings.hub.pools.personal.pages", "%1–%2 из %3");
 	Словарь.Добавить("settings.hub.pools.personal.empty.filter",
 		"Ни одно личное пространство не подходит под поиск.");
 	Словарь.Добавить("settings.hub.pools.action.settings", "Настройки пула");
