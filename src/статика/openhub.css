@@ -527,6 +527,10 @@ form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
 }
 [data-setting] > :last-child { justify-self: start; margin-top: 11px; }
 [data-setting]:has(> .fieldset) > :last-child { margin-top: 0; }
+[data-setting] .switch__state { white-space: nowrap; }
+[data-setting] .segments { width: fit-content; max-width: 100%; }
+/* пример — действующее умолчание: не спутать с набранным */
+[data-setting] ::placeholder { opacity: .6; }
 @media (max-width: 640px) {
 	[data-setting] { grid-template-columns: minmax(0, 1fr); }
 	[data-setting] > :last-child,
@@ -535,7 +539,8 @@ form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
 
 /* Ряд «Сохранить» остаётся на виду; в форме есть несохранённое — ряд подкрашен (openhub.js). */
 .panel .form__actions--sticky {
-	--form-actions-color: var(--hub-card);
+	--form-actions-color: var(--md-sys-color-surface-container);
+	align-items: center;
 	padding-inline: var(--kit-space-4);
 	border-top: 0;
 	border-radius: var(--md-sys-shape-corner-large);
@@ -550,9 +555,13 @@ form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
 	color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium);
 }
 
+/* пять полей отбора журнала и «Найти» — одной строкой */
+@media (min-width: 600px) { .hub-audit .hub-filter > .field { flex-basis: 120px; } }
+
 /* Подробности записи журнала: строка «Подробнее» без рамки, раскрытое — под ней. */
 .hub-details > summary {
-	width: fit-content; color: var(--md-sys-color-primary); font: var(--md-sys-typescale-label-large); cursor: pointer;
+	width: fit-content; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium);
+	cursor: pointer;
 }
 .hub-details[open] > summary { margin-bottom: var(--kit-space-2); }
 
@@ -580,7 +589,7 @@ form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
 	background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
 }
 .brand-preview__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
-.brand-preview__logo { width: auto; height: 28px; }
+.brand-preview__logo { width: auto; height: 28px; background: none; }
 [data-brand-preview="head"] {
 	padding: 0 var(--kit-space-5) var(--kit-space-3); border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
@@ -648,7 +657,8 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
 	background: repeating-conic-gradient(var(--_a) 0 25%, var(--_b) 0 50%) 0 0 / 16px 16px;
 }
-.brand-slot__picture > img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.brand-slots ~ p { --icon-size: 14px; }
+.brand-slot__picture > img { background: none; max-width: 100%; max-height: 100%; object-fit: contain; }
 .brand-slot:has([aria-busy="true"]) .brand-slot__picture { opacity: .6; }
 .brand-slot__text { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
 .brand-slot__text > * { margin: 0; }
