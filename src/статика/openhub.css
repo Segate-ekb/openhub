@@ -363,23 +363,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .tag-row__more[open] > .tag-row__count { margin-bottom: var(--kit-space-1); }
 .tag-row__more[open] { display: block; }
 
-/* --- требования к паролю рядом с полем ввода -------------------------------------
-   Список печатает сервер, спросив политику; скрипт лишь помечает выполненные по мере
-   набора. Состояние несёт СИМВОЛ отметки, а не только цвет: без цвета список читается
-   так же, и без скрипта остаётся обычным списком требований.
-
-   Блок собран элементами кита, поэтому своих имён классов у него нет: и оформление,
-   и скрипт находят его по тем же признакам (data-pwreq, data-pwrule, data-pwmark),
-   а не по второму, параллельному адресу. Классы состояния добавляет скрипт. */
-
-[data-pwreq] { margin: var(--kit-space-2) 0 0; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
-[data-pwreq] > p { margin: 0 0 var(--kit-space-1); }
-[data-pwreq] > ul { list-style: none; margin: 0; padding: 0; }
-[data-pwrule] { display: flex; gap: var(--kit-space-2); align-items: baseline; }
-[data-pwmark] { flex: 0 0 1em; text-align: center; }
-.pwreq__item--ok { color: var(--md-sys-color-success); }
-.pwreq__item--fail { color: var(--md-sys-color-error); }
-
 /* --- подсветка кода в README ----------------------------------------------------
    Блок кода с языком раскрашивает в браузере скрипт oscript-md: он заменяет блок своим
    <pre>, а фон темы GitHub пишет в его атрибут style. Других <pre> с атрибутом style в
@@ -702,3 +685,27 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 		outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px;
 	}
 }
+
+/* --- трек аккаунт: вход, регистрация и настройки аккаунта --- */
+
+/* Рамочная строка под формой: «Нет аккаунта? Зарегистрироваться» (СтраницаДоступа.Рамка). */
+.access-frame {
+	padding: var(--kit-space-4);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium);
+	text-align: center;
+}
+/* «Забыли пароль?» над полем пароля */
+.access-recover { font: var(--md-sys-typescale-label-large); letter-spacing: var(--md-sys-typescale-label-large-tracking); }
+/* Атрибуция базы стран: в узкой колонке — по центру. */
+.narrow-page > .geo-note { text-align: center; }
+
+/* Требования к паролю под полем (ПодсказкаПароля): скрипт помечает выполненные по мере набора.
+   Состояние несёт символ отметки, а не только цвет; без скрипта это обычный список. */
+[data-pwreq] { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
+[data-pwreq] > p { margin: 0 0 var(--kit-space-1); }
+[data-pwreq] > ul { list-style: none; margin: 0; padding: 0; }
+[data-pwreq] li { display: flex; gap: var(--kit-space-2); align-items: baseline; }
+[data-pwmark] { flex: 0 0 1em; text-align: center; }
+.pwreq__item--ok { color: var(--md-sys-color-success); }
+.pwreq__item--fail { color: var(--md-sys-color-error); }
