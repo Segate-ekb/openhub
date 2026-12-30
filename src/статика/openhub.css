@@ -527,12 +527,17 @@ form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
 }
 [data-setting] > :last-child { justify-self: start; margin-top: 11px; }
 [data-setting]:has(> .fieldset) > :last-child { margin-top: 0; }
-[data-setting] .switch__state { white-space: nowrap; }
+/* чем занята настройка и как её освободить, читают и у запертого тумблера */
+[data-setting] .choice .choice__note { color: var(--md-sys-color-on-surface-variant); }
 [data-setting] .segments { width: fit-content; max-width: 100%; }
 /* пример — действующее умолчание: не спутать с набранным */
 [data-setting] ::placeholder { opacity: .6; }
 @media (max-width: 640px) {
 	[data-setting] { grid-template-columns: minmax(0, 1fr); }
+	/* состояние тумблера — под подписью: рядом оно сжимало бы её до слогов */
+	[data-setting] .choice__row { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0; }
+	[data-setting] .switch__state { grid-column: 2; padding: 0 0 10px; }
+	[data-setting] .choice__label:has(+ .switch__state) { padding-bottom: 0; }
 	[data-setting] > :last-child,
 	[data-setting]:has(> .fieldset) > :last-child { grid-row: 1; justify-self: end; margin: 0 0 var(--kit-space-1); }
 }
