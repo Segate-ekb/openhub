@@ -187,9 +187,10 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .field--outlined .field__outline { inset: 0; }
 .field--outlined .field__notch { display: none; }
 .field--outlined .field__box:has(.field__label) .field__input { padding: 18px 0 4px; }
-.field--outlined .field__box:has(.field__label) .field__chips { padding: 20px 0 4px; }
-.field--outlined .field__box:has(.field__label) .field__chips .field__input { padding: 0; }
-.field--outlined :is(.field__input:focus, .field__chips:focus-within) ~ .field__label,
+/* поле-список: строка набора лежит глубже, рядом с плашками; обёртку ставит скрипт кита */
+.field--outlined .field__box:has(.field__label) > :not(.field__input):has(.field__input) { padding: 20px 0 4px; }
+.field--outlined .field__box:has(.field__label) > :not(.field__input) .field__input { padding: 0; }
+.field--outlined :is(.field__input:focus, :has(.field__input:focus)) ~ .field__label,
 .field--outlined .field__input:not(:placeholder-shown) ~ .field__label,
 .field--outlined .field__input:autofill ~ .field__label,
 .field--outlined.field--floated .field__label { top: 12px; left: var(--_label-left); max-width: calc(100% - var(--_label-left) - 16px); }
@@ -251,7 +252,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
 
 /* пояснение внутри карточки, пустого состояния и рядом с кнопкой — 14, в прочих местах 15 */
-.objcard__desc, .command__note, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+.command__note, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
 
 /* код — кеглем соседнего текста, команда и блок — 14 */
 .code, .prose :not(pre) > code { --code-size: 1em; padding: 0; background: none; }
@@ -387,6 +388,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .objcard__desc {
 	display: -webkit-box;
 	margin-top: var(--kit-space-1);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 	overflow: hidden;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
