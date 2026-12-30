@@ -488,11 +488,11 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* Слово состояния тумблера — под подписью: рядом оно сжимало бы её до слогов. */
 .switch:not(.switch--label-start) .choice__row:has(> .switch__state) {
-	display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0;
+	display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0; padding-block: 0;
 }
 .switch:not(.switch--label-start) .choice__row:has(> .switch__state) > .switch__track { grid-row: 1 / span 2; align-self: center; }
-.switch:not(.switch--label-start) .choice__label:has(+ .switch__state) { padding: 2px 0 0; }
-.switch:not(.switch--label-start) .switch__state { grid-column: 2; padding: 0 0 2px; font: var(--md-sys-typescale-body-small); }
+.switch:not(.switch--label-start) .choice__label:has(+ .switch__state) { padding: 0; }
+.switch:not(.switch--label-start) .switch__state { grid-column: 2; padding: 0; font: var(--md-sys-typescale-body-small); }
 .switch:has(.switch__state) .choice__note { margin-top: 0; }
 
 /* Сегменты: длинная подпись переносится, а не обрывается. На телефоне ряд — во всю ширину;
