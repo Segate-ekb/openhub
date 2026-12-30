@@ -319,7 +319,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .settings__nav .nav {
 	--nav-item-height: 36px;
 	--nav-item-gap: 2px;
-	--nav-item-padding: 8px var(--kit-space-4) 8px 16px;
+	--nav-item-padding: 0 var(--kit-space-4) 0 16px;
 	--nav-icon-gap: var(--kit-space-2);
 	--nav-title-padding: var(--kit-space-3) var(--kit-space-4) var(--kit-space-1);
 	--nav-title-color: var(--md-sys-color-on-surface-variant);
