@@ -468,8 +468,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 /* Отбор списка: поля в ряд делят место поровну, на телефоне каждое в своей строке. */
 .hub-filter > .field { flex: 1 1 180px; }
 @media (max-width: 599px) {
-	.hub-filter > * { flex: 1 1 100%; }
-	.hub-filter > .btn { flex: none; }
+	.hub-filter > :not(.btn) { flex: 1 1 100%; }
 }
 
 /* Значение из конфигурации — врезкой: видно, что правят его не здесь. */
