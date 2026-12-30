@@ -340,7 +340,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	gap: var(--kit-space-1);
 	white-space: nowrap;
 }
-:is(.objcard__name, .objcard__meta, .objhead__meta) .link:not(:hover) { text-decoration: none; }
+.objcard__name .link:not(:hover),
+.objcard__meta .link:not(:hover),
+.objhead__meta .link:not(:hover) { text-decoration: none; }
 
 /* --- метки, лишние — под «ещё N» (СвёрнутыйРяд) --- */
 
