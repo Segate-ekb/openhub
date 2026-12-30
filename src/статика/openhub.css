@@ -574,3 +574,20 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 }
 /* номер версии — заглавие строки: моноширинный, но без подложки кода */
 .hub-version-name { padding: 0; background: none; }
+
+/* --- трек пул: настройки пула, зеркала и заявки --- */
+/* «Сохранить» раздела — слева, под полями; полоса — цвета панели, а не страницы */
+.hub-pool-form .form__actions { --form-actions-color: var(--hub-card); justify-content: flex-start; }
+/* форма из одних кнопок стоит в ряду действий кнопкой, а не полосой на всю ширину */
+.hub-form-in-row,
+.hub-source .hub-instant { width: auto; }
+/* на телефоне действия источника — строкой над адресом: рядом адресу не хватает места */
+@media (max-width: 599px) {
+	.hub-source { grid-template-columns: minmax(0, 1fr); }
+	.hub-source > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
+}
+/* «Подробнее» в ячейке заявок: строка со стрелкой вместо обведённой карточки */
+.hub-details { --expander-padding: 0px; --expander-shape: var(--md-sys-shape-corner-small); border: 0; }
+.hub-details > .expander__summary { gap: 4px; min-height: 32px; padding-block: 0; }
+.hub-details > .expander__summary > * { flex: 0 1 auto; }
+.hub-details .expander__title { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
