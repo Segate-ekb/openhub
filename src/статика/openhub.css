@@ -304,7 +304,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	color: var(--md-sys-color-on-surface-variant);
 	font: var(--md-sys-typescale-title-small);
 }
-.settings__layout { display: flex; align-items: flex-start; gap: var(--kit-space-6); }
+.settings > .breadcrumbs { margin-bottom: -4px; }
+.settings__layout { margin-top: 4px; display: flex; align-items: flex-start; gap: var(--kit-space-6); }
 .settings__panes { flex: 1; }
 .settings__nav {
 	--icon-size: 14px;
@@ -462,7 +463,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 }
 
 /* Отбор списка: поля в ряд делят место поровну, на телефоне каждое в своей строке. */
-.hub-filter { gap: 8px; }
 .hub-filter > .field { flex: 1 1 180px; }
 @media (max-width: 599px) {
 	.hub-filter > * { flex: 1 1 100%; }
