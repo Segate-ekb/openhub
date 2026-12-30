@@ -519,6 +519,10 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	background: linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
 }
 
+/* Вид правила: длинные подписи сегментов переносятся, а не обрываются многоточием. */
+.tagkinds .segment { height: auto; min-height: var(--segments-height, 40px); padding-block: 4px; }
+.tagkinds .segment__label { white-space: normal; text-align: center; }
+
 /* --- трек кабинет: образец плашки тега в окне «Оформление» (ПлашкаТега.Предпросмотр) ------
    Сервер печатает сохранённое; выбранный в окне стиль повторяет этот лист, без скрипта. Роли
    цвета — те же, что у плашки заведённого тега (ОформлениеТега.ВидПлашки и .tag--<вид> кита).
