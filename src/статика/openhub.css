@@ -725,6 +725,13 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .token-find { flex-wrap: nowrap; }
 .token-find > .field { flex: 1; min-width: 0; }
 
+/* --- трек хаб-люди: запись реестра провайдеров (ВитринаПровайдеровВхода) ------------------ */
+.hub-provider .hub-instant { width: auto; }
+@media (max-width: 599px) {
+	.hub-provider { grid-template-columns: minmax(0, 1fr); }
+	.hub-provider > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
+}
+
 /* --- трек кабинет: выбор значка тега (СеткаЗначковТега) ---------------------------------
    Переключатель невидим и растянут поверх ячейки: щелчок и стрелки клавиатуры — его. Поиск
    без скрипта искать не умеет и потому спрятан. */
