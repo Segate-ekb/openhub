@@ -717,10 +717,18 @@
 		память.get(дерево).галки.forEach(function (правка, ключ) { поля.append(правка.вкл ? 'включить' : 'снять', ключ); });
 	});
 
-	// Браузер и замена страницы могли вернуть отмеченное человеком: оно и есть правки.
-	function прочитать() {
+	document.addEventListener('submit', function (событие) {
+		var дерево = событие.target.querySelector('[data-checktree-set]');
+		if (дерево && память.has(дерево)) { память.get(дерево).ушли = true; }
+	});
+
+	// Кит меняет страницу на месте, и дерево после ответа — тот же узел: сохранённые правки забываются,
+	// а отклонённые сервером и прерванные чужой заменой остаются. Отмеченное, которое вернул браузер, — правки.
+	function прочитать(событие) {
 		все(document, '[data-checktree-set]').forEach(function (дерево) {
-			if (память.has(дерево)) { return; }
+			var прежняя = память.get(дерево);
+			var сохранено = прежняя && прежняя.ушли && !(событие.detail && событие.detail.refused);
+			if (прежняя && !сохранено) { прежняя.ушли = false; показать(дерево); return; }
 			память.set(дерево, { режимы: new Map(), галки: new Map() });
 			все(дерево, '[data-checktree-modes]').forEach(function (сегменты) {
 				var выбран = сегменты.querySelector('input:checked');
@@ -734,5 +742,5 @@
 	}
 
 	document.addEventListener('kit:update', прочитать);
-	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', прочитать); } else { прочитать(); }
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', прочитать); } else { прочитать({}); }
 })();
