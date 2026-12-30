@@ -134,3 +134,8 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
    они единственное, что лежит вне её <form>, и место действий шапке от них не нужно. */
 .section__head--actions:not(:has(> .section__actions > :not([data-setting-reset]))) { display: block; }
 .section__actions:not(:has(> :not([data-setting-reset]))) { display: none; }
+
+/* Форма-кнопка в шапке (тема, выход): ширина по кнопке. */
+.header-form {
+	width: auto;
+}
