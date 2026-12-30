@@ -174,6 +174,21 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	/* образец ввода не спутать с набранным: в эхо-поле он — точное имя */
 	--field-example-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 85%, transparent);
 }
+/* Поле с рамкой, заливкой и мелкой подписью внутри. У кита вид либо с рамкой, либо с заливкой, поэтому
+   к виду outlined добавлена заливка, а подпись опущена с рамки в поле. */
+.field--outlined .field__box { background: var(--md-sys-color-surface-container-highest); }
+.field--outlined .field__box:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-hover), var(--md-sys-color-surface-container-highest)); }
+.field--outlined:has(.field__input:disabled) .field__box { background: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent); }
+.field--outlined .field__outline { inset: 0; }
+.field--outlined .field__notch { display: none; }
+.field--outlined .field__box:has(.field__label) .field__input { padding: 18px 0 4px; }
+.field--outlined .field__box:has(.field__label) .field__chips { padding: 20px 0 4px; }
+.field--outlined .field__box:has(.field__label) .field__chips .field__input { padding: 0; }
+.field--outlined :is(.field__input:focus, .field__chips:focus-within) ~ .field__label,
+.field--outlined .field__input:not(:placeholder-shown) ~ .field__label,
+.field--outlined .field__input:autofill ~ .field__label,
+.field--outlined.field--floated .field__label { top: 12px; left: var(--_label-left); max-width: calc(100% - var(--_label-left) - 16px); }
+.help { --help-icon: 20px; }
 .search { --search-height: 44px; --search-shape: var(--md-sys-shape-corner-small); }
 
 .tag { --tag-height: 22px; --tag-icon: 12px; --tag-shape: var(--md-sys-shape-corner-full); }
