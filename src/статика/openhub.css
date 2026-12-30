@@ -238,6 +238,12 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
    Карточками таблица становится уже 600 — там поля свои */
 .table:not(.table--cards) .table__cell { padding-block: 10px; }
 @container table (min-width: 600px) { .table__cell { padding-block: 10px; } }
+/* на телефоне записи разделяет линия, а не рамка у каждой */
+@container table (max-width: 599.98px) {
+	.table__row, .table__details { padding-inline: 16px; border-width: 0 0 1px; border-radius: 0; }
+	.table__row--detailed, .table__row:last-child, .table__details:last-child { border-bottom-width: 0; }
+	.table__row:not(:first-child) { margin-top: 0; }
+}
 /* имя в таблице, карточке и шапке объекта узнают по цвету; подчёркивание — под указателем */
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
 
