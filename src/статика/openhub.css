@@ -387,7 +387,14 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
    тот же, что у кода без языка, а от темы GitHub приходят только цвета слов, и те
    выбирает color-scheme темы хаба. Атрибут style перебивает только !important. */
 
-.prose pre[style] { background-color: var(--md-sys-color-surface-container) !important; }
+.prose pre[style] {
+	padding: 16px;
+	overflow-x: auto;
+	border-radius: var(--md-sys-shape-corner-medium);
+	font: .8125rem/1.25rem var(--md-ref-typeface-mono);
+	letter-spacing: 0;
+	background-color: var(--md-sys-color-surface-container-highest) !important;
+}
 
 /* ОЖИДАЕТ ПЕРЕНОСА вместе с узлом формы: класс savebar кит 1.0 не печатает. */
 /* --- панель сохранения: «есть несохранённое» ------------------------------------
@@ -511,6 +518,11 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 
 /* --- трек каталог: главная, каталог, список пулов, страница пакета --- */
 
+/* команды и блоки кода темнее своей панели, строки таблиц — на поверхности карточки */
+.code-block, .prose pre:not([class]) { --code-bg: var(--md-sys-color-surface-container-highest); }
+.copyable--filled { --copyable-color: var(--md-sys-color-surface-container-highest); }
+.table { --table-color: var(--hub-card); }
+
 /* поиск во всю колонку; значок в начале строки — кнопка отправки */
 .hubsearch {
 	--search-width: none;
@@ -521,7 +533,7 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 }
 
 /* вкладки-страницы: открытая — цветом темы, счётчик нейтральный; переменной цвета счётчика у кита нет */
-.pagetabs { --tabs-active-color: var(--md-sys-color-primary); }
+.pagetabs { --icon-size: 18px; --tabs-active-color: var(--md-sys-color-primary); }
 .pagetabs .tabs__badge {
 	color: var(--md-sys-color-on-surface-variant);
 	background: var(--md-sys-color-surface-container-highest);
@@ -541,13 +553,14 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 }
 /* на телефоне карточка в карточке съедала бы поля: рамка остаётся у одной */
 @media (max-width: 599.98px) {
-	.showcase { --panel-padding: 0px; --panel-color: transparent; --panel-border-color: transparent; }
+	.showcase { --panel-padding: var(--kit-space-3) 0; --panel-color: transparent; --panel-border-color: transparent; }
 	.showcase .objcard { background: var(--hub-card); }
 }
 
-.install-config { --expander-shape: var(--md-sys-shape-corner-large); background: var(--hub-card); }
+.install-config { --icon-size: 18px; --expander-shape: var(--md-sys-shape-corner-large); background: var(--hub-card); }
 .command__note { max-width: none; }
 
 /* таблицы версий: команда не уже 240, история канала раскрывается строками */
+.versions__code { font: inherit; font-family: var(--md-ref-typeface-mono); letter-spacing: 0; white-space: nowrap; }
 td.versions__install { min-width: 240px; }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
