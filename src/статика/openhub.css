@@ -191,6 +191,10 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--table-card-padding: 12px;
 	--table-label-width: 100%;
 }
+/* строка — в высоту содержимого и по 10 сверху и снизу; переменной полей ячейки у кита нет.
+   Карточками таблица становится уже 600 — там поля свои */
+.table:not(.table--cards) .table__cell { padding-block: 10px; }
+@container table (min-width: 600px) { .table__cell { padding-block: 10px; } }
 /* имя в таблице, карточке и шапке объекта узнают по цвету; подчёркивание — под указателем */
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
 
