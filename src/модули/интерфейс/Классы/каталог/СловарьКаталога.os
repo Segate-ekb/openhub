@@ -21,7 +21,6 @@
 	Словарь.Добавить("public.catalog.title", "Каталог пакетов");
 	Словарь.Добавить("public.catalog.title.mine", "Пакеты в моём управлении");
 	Словарь.Добавить("public.catalog.title.pool", "Пакеты пула %1");
-	Словарь.Добавить("public.catalog.search.label", "Поиск");
 	Словарь.Добавить("public.catalog.search.submit", "Найти");
 	Словарь.Добавить("public.catalog.search.placeholder", "Имя пакета или его часть");
 	Словарь.Добавить("public.catalog.tabs.title", "Отборы каталога");

@@ -231,8 +231,6 @@
 	Словарь.Добавить("subscriptions.recipients.brief.pools", "пулы: %1 из %2");
 	Словарь.Добавить("subscriptions.recipients.brief.picked.of", "выбранные: %1 из %2");
 	Словарь.Добавить("subscriptions.recipients.brief.picked.pools", "%1; выбранные: %2 в %3");
-	Словарь.Добавить("subscriptions.recipients.chip.pool", "Вернуть пул «%1»");
-	Словарь.Добавить("subscriptions.recipients.chip.drop", "Убрать «%1» из выбранных");
 	Словарь.Добавить("subscriptions.recipients.chip.more", "ещё %1");
 
 	Словарь.Добавить("subscriptions.recipients.amendment.all",

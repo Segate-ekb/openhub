@@ -1072,7 +1072,6 @@
 
 	Словарь.Добавить("settings.group.member-new.title", "Добавить участника");
 	Словарь.Добавить("settings.group.member-new.lead", "Учётные записи хаба, которых в группе ещё нет.");
-	Словарь.Добавить("settings.group.member-new.filter.label", "Поиск");
 	Словарь.Добавить("settings.group.member-new.filter.placeholder", "Логин или email");
 	Словарь.Добавить("settings.group.member-new.login", "Учётная запись");
 	Словарь.Добавить("settings.group.member-new.choose", "Выберите учётную запись");
@@ -1104,7 +1103,6 @@
 	Словарь.Добавить("settings.group.policy.title", "Политика выпавших из клейма");
 	Словарь.Добавить("settings.group.policy.lead",
 		"Что делать с участником, которого IdP перестал возвращать в клейме.");
-	Словарь.Добавить("settings.group.policy.label", "Выпавших из клейма — оставлять в группе");
 	Словарь.Добавить("settings.group.policy.on", "оставлять: участник остаётся, IdP только добавляет");
 	Словарь.Добавить("settings.group.policy.off", "исключать: пропал клейм — снимается членство");
 	Словарь.Добавить("settings.group.policy.choice", "Выпавших из клейма");
