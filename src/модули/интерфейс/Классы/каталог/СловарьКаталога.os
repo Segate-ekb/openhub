@@ -22,6 +22,7 @@
 	Словарь.Добавить("public.catalog.title.mine", "Пакеты в моём управлении");
 	Словарь.Добавить("public.catalog.title.pool", "Пакеты пула %1");
 	Словарь.Добавить("public.catalog.search.label", "Поиск");
+	Словарь.Добавить("public.catalog.search.submit", "Найти");
 	Словарь.Добавить("public.catalog.search.placeholder", "Имя пакета или его часть");
 	Словарь.Добавить("public.catalog.tabs.title", "Отборы каталога");
 	Словарь.Добавить("public.catalog.tab.all", "Все пакеты");
@@ -211,6 +212,7 @@
 	Словарь.Добавить("public.landing.lead",
 		"Открытый хаб пакетов OneScript: пулы, кэширующий прокси, теги версий"
 		+ " и semver — с полной совместимостью с opm.");
+	Словарь.Добавить("public.landing.search.submit", "Найти");
 	Словарь.Добавить("public.landing.search.placeholder", "Имя пакета или его часть");
 
 	Словарь.Добавить("public.landing.pools.title", "Пулы хаба");
