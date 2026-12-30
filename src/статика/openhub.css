@@ -161,13 +161,15 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--hub-ring: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
 }
 
-.btn { --btn-height: 36px; }
+.btn { --btn-height: 36px; --btn-icon: 14px; }
+.btn:not(.btn--text) { --btn-padding: 20px; }
 .btn--small { --btn-height: 28px; }
+.btn--small:not(.btn--text) { --btn-padding: 16px; }
 .icon-btn { --icon-btn-size: 36px; }
 .field { --field-height: 44px; --field-shape: var(--md-sys-shape-corner-small); }
 .search { --search-height: 44px; --search-shape: var(--md-sys-shape-corner-small); }
 
-.tag { --tag-height: 22px; --tag-shape: var(--md-sys-shape-corner-full); }
+.tag { --tag-height: 22px; --tag-icon: 12px; --tag-shape: var(--md-sys-shape-corner-full); }
 
 .panel {
 	--panel-color: var(--hub-card);
