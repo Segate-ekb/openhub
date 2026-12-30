@@ -379,31 +379,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	background-color: var(--md-sys-color-surface-container-highest) !important;
 }
 
-/* ОЖИДАЕТ ПЕРЕНОСА вместе с экраном подписок: .field__control кит 1.0 не печатает. */
-/* --- живая форма подписки: сообщение предпросмотра и итог пробы ---------------------
-   Предпросмотр показывает уведомление так, как его покажет Telegram: простой текст
-   с переносами строк «пузырём» и под ним карточка ссылки. Разметку собирает сервер
-   элементами кита, и оформление находит её по тем же признакам, что и скрипт
-   (data-sub-*), — своих имён классов у неё нет. Итог пробы несёт состояние словом и
-   знаком, цвет — только вторая подсказка. */
-
-/* пустое поле шаблона показывает шаблон по умолчанию целиком — все его шесть строк */
-form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
-[data-sub-preview] { display: grid; gap: var(--kit-space-2); margin: var(--kit-space-2) 0; }
-[data-sub-preview][hidden] { display: none; }
-[data-sub-bubble] {
-	max-width: 32rem; padding: var(--kit-space-2) var(--kit-space-3);
-	background: var(--md-sys-color-surface-container); border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-small);
-}
-[data-sub-text] { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
-[data-sub-card] {
-	display: grid; gap: var(--kit-space-1); margin-top: var(--kit-space-2); padding-left: var(--kit-space-2);
-	border-left: 3px solid var(--md-sys-color-primary); font: var(--md-sys-typescale-body-small); overflow-wrap: anywhere;
-}
-[data-sub-result="err"] { color: var(--md-sys-color-error); white-space: pre-wrap; }
-[data-sub-trial] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2); }
-[data-sub-trial-result] [data-sub-result="ok"] { color: var(--md-sys-color-success); }
-
 
 /* --- Формы и окна ----------------------------------------------------------------------
    Узлы общее/формы: размеры прежнего вида — переменными кита. */
@@ -815,3 +790,92 @@ form:has([name="стиль"][value="special"]:checked) .tagsample .tag { --tag-c
 }
 .guide__mark { flex: none; color: var(--md-sys-color-on-surface-variant); }
 .guide__step[aria-current] .guide__mark, .guide__step--done .guide__mark { color: var(--md-sys-color-primary); }
+
+/* --- трек подписки: реестр подписок, окна подписки, живая форма --- */
+/* запись реестра: значок канала — как у источников, действия-формы стоят кнопками */
+.hub-sub .expander__start { --icon-size: 24px; }
+.hub-sub form { width: auto; }
+.hub-sub__fact { color: var(--md-sys-color-on-surface-variant); }
+.hub-sub__value { color: var(--md-sys-color-on-surface); }
+/* на телефоне тумблер и меню — строкой над записью: рядом имени и адресу не хватает места */
+@media (max-width: 599px) {
+	.hub-sub { grid-template-columns: minmax(0, 1fr); }
+	.hub-sub > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
+}
+/* способы доставки в окне шириной с телефон: длинная подпись переносится, а не обрывается */
+@media (max-width: 599px) {
+	.segments:has(> .segments__row > [data-sub-channel]) { --segments-height: 48px; }
+	.segment[data-sub-channel] { padding-inline: 8px; }
+	.segment[data-sub-channel] > .segment__label { white-space: normal; text-align: center; }
+}
+/* отметка получателя: чип, крестик которого — отправка формы */
+.hub-chip {
+	display: inline-flex; flex-flow: row nowrap; align-items: center; gap: var(--kit-space-1);
+	width: auto; min-height: 32px; padding-inline-start: 12px;
+	border-radius: var(--md-sys-shape-corner-small);
+	box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+	font: var(--md-sys-typescale-label-large);
+}
+.hub-chip--picked { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); box-shadow: none; }
+.hub-chip--off { color: var(--md-sys-color-on-surface-variant); text-decoration: line-through; }
+
+/* текст канала стоит на своём шаге, а канал выбирают на первом: номер сегмента связывает их без скрипта */
+form:has([data-sub-channel="1"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="1"]),
+form:has([data-sub-channel="2"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="2"]),
+form:has([data-sub-channel="3"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="3"]),
+form:has([data-sub-channel="4"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="4"]),
+form:has([data-sub-channel="5"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="5"]),
+form:has([data-sub-channel="6"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="6"]),
+form:has([data-sub-channel="7"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="7"]),
+form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="8"]) { display: none; }
+
+/* перечень вставок под полем текста — строкой со стрелкой, а не карточкой */
+.hub-sub-details { --expander-padding: 0px; border: 0; background: none; }
+.hub-sub-inserts { display: grid; gap: var(--kit-space-1); margin: 0; padding: 0; list-style: none; }
+
+/* Предпросмотр показывает уведомление так, как его покажет Telegram: простой текст с переносами
+   строк «пузырём» и под ним карточка ссылки. Разметку собирает сервер, оформление находит её по тем же
+   признакам, что и скрипт (data-sub-*). Итог пробы несёт состояние словом и знаком, цвет — вторая подсказка. */
+[data-sub-preview] { display: grid; gap: var(--kit-space-2); }
+[data-sub-preview][hidden] { display: none; }
+[data-sub-bubble] {
+	max-width: 32rem; padding: var(--kit-space-2) var(--kit-space-3);
+	background: var(--md-sys-color-surface-container);
+	border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-small);
+}
+[data-sub-text] { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-sub-card] {
+	display: grid; gap: var(--kit-space-1); margin-top: var(--kit-space-2); padding-left: var(--kit-space-2);
+	border-left: 3px solid var(--md-sys-color-primary); font: var(--md-sys-typescale-body-small); overflow-wrap: anywhere;
+}
+[data-sub-result="err"] { color: var(--md-sys-color-error); white-space: pre-wrap; }
+[data-sub-trial] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2); }
+[data-sub-trial-result] [data-sub-result="ok"] { color: var(--md-sys-color-success); }
+
+/* дерево галок окон «Получатели» и «Пакеты пула»: ветка — раскрывашка кита, узел — его флажок */
+.hub-tree, .hub-tree__found { display: grid; gap: var(--kit-space-3); min-width: 0; }
+.hub-tree__search { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--kit-space-2); }
+.hub-tree .expander { --expander-padding: 12px; }
+.hub-tree .expander__summary, .hub-tree .expander__actions { min-height: 48px; }
+.hub-tree .expander__summary { padding-block: 4px; }
+.hub-tree .expander__title, .hub-tree__title { font: var(--md-sys-typescale-body-large); }
+.hub-tree .expander__main > .expander__text { flex: 0 1 auto; }
+.hub-tree .segments { --segments-height: 32px; }
+.hub-tree .segment { gap: 4px; padding: 0 8px; font: var(--md-sys-typescale-label-medium); }
+.hub-tree__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kit-space-2); }
+.hub-tree__list { display: grid; margin: 0; padding: 0; list-style: none; }
+.hub-tree__list .choice__row { padding: 0; }
+.hub-tree__list .choice__note { margin-top: -8px; }
+/* режим сменили — пояснение, почему пакет был заперт, уже неправда */
+.hub-tree__list .choice:has(:enabled) .choice__note { display: none; }
+.hub-tree__note { margin: 0; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+.hub-tree__row, .hub-tree__chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2); }
+.hub-tree__row[hidden] { display: none; }
+.hub-chip__drop { position: relative; display: inline-flex; padding: 7px; cursor: pointer; }
+.hub-chip:has(.hub-chip__drop :checked) > :first-child { text-decoration: line-through; opacity: .6; }
+.hub-chip:has(.hub-chip__drop :focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+@media (max-width: 599px) {
+	.hub-tree .expander--actions { grid-template-columns: minmax(0, 1fr); }
+	.hub-tree .expander--actions > .expander__actions { grid-row: 2; grid-column: 1; justify-content: flex-start; min-height: 0; padding: 0 12px 8px; }
+	.hub-tree .expander__details::details-content { grid-row: 3; }
+}
