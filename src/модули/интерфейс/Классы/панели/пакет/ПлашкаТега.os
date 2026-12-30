@@ -113,14 +113,14 @@
 
 	Подпись = Тексты.Текст("settings.package.tag-new.preview.chip");
 	Возврат Кит.Тег("figure",
-			Кит.Тег("figcaption", Подпись).Класс("tagsample__label"),
+			Кит.Тег("figcaption", Подпись).Класс("sample__label"),
 			Кит.Тег("div",
 				ТемаОбразца("light", Тексты.Текст("settings.tags.preview.light")),
 				ТемаОбразца("dark", Тексты.Текст("settings.tags.preview.dark")))
-				.Класс("tagsample__themes").Атрибут("role", "group")
+				.Класс("sample__themes").Атрибут("role", "group")
 				.Атрибут("aria-label", Тексты.Текст("settings.tags.preview.theme")),
-			Кит.Тег("div", Образец(Конструктор)).Класс("tagsample__frame"))
-		.Класс("tagsample").Атрибут("data-tag-sample", Тексты.Текст("settings.package.tag-new.preview.sample"));
+			Кит.Тег("div", Образец(Конструктор)).Класс("sample__frame"))
+		.Класс("sample").Атрибут("data-tag-sample", Тексты.Текст("settings.package.tag-new.preview.sample"));
 
 КонецФункции
 
@@ -205,7 +205,7 @@
 			Кит.Тег("input").Класс("visually-hidden").Атрибут("type", "radio").Атрибут("form", "-")
 				.Атрибут("name", "тема_образца").Атрибут("value", Тема),
 			Подпись)
-		.Класс("tagsample__theme");
+		.Класс("sample__theme");
 
 КонецФункции
 

@@ -272,6 +272,16 @@
 	Словарь.Добавить("settings.hub.storage.env.note", "Меняется переменными окружения");
 
 	// брендирование: образец шапки, логотип и иконка
+	Словарь.Добавить("settings.hub.branding.assets.replace", "Заменить");
+	Словарь.Добавить("settings.hub.branding.assets.actions", "Действия: %1");
+	Словарь.Добавить("settings.hub.branding.assets.reset", "Вернуть стандартную");
+	Словарь.Добавить("settings.hub.branding.assets.reset.title", "Вернуть стандартную картинку: %1?");
+	Словарь.Добавить("settings.hub.branding.assets.reset.lead",
+		"Загруженная картинка удалится, на её место встанет стандартная.");
+	Словарь.Добавить("settings.hub.branding.assets.reset.ok", "Вернуть стандартную");
+	Словарь.Добавить("settings.hub.branding.preview.theme", "Тема образца");
+	Словарь.Добавить("settings.hub.branding.preview.light", "Светлая");
+	Словарь.Добавить("settings.hub.branding.preview.dark", "Тёмная");
 	Словарь.Добавить("settings.hub.branding.preview.title", "Так увидят посетители");
 	Словарь.Добавить("settings.hub.branding.preset.accent", "+ свой акцент");
 	Словарь.Добавить("settings.hub.branding.preview.button", "Кнопка акцента");
@@ -1151,6 +1161,9 @@
 	Словарь.Добавить("providers.field.label.hint", "Текст кнопки на странице входа");
 	Словарь.Добавить("providers.field.icon", "Значок");
 	Словарь.Добавить("providers.icon.default", "По издателю");
+	Словарь.Добавить("providers.icon.search", "Найти значок");
+	Словарь.Добавить("providers.icon.found", "Найдено: %1");
+	Словарь.Добавить("providers.icon.brands", "Бренды");
 	Словарь.Добавить("providers.field.scope", "Области (scope)");
 	Словарь.Добавить("providers.field.scope.example", "пусто — прежние области");
 	Словарь.Добавить("providers.field.scope.help",

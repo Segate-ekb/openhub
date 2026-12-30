@@ -274,7 +274,7 @@
 	КонецЦикла;
 	Возврат Кит.Раскрывашка(Тексты.Текст("subscriptions.form.text.hint.more"), Перечень,
 			(Новый Пояснение(Тексты.Текст("subscriptions.form.text.inserts.rules"))).Мелкое())
-		.Класс("hub-sub-details");
+		.Класс("hub-details");
 
 КонецФункции
 
