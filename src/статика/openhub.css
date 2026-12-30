@@ -398,31 +398,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 .savebar--dirty { box-shadow: var(--md-sys-elevation-level3); }
 
-/* ОЖИДАЕТ ПЕРЕНОСА вместе с экраном подписок: .field__control кит 1.0 не печатает. */
-/* --- живая форма подписки: сообщение предпросмотра и итог пробы ---------------------
-   Предпросмотр показывает уведомление так, как его покажет Telegram: простой текст
-   с переносами строк «пузырём» и под ним карточка ссылки. Разметку собирает сервер
-   элементами кита, и оформление находит её по тем же признакам, что и скрипт
-   (data-sub-*), — своих имён классов у неё нет. Итог пробы несёт состояние словом и
-   знаком, цвет — только вторая подсказка. */
-
-/* пустое поле шаблона показывает шаблон по умолчанию целиком — все его шесть строк */
-form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
-[data-sub-preview] { display: grid; gap: var(--kit-space-2); margin: var(--kit-space-2) 0; }
-[data-sub-preview][hidden] { display: none; }
-[data-sub-bubble] {
-	max-width: 32rem; padding: var(--kit-space-2) var(--kit-space-3);
-	background: var(--md-sys-color-surface-container); border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-small);
-}
-[data-sub-text] { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
-[data-sub-card] {
-	display: grid; gap: var(--kit-space-1); margin-top: var(--kit-space-2); padding-left: var(--kit-space-2);
-	border-left: 3px solid var(--md-sys-color-primary); font: var(--md-sys-typescale-body-small); overflow-wrap: anywhere;
-}
-[data-sub-result="err"] { color: var(--md-sys-color-error); white-space: pre-wrap; }
-[data-sub-trial] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2); }
-[data-sub-trial-result] [data-sub-result="ok"] { color: var(--md-sys-color-success); }
-
 /* --- брендирование: образец шапки и слоты картинок ----------------------------------
    Образец — узел кита, а что внутри рамки, решает хаб: мини-шапка, ряд акцента и подвал,
    их находят по признакам data-brand-preview. Ряд акцента перекрашивает сам кит: зеркало
@@ -506,3 +481,53 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 /* Настройка, которая сохраняется сразу: запасная кнопка — в строке с ней. */
 .hub-instant { flex-flow: row wrap; align-items: center; }
 .hub-instant > .form__actions { margin: 0; }
+
+/* --- трек подписки: реестр подписок, окна подписки, живая форма --- */
+/* запись реестра: значок канала — как у источников, действия-формы стоят кнопками */
+.hub-sub .expander__start { --icon-size: 24px; }
+.hub-sub form { width: auto; }
+.hub-sub__fact { white-space: nowrap; color: var(--md-sys-color-on-surface-variant); }
+.hub-sub__value { color: var(--md-sys-color-on-surface); }
+/* отметка получателя: чип, крестик которого — отправка формы */
+.hub-chip {
+	display: inline-flex; flex-flow: row nowrap; align-items: center; gap: var(--kit-space-1);
+	width: auto; min-height: 32px; padding-inline-start: 12px;
+	border-radius: var(--md-sys-shape-corner-small);
+	box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+	font: var(--md-sys-typescale-label-large);
+}
+.hub-chip--picked { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); box-shadow: none; }
+.hub-chip--off { color: var(--md-sys-color-on-surface-variant); text-decoration: line-through; }
+
+/* текст канала стоит на своём шаге, а канал выбирают на первом: номер сегмента связывает их без скрипта */
+form:has([data-sub-channel="1"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="1"]),
+form:has([data-sub-channel="2"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="2"]),
+form:has([data-sub-channel="3"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="3"]),
+form:has([data-sub-channel="4"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="4"]),
+form:has([data-sub-channel="5"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="5"]),
+form:has([data-sub-channel="6"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="6"]),
+form:has([data-sub-channel="7"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="7"]),
+form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="8"]) { display: none; }
+
+/* перечень вставок под полем текста — строкой со стрелкой, а не карточкой */
+.hub-sub-details { --expander-padding: 0px; border: 0; background: none; }
+.hub-sub-inserts { display: grid; gap: var(--kit-space-1); margin: 0; padding: 0; list-style: none; }
+
+/* Предпросмотр показывает уведомление так, как его покажет Telegram: простой текст с переносами
+   строк «пузырём» и под ним карточка ссылки. Разметку собирает сервер, оформление находит её по тем же
+   признакам, что и скрипт (data-sub-*). Итог пробы несёт состояние словом и знаком, цвет — вторая подсказка. */
+[data-sub-preview] { display: grid; gap: var(--kit-space-2); }
+[data-sub-preview][hidden] { display: none; }
+[data-sub-bubble] {
+	max-width: 32rem; padding: var(--kit-space-2) var(--kit-space-3);
+	background: var(--md-sys-color-surface-container);
+	border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-small);
+}
+[data-sub-text] { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-sub-card] {
+	display: grid; gap: var(--kit-space-1); margin-top: var(--kit-space-2); padding-left: var(--kit-space-2);
+	border-left: 3px solid var(--md-sys-color-primary); font: var(--md-sys-typescale-body-small); overflow-wrap: anywhere;
+}
+[data-sub-result="err"] { color: var(--md-sys-color-error); white-space: pre-wrap; }
+[data-sub-trial] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2); }
+[data-sub-trial-result] [data-sub-result="ok"] { color: var(--md-sys-color-success); }
