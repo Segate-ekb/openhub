@@ -697,6 +697,8 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 }
 /* «Забыли пароль?» над полем пароля */
 .access-recover { font: var(--md-sys-typescale-label-large); letter-spacing: var(--md-sys-typescale-label-large-tracking); }
+/* лид под именем страницы — тише самой страницы */
+.narrow-page__head > p { color: var(--md-sys-color-on-surface-variant); }
 /* Атрибуция базы стран: в узкой колонке — по центру. */
 .narrow-page > .geo-note { text-align: center; }
 
