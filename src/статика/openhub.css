@@ -33,6 +33,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hub-page { padding-block: 32px 64px; }
 .hub-footer { --footer-color: transparent; border-top: 1px solid var(--md-sys-color-outline-variant); }
 
+.hub-footer .footer__inner { padding-block: 20px; }
+@media (max-width: 599.98px) { .hub-page { padding-block-start: 20px; } }
+
 .narrow-page { max-width: 360px; margin: 32px auto 0; }
 .narrow-page__head { text-align: center; }
 .narrow-page__head > img { width: auto; height: 48px; }
@@ -238,6 +241,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .copyable { --copyable-size: .875rem; }
 .prose h1 { font: var(--md-sys-typescale-headline-medium); }
 .prose h2 { font: var(--md-sys-typescale-title-large); }
+
+/* крошки: открытая страница — тоном пути; на телефоне путь целиком */
+.breadcrumbs__current { color: inherit; }
+@media (max-width: 599.98px) {
+	.breadcrumbs .breadcrumbs__item { display: flex; }
+	.breadcrumbs .breadcrumbs__item::before { content: none; }
+}
 
 .alert { --alert-shape: var(--md-sys-shape-corner-small); --alert-padding: 12px; }
 
