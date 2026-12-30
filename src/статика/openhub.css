@@ -1,16 +1,15 @@
-/* OpenHub — лист инсталляции: то, чего нет и не может быть в UI-ките.
+/* OpenHub — лист инсталляции: облик хаба на узлах UI-кита и его собственные узлы.
  *
- * ВТОРОЙ В КАСКАДЕ. Базовый лист кита (oscript-ui.css) приезжает первым тегом <link>,
- * этот — вторым, поэтому правило отсюда перебивает китовое той же специфичностью.
- * Всё, что рисует примитивы кита, живёт в его листе; сюда попадает только то, чей
- * печатающий живёт в хабе.
+ * СИЛЬНЕЕ ЛИСТА КИТА. Правила кита лежат в слоях каскада (@layer), здесь слоёв нет — поэтому
+ * правило отсюда побеждает без !important. Облик узлов кита меняют их переменными
+ * (--btn-height, --panel-color…), раздел «Облик кита».
  *
  * ХЕШ СОДЕРЖИМОГО В АДРЕСЕ. Файл лежит на диске БЕЗ версии в имени, а отдаётся по адресу
  * /static/openhub-<хеш>.css, где хеш — префикс SHA-256 этого файла (считает
- * ОтпечаткиСтатики кита). Любая правка сама меняет адрес.
+ * ОтпечаткиСтатики). Любая правка сама меняет адрес.
  *
  * НИ ОДНОГО ЦВЕТА. Значения берутся из CSS-переменных, которые сервер печатает инлайном
- * в <head> (ТокеныТемы кита).
+ * в <head> (ТокеныТемы).
  */
 
 /* === Рамка =======================================================================
@@ -149,6 +148,217 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 /* Страница сбоя: номер запроса — сразу за названием. */
 .failure-request { --props-name-width: max-content; }
 
+/* ==== Облик кита ================================================================
+   Прежние размеры и поверхности хаба — переменными компонентов кита. Правило по внутреннему
+   классу кита стоит только там, где переменной нет. */
+
+:root {
+	/* пятый шаг отступов — 20: поля панели и колонки страницы */
+	--kit-space-5: calc(20px * var(--kit-space-scale));
+
+	/* поверхность панели и карточки: в тёмной теме на тон выше */
+	--hub-card: light-dark(var(--md-sys-color-surface-container-low), var(--md-sys-color-surface-container));
+	--hub-ring: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+}
+
+.btn { --btn-height: 36px; }
+.btn--small { --btn-height: 28px; }
+.icon-btn { --icon-btn-size: 36px; }
+.field { --field-height: 44px; --field-shape: var(--md-sys-shape-corner-small); }
+.search { --search-height: 44px; --search-shape: var(--md-sys-shape-corner-small); }
+
+.tag { --tag-height: 22px; --tag-shape: var(--md-sys-shape-corner-full); }
+
+.panel {
+	--panel-color: var(--hub-card);
+	--panel-border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+}
+.panel--danger { --panel-border-color: var(--md-sys-color-error); }
+.card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
+
+.props { --props-gap: 4px; --props-name-width: max-content; }
+@media (max-width: 599.98px) { .props { --props-gap: 12px; } }
+
+.table {
+	--table-border-width: 1px;
+	--table-shape: var(--md-sys-shape-corner-medium);
+	--table-head-color: var(--md-sys-color-surface-container);
+	--table-head-height: 40px;
+	--table-row-height: 40px;
+	--table-padding: 12px;
+	--table-card-padding: 12px;
+	--table-label-width: 100%;
+}
+/* имя в таблице узнают по цвету; подчёркивание — под указателем */
+.table .link:not(:hover) { text-decoration: none; }
+
+.alert { --alert-shape: var(--md-sys-shape-corner-small); --alert-padding: 12px; }
+
+/* пустое состояние на своей подложке, значок — в круге; переменных подложки и круга у кита нет */
+.empty {
+	--empty-padding: 48px;
+	--empty-icon-size: 64px;
+	--empty-title-font: var(--md-sys-typescale-title-medium);
+	border-radius: var(--md-sys-shape-corner-large);
+	background: var(--md-sys-color-surface-container-low);
+}
+.empty__icon {
+	padding: 16px;
+	border-radius: var(--md-sys-shape-corner-full);
+	background: var(--md-sys-color-surface-container-highest);
+}
+/* компактное: пустой список внутри панели — слово .Класс("empty--compact") */
+.empty--compact { --empty-padding: 16px; --empty-icon-size: 40px; }
+.empty--compact .empty__icon { padding: 10px; }
+
+/* высоты шапки раскрывашки переменной нет */
+.expander__summary, .expander__actions { min-height: 48px; }
+
+/* ==== Узлы раскладки ============================================================
+   Свои узлы хаба: общее/раскладка и общее/настройки/ДомНастроек. Классы здесь — хаба, не кита. */
+
+/* --- дом настроек (ДомНастроек): слева разделы, справа панели --- */
+
+.settings__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--kit-space-3); }
+.settings__object {
+	color: var(--md-sys-color-primary);
+	font: var(--md-sys-typescale-body-large);
+	font-family: var(--md-ref-typeface-mono);
+}
+.settings__lead { max-width: 70ch; margin-top: var(--kit-space-2); }
+.settings__current {
+	display: none;
+	align-items: center;
+	gap: var(--kit-space-2);
+	margin: var(--kit-space-3) 0 0;
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-title-small);
+}
+.settings__layout { display: flex; align-items: flex-start; gap: var(--kit-space-6); }
+.settings__panes { flex: 1; }
+.settings__nav {
+	--icon-size: 16px;
+	position: sticky;
+	top: calc(var(--scaffold-header-height, 0px) + var(--kit-space-4));
+	flex: 0 0 220px;
+}
+/* у крошек цель нажатия 48, а строка пути места столько не занимает */
+.settings > .breadcrumbs { margin-block: -14px; }
+
+/* Колонка разделов плотнее ящика кита; зазора строк, полей и линии рубрики переменными не задать. */
+.settings__nav .nav { --nav-item-height: 36px; }
+.settings__nav .nav__list { display: grid; gap: 2px; }
+.settings__nav .nav__link { gap: var(--kit-space-2); padding-right: var(--kit-space-4); }
+.settings__nav .nav__title {
+	padding: var(--kit-space-3) var(--kit-space-4) var(--kit-space-1);
+	color: var(--md-sys-color-on-surface-variant);
+}
+.settings__nav .nav__item > .nav__section { margin-top: 0; padding-top: 0; border-top: 0; }
+.settings__danger {
+	--nav-selected: var(--md-sys-color-error-container);
+	--nav-on-selected: var(--md-sys-color-on-error-container);
+}
+.settings__danger:not([aria-current]) { color: var(--md-sys-color-error); }
+
+/* на телефоне разделы — в едином меню, а шапка называет открытый */
+@media (max-width: 900px) {
+	.settings__layout { flex-direction: column; align-items: stretch; }
+	.settings__nav { display: none; }
+	.settings__current { display: flex; }
+}
+
+/* --- шапка объекта (ШапкаОбъекта): пул, пакет --- */
+
+.objhead { display: grid; gap: var(--kit-space-2); }
+.objhead__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--kit-space-4); }
+.objhead__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kit-space-2); min-width: 0; }
+.objhead__title > .icon { align-self: center; color: var(--md-sys-color-primary); }
+.objhead__mark { align-self: center; display: inline-flex; color: var(--md-sys-color-primary); }
+.objhead__lead { max-width: 70ch; }
+.objhead__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kit-space-1) var(--kit-space-3);
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-medium);
+}
+.objhead__meta-item + .objhead__meta-item::before { content: "·"; margin-right: var(--kit-space-2); }
+
+/* --- карточка объекта в списке (КарточкаОбъекта) --- */
+
+.objcard-list { display: flex; flex-direction: column; gap: var(--kit-space-3); }
+.objcard {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding: var(--kit-space-3) var(--kit-space-4);
+	border-radius: var(--md-sys-shape-corner-large);
+	background: var(--hub-card);
+	box-shadow: var(--hub-ring), var(--md-sys-elevation-level1);
+	transition: box-shadow var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard);
+}
+.objcard:hover { box-shadow: var(--hub-ring), var(--md-sys-elevation-level2); }
+.objcard__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--kit-space-2) var(--kit-space-3);
+	container-type: inline-size;
+}
+.objcard__name {
+	flex: 1 1 0;
+	min-width: min(9ch, 100%);
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.objcard__name > .icon { margin-right: var(--kit-space-2); color: var(--md-sys-color-primary); }
+.objcard__chips { flex: none; max-width: 100%; }
+.objcard__actions { flex: none; margin-left: auto; }
+@container (max-width: 28rem) { .objcard__chips { order: 1; flex: 1 0 100%; } }
+.objcard__desc {
+	display: -webkit-box;
+	margin-top: var(--kit-space-1);
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+}
+.objcard__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kit-space-1) var(--kit-space-3);
+	margin-top: auto;
+	padding-top: var(--kit-space-2);
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-body-small);
+}
+.objcard__meta-item, .objhead__meta-item {
+	--icon-size: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--kit-space-1);
+	white-space: nowrap;
+}
+:is(.objcard__name, .objcard__meta, .objhead__meta) .link:not(:hover) { text-decoration: none; }
+
+/* --- метки, лишние — под «ещё N» (СвёрнутыйРяд) --- */
+
+.tag-row__more { display: inline-flex; }
+.tag-row__count {
+	padding: 2px var(--kit-space-3);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-small);
+	color: var(--md-sys-color-on-surface-variant);
+	font: var(--md-sys-typescale-label-medium);
+	list-style: none;
+	cursor: pointer;
+}
+.tag-row__count::-webkit-details-marker { display: none; }
+.tag-row__count:hover { background: color-mix(in srgb, currentColor var(--kit-state-hover), transparent); }
+.tag-row__more[open] > .tag-row__count { margin-bottom: var(--kit-space-1); }
+.tag-row__more[open] { display: block; }
+
 /* --- требования к паролю рядом с полем ввода -------------------------------------
    Список печатает сервер, спросив политику; скрипт лишь помечает выполненные по мере
    набора. Состояние несёт СИМВОЛ отметки, а не только цвет: без цвета список читается
@@ -158,13 +368,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
    и скрипт находят его по тем же признакам (data-pwreq, data-pwrule, data-pwmark),
    а не по второму, параллельному адресу. Классы состояния добавляет скрипт. */
 
-[data-pwreq] { margin: var(--space-2) 0 0; font-size: var(--font-size-small); color: var(--color-text-muted); }
-[data-pwreq] > p { margin: 0 0 var(--space-1); }
+[data-pwreq] { margin: var(--kit-space-2) 0 0; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
+[data-pwreq] > p { margin: 0 0 var(--kit-space-1); }
 [data-pwreq] > ul { list-style: none; margin: 0; padding: 0; }
-[data-pwrule] { display: flex; gap: var(--space-2); align-items: baseline; }
+[data-pwrule] { display: flex; gap: var(--kit-space-2); align-items: baseline; }
 [data-pwmark] { flex: 0 0 1em; text-align: center; }
-.pwreq__item--ok { color: var(--color-success); }
-.pwreq__item--fail { color: var(--color-danger); }
+.pwreq__item--ok { color: var(--md-sys-color-success); }
+.pwreq__item--fail { color: var(--md-sys-color-error); }
 
 /* --- подсветка кода в README ----------------------------------------------------
    Блок кода с языком раскрашивает в браузере скрипт oscript-md: он заменяет блок своим
@@ -173,16 +383,18 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
    тот же, что у кода без языка, а от темы GitHub приходят только цвета слов, и те
    выбирает color-scheme темы хаба. Атрибут style перебивает только !important. */
 
-.prose pre[style] { background-color: var(--color-surface-alt) !important; }
+.prose pre[style] { background-color: var(--md-sys-color-surface-container) !important; }
 
+/* ОЖИДАЕТ ПЕРЕНОСА вместе с узлом формы: класс savebar кит 1.0 не печатает. */
 /* --- панель сохранения: «есть несохранённое» ------------------------------------
    Сама панель — компонент кита, а вот состояние «форма тронута» навешивает скрипт
    ЭТОЙ инсталляции (openhub.js, раздел «панель сохранения»). Кит скриптов не везёт
    и такого класса никогда не создаёт, поэтому правило состояния живёт здесь — рядом
    с тем, кто его ставит. */
 
-.savebar--dirty { box-shadow: var(--shadow-lg); }
+.savebar--dirty { box-shadow: var(--md-sys-elevation-level3); }
 
+/* ОЖИДАЕТ ПЕРЕНОСА вместе с экраном подписок: .field__control кит 1.0 не печатает. */
 /* --- живая форма подписки: сообщение предпросмотра и итог пробы ---------------------
    Предпросмотр показывает уведомление так, как его покажет Telegram: простой текст
    с переносами строк «пузырём» и под ним карточка ссылки. Разметку собирает сервер
@@ -192,20 +404,20 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* пустое поле шаблона показывает шаблон по умолчанию целиком — все его шесть строк */
 form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
-[data-sub-preview] { display: grid; gap: var(--space-2); margin: var(--space-2) 0; }
+[data-sub-preview] { display: grid; gap: var(--kit-space-2); margin: var(--kit-space-2) 0; }
 [data-sub-preview][hidden] { display: none; }
 [data-sub-bubble] {
-	max-width: 32rem; padding: var(--space-2) var(--space-3);
-	background: var(--color-surface-alt); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+	max-width: 32rem; padding: var(--kit-space-2) var(--kit-space-3);
+	background: var(--md-sys-color-surface-container); border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-small);
 }
 [data-sub-text] { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
 [data-sub-card] {
-	display: grid; gap: var(--space-1); margin-top: var(--space-2); padding-left: var(--space-2);
-	border-left: 3px solid var(--color-accent); font-size: var(--font-size-small); overflow-wrap: anywhere;
+	display: grid; gap: var(--kit-space-1); margin-top: var(--kit-space-2); padding-left: var(--kit-space-2);
+	border-left: 3px solid var(--md-sys-color-primary); font: var(--md-sys-typescale-body-small); overflow-wrap: anywhere;
 }
-[data-sub-result="err"] { color: var(--color-danger); white-space: pre-wrap; }
-[data-sub-trial] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-[data-sub-trial-result] [data-sub-result="ok"] { color: var(--color-success); }
+[data-sub-result="err"] { color: var(--md-sys-color-error); white-space: pre-wrap; }
+[data-sub-trial] { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-2); }
+[data-sub-trial-result] [data-sub-result="ok"] { color: var(--md-sys-color-success); }
 
 /* --- брендирование: образец шапки и слоты картинок ----------------------------------
    Образец — узел кита, а что внутри рамки, решает хаб: мини-шапка, ряд акцента и подвал,
@@ -214,21 +426,22 @@ form:has([data-sub-preview]) textarea.field__control { min-height: 10.5em; }
    вместе с выключенным тумблером — так, как его спрячет шапка; пометка «+ свой акцент» у
    пресета — вместе с опустевшим полем акцента. */
 
-[data-brand-preview="head"], [data-brand-preview="accent"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-[data-brand-preview="head"] { padding-bottom: var(--space-3); border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+[data-brand-preview="head"], [data-brand-preview="accent"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
+[data-brand-preview="head"] { padding-bottom: var(--kit-space-3); border-bottom: 1px solid var(--md-sys-color-outline-variant); }
 [data-brand-preview="head"] > img { height: 28px; width: auto; }
-[data-brand-preview="name"] { margin-right: auto; font: var(--type-title-medium); }
-[data-brand-preview="accent"] { padding: var(--space-3) 0; }
+[data-brand-preview="name"] { margin-right: auto; font: var(--md-sys-typescale-title-medium); }
+[data-brand-preview="accent"] { padding: var(--kit-space-3) 0; }
 [data-brand-preview="foot"] {
-	margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--md-sys-color-outline-variant);
+	margin: 0; padding-top: var(--kit-space-3); border-top: 1px solid var(--md-sys-color-outline-variant);
 }
 form:has(input[type="checkbox"][name="show_name"]:not(:checked)) [data-brand-preview="name"] { display: none; }
 form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent"] { display: none; }
 [data-brand-slot] {
-	display: grid; gap: var(--space-2); padding: var(--space-3);
+	display: grid; gap: var(--kit-space-2); padding: var(--kit-space-3);
 	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
 }
 
+/* ОЖИДАЕТ ПЕРЕНОСА вместе с окном тега: признак data-mirror-стиль печатал кит 0.13. */
 /* --- образец плашки тега в окне «Оформление» ----------------------------------------
    Плашку образца сервер печатает в виде выбранного стиля, а выбранный стиль кит зеркалит в её
    признак (data-mirror-стиль — слово ЗеркалоПризнаком): вид по нему задаёт этот лист. Роли
@@ -236,13 +449,14 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
    соответствие сверяет СлойПредставления_Тесты). Значок, выбранный сеткой, скрипт кита кладёт
    в плашку сам. Без скрипта признак — значение, напечатанное сервером. */
 
-.tag[data-mirror-стиль] { --_bg: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface-variant); }
-.tag[data-mirror-стиль="stable"] { --_bg: var(--md-sys-color-success-container); color: var(--md-sys-color-on-success-container); }
-.tag[data-mirror-стиль="prerelease"] { --_bg: var(--md-sys-color-warning-container); color: var(--md-sys-color-on-warning-container); }
-.tag[data-mirror-стиль="deprecated"] { --_bg: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
-.tag[data-mirror-стиль="special"] { --_bg: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.tag[data-mirror-стиль] { --tag-color: var(--md-sys-color-surface-container-highest); --tag-text-color: var(--md-sys-color-on-surface-variant); }
+.tag[data-mirror-стиль="stable"] { --tag-color: var(--md-sys-color-success-container); --tag-text-color: var(--md-sys-color-on-success-container); }
+.tag[data-mirror-стиль="prerelease"] { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
+.tag[data-mirror-стиль="deprecated"] { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
+.tag[data-mirror-стиль="special"] { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
 
 
+/* ОЖИДАЕТ ПЕРЕНОСА вместе с полями настроек: классов toggle, from-config, section__* в ките 1.0 нет. */
 /* --- источник значения у настройки ----------------------------------------------------
    Поле настройки и плашку его источника сервер печатает одним узлом с признаками
    data-setting и data-source (ПоляНастроек.Настройка). Плашка стоит справа от поля по высоте
@@ -253,17 +467,17 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 [data-setting] {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 10.5rem;
-	column-gap: var(--space-3);
+	column-gap: var(--kit-space-3);
 	align-items: start;
 }
 [data-setting] > :last-child { justify-self: start; margin-top: 11px; }
 [data-setting]:has(.toggle) > :last-child { margin-top: 9px; }
-[data-setting]:has(> .from-config) > :last-child { margin-top: calc(var(--space-4) + 11px); }
+[data-setting]:has(> .from-config) > :last-child { margin-top: calc(var(--kit-space-4) + 11px); }
 @media (max-width: 640px) {
 	[data-setting] { grid-template-columns: minmax(0, 1fr); }
-	[data-setting] > :last-child { grid-row: 1; justify-self: end; margin: 0 0 var(--space-1); }
+	[data-setting] > :last-child { grid-row: 1; justify-self: end; margin: 0 0 var(--kit-space-1); }
 	[data-setting]:has(.toggle) > :last-child,
-	[data-setting]:has(> .from-config) > :last-child { margin: 0 0 var(--space-1); }
+	[data-setting]:has(> .from-config) > :last-child { margin: 0 0 var(--kit-space-1); }
 }
 
 /* Формы сброса скрыты: их шлют кнопки плашек «изменено» атрибутом form. В шапке секции-формы
