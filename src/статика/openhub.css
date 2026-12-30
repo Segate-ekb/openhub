@@ -560,7 +560,8 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .install-config { --icon-size: 18px; --expander-shape: var(--md-sys-shape-corner-large); background: var(--hub-card); }
 .command__note { max-width: none; }
 
-/* таблицы версий: команда не уже 240, история канала раскрывается строками */
+/* таблицы версий: колонка команды не уже 280 (класс колонки кит ставит на заголовок), история канала раскрывается строками */
 .versions__code { font: inherit; font-family: var(--md-ref-typeface-mono); letter-spacing: 0; white-space: nowrap; }
-td.versions__install { min-width: 240px; }
+.versions__install { min-width: 280px; }
+.table__value > details { padding-block: var(--kit-space-2); }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
