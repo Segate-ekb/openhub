@@ -560,7 +560,6 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 /* номер версии — заглавие строки: моноширинный, но без подложки кода */
 .hub-version-name { padding: 0; background: none; }
 
-.hub-instant > .form__actions { margin: 0; }
 
 /* --- трек кабинет: выбор значка тега (СеткаЗначковТега) ---------------------------------
    Переключатель невидим и растянут поверх ячейки: щелчок и стрелки клавиатуры — его. Поиск
@@ -592,6 +591,13 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 /* Вид правила: длинные подписи сегментов переносятся, а не обрываются многоточием. */
 .tagkinds .segment { height: auto; min-height: var(--segments-height, 40px); padding-block: 4px; }
 .tagkinds .segment__label { white-space: normal; text-align: center; }
+@media (width < 600px) {
+	.tagkinds .segment { padding-inline: 6px; }
+	.tagkinds .segment__check { display: none; }
+}
+
+/* Слово состояния у тумблера не рвётся посередине: подпись рядом с ним переносится сама. */
+.switch__state { white-space: nowrap; }
 
 /* --- трек кабинет: образец плашки тега в окне «Оформление» (ПлашкаТега.Предпросмотр) ------
    Сервер печатает сохранённое; выбранный в окне стиль повторяет этот лист, без скрипта. Роли
@@ -620,3 +626,16 @@ form:has([name="стиль"][value="stable"]:checked) .tagsample .tag { --tag-co
 form:has([name="стиль"][value="prerelease"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
 form:has([name="стиль"][value="deprecated"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
 form:has([name="стиль"][value="special"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
+
+/* --- трек кабинет: путь первой публикации (ВитринаПервойПубликации) --------------------- */
+.guide { display: grid; gap: var(--kit-space-3); margin: 0; padding: 0; list-style: none; }
+.guide__step {
+	display: flex; gap: var(--kit-space-3); padding: var(--kit-space-3) var(--kit-space-4);
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
+}
+.guide__step[aria-current] {
+	border-color: var(--md-sys-color-primary);
+	background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+}
+.guide__mark { flex: none; color: var(--md-sys-color-on-surface-variant); }
+.guide__step[aria-current] .guide__mark, .guide__step--done .guide__mark { color: var(--md-sys-color-primary); }
