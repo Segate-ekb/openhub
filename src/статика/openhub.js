@@ -377,7 +377,9 @@
 
 /* --- Формы и окна ----------------------------------------------------------------------
  * Слова отказов словаря хаба вместо слов браузера: их несёт data-form-errors формы (СтрокиФорм).
- * Окно с data-close-to (секрет показан один раз) закрывается уходом со страницы. */
+ * Окно с data-close-to (секрет показан один раз) закрывается уходом со страницы.
+ * Удача ([data-notice], role=status), пришедшая без перезагрузки, — снекбаром: правят и внизу длинного
+ * списка, где верха страницы не видно. Отказ и всё, что было на странице сразу, стоит на месте. */
 (function () {
 	'use strict';
 
@@ -413,4 +415,20 @@
 		var куда = событие.target.getAttribute && событие.target.getAttribute('data-close-to');
 		if (куда) { location.assign(куда); }
 	}, true);
+
+	var прежние = new WeakSet();
+
+	function удачи() {
+		return Array.from(document.querySelectorAll('[data-notice][role="status"]'))
+			.filter(function (узел) { return !прежние.has(узел); });
+	}
+
+	удачи().forEach(function (узел) { прежние.add(узел); });
+
+	document.addEventListener('kit:update', function () {
+		удачи().forEach(function (узел) {
+			document.dispatchEvent(new CustomEvent('kit:snackbar', { detail: { text: узел.textContent.trim() } }));
+			узел.remove();
+		});
+	});
 })();
