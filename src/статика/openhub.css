@@ -488,3 +488,19 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
    они единственное, что лежит вне её <form>, и место действий шапке от них не нужно. */
 .section__head--actions:not(:has(> .section__actions > :not([data-setting-reset]))) { display: block; }
 .section__actions:not(:has(> :not([data-setting-reset]))) { display: none; }
+
+/* --- Формы и окна ----------------------------------------------------------------------
+   Узлы общее/формы: размеры прежнего вида — переменными кита. */
+
+.hub-window--wide { --dialog-width: 640px; }
+.hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
+
+/* Отбор списка: поля в ряд делят место поровну, на телефоне каждое в своей строке. */
+.hub-filter > .field { flex: 1 1 180px; }
+@media (max-width: 599px) {
+	.hub-filter > * { flex: 1 1 100%; }
+}
+
+/* Настройка, которая сохраняется сразу: запасная кнопка — в строке с ней. */
+.hub-instant { display: flex; flex-wrap: wrap; align-items: center; }
+.hub-instant > .form__actions { margin: 0; }

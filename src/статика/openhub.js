@@ -347,3 +347,43 @@
 		запустить();
 	}
 })();
+
+/* --- Формы и окна ----------------------------------------------------------------------
+ * Слова отказов словаря хаба вместо слов браузера: их несёт data-form-errors формы (СтрокиФорм).
+ * Окно с data-close-to (секрет показан один раз) закрывается уходом со страницы. */
+(function () {
+	'use strict';
+
+	var ТИПЫ = { number: 'number', email: 'email', url: 'url', date: 'date' };
+
+	function слова(форма) {
+		var носитель = форма && форма.hasAttribute('data-form-errors') ? форма
+			: document.querySelector('form[data-form-errors]');
+		try { return носитель ? JSON.parse(носитель.getAttribute('data-form-errors')) : {}; } catch (сбой) { return {}; }
+	}
+
+	// Своё слово поля сильнее общего; «%1» — предел, который стоит на самом поле.
+	function подставить(поле) {
+		var отказы = слова(поле.form);
+		var общие = { type: отказы[ТИПЫ[поле.type]] };
+		['required', 'pattern', 'minlength', 'maxlength', 'min', 'max'].forEach(function (имя) {
+			общие[имя] = отказы[имя] && отказы[имя].replace('%1', поле.getAttribute(имя) || '');
+		});
+		if (поле.tagName === 'SELECT') { общие.required = отказы.choice; }
+		Object.keys(общие).forEach(function (имя) {
+			var признак = 'data-field-error-' + имя;
+			if (общие[имя] && !поле.hasAttribute(признак)) { поле.setAttribute(признак, общие[имя]); }
+		});
+	}
+
+	// На window, раньше кита: он читает слова поля в том же событии на document.
+	window.addEventListener('invalid', function (событие) {
+		var поле = событие.target;
+		if (поле.form && поле.form.hasAttribute('data-field-errors')) { подставить(поле); }
+	}, true);
+
+	window.addEventListener('close', function (событие) {
+		var куда = событие.target.getAttribute && событие.target.getAttribute('data-close-to');
+		if (куда) { location.assign(куда); }
+	}, true);
+})();
