@@ -578,13 +578,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 /* пять полей отбора журнала и «Найти» — одной строкой */
 @media (min-width: 600px) { .hub-audit .hub-filter > .field { flex-basis: 120px; } }
 
-/* Подробности записи журнала: строка «Подробнее» без рамки, раскрытое — под ней. */
-.hub-audit-details > summary {
-	width: fit-content; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium);
-	cursor: pointer;
-}
-.hub-audit-details[open] > summary { margin-bottom: var(--kit-space-2); }
-
 /* тему рамки брендирования ставит скрипт: без него кнопок не видно */
 @media not (scripting: enabled) { [data-brand-preset] .sample__themes { display: none; } }
 .brand-sample__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
