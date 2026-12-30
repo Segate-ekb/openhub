@@ -192,11 +192,8 @@
 		Свойства.Свойство(Пара.Имя, Пара.Значение);
 	КонецЦикла;
 
-	Возврат Кит.Тег("details",
-			Кит.Тег("summary", Тексты.Текст("settings.hub.audit.details.summary"))
-				.Атрибут("aria-label", Тексты.Шаблон("settings.hub.audit.details.about", ИмяЗаписи(Когда, Кто))),
-			Свойства)
-		.Класс("hub-audit-details");
+	Возврат Кит.Раскрывашка(Тексты.Текст("settings.hub.audit.details.summary"), Свойства)
+		.Вид("text").Подпись(Тексты.Шаблон("settings.hub.audit.details.about", ИмяЗаписи(Когда, Кто)));
 
 КонецФункции
 

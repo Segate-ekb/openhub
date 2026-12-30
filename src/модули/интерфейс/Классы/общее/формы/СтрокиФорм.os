@@ -23,6 +23,8 @@
 
 	Задать("form.unsaved", Тексты.Текст("form.actions.unsaved"));
 
+	Задать("form.unsaved", Тексты.Текст("form.actions.unsaved"));
+
 	// отказы проверки: их говорит под полем скрипт кита
 	Задать("form.error.required", Тексты.Текст("form.error.required"));
 	Задать("form.error.number", Тексты.Текст("form.error.number"));

@@ -59,8 +59,7 @@
 		.Пояснение(Тексты.Текст("settings.pool.mirror-status.run.lead")).Иконка("часы")
 		.Действия(
 			Новый ФормаХаба(Ключ(Параметры.Зеркало) + "/sync",
-				Кит.Кнопка(Тексты.Текст("settings.pool.mirrors.button.sync")).Иконка("стрелка"))
-				.Класс("hub-form-in-row"),
+				Кит.Кнопка(Тексты.Текст("settings.pool.mirrors.button.sync")).Иконка("стрелка")),
 			Кит.Кнопка(Тексты.Текст("settings.pool.mirror-status.refresh.button")).Вид("outlined").Иконка("история")
 				.Адрес(Параметры.АдресЭкрана));
 
