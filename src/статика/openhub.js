@@ -503,3 +503,25 @@
 	});
 	document.addEventListener('kit:update', поставитьТему);
 })();
+
+/* --- трек аккаунт: образцы цвета и поиск пула в окне выпуска токена ---------------------
+ * Выбор в поле цвета отмечает кружок «свой» рядом. Enter в поле с data-enter-button нажимает
+ * названную кнопку: в мастере он иначе ведёт на следующий шаг. */
+(function () {
+	'use strict';
+
+	document.addEventListener('input', function (событие) {
+		if (!событие.target.matches('.swatch__color')) { return; }
+		var свой = событие.target.parentNode.querySelector('.swatch--own');
+		if (свой) { свой.checked = true; }
+	});
+
+	window.addEventListener('keydown', function (событие) {
+		var имя = событие.key === 'Enter' && событие.target.getAttribute && событие.target.getAttribute('data-enter-button');
+		var кнопка = имя && document.getElementById(имя);
+		if (!кнопка) { return; }
+		событие.preventDefault();
+		событие.stopPropagation();
+		кнопка.click();
+	}, true);
+})();

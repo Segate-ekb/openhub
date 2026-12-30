@@ -137,6 +137,7 @@
 	Словарь.Добавить("settings.account.tokens.prop.created", "создан");
 	Словарь.Добавить("settings.account.tokens.prop.expires", "истекает");
 
+	Словарь.Добавить("settings.account.tokens.menu", "Действия с токеном «%1»");
 	Словарь.Добавить("settings.account.tokens.revoke", "Отозвать");
 	Словарь.Добавить("settings.account.tokens.revoke.title", "Отозвать токен «%1»?");
 	Словарь.Добавить("settings.account.tokens.revoke.consequence",
@@ -159,6 +160,12 @@
 	Словарь.Добавить("settings.account.tokens.field.pools", "Пулы");
 	Словарь.Добавить("settings.account.tokens.field.pools.cut",
 		"Показаны %1 пулов из %2 — остальные найдёт поиск.");
+	Словарь.Добавить("settings.account.tokens.field.pools.find", "Найти пул");
+	Словарь.Добавить("settings.account.tokens.field.pools.find.button", "Найти");
+	Словарь.Добавить("settings.account.tokens.field.pools.found", "Найдено пулов: %1");
+	Словарь.Добавить("settings.account.tokens.field.pools.none", "По запросу «%1» пулов нет.");
+	Словарь.Добавить("settings.account.tokens.field.pools.on", "Включить найденные");
+	Словарь.Добавить("settings.account.tokens.field.pools.off", "Снять найденные");
 	Словарь.Добавить("settings.account.tokens.field.pools.marked", "Уже отмечены: %1");
 	Словарь.Добавить("settings.account.tokens.field.where.nopools",
 		"Доступных пулов нет — токен будет действовать на весь хаб.");

@@ -709,3 +709,29 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 [data-pwmark] { flex: 0 0 1em; text-align: center; }
 .pwreq__item--ok { color: var(--md-sys-color-success); }
 .pwreq__item--fail { color: var(--md-sys-color-error); }
+
+/* Образцы цвета (ОбразцыЦвета): переключатель и есть кружок своего цвета. */
+.swatch {
+	appearance: none;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-full);
+	background: var(--swatch-color, var(--md-sys-color-surface-container-highest));
+	cursor: pointer;
+}
+.swatch--default { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--md-sys-color-on-surface-variant) 50%, transparent calc(50% + 1px)), var(--md-sys-color-surface-container-highest); }
+.swatch--own { background: conic-gradient(in hsl longer hue, var(--md-sys-color-primary), var(--md-sys-color-primary)); }
+.swatch:checked, .swatch:focus-visible { outline: 2px solid var(--md-sys-color-on-surface); outline-offset: 2px; }
+.swatch:focus-visible { outline-color: var(--md-sys-color-secondary); }
+.swatch__label { display: inline-flex; align-items: center; gap: var(--kit-space-2); font: var(--md-sys-typescale-body-medium); cursor: pointer; }
+.swatch__color { width: 48px; height: 32px; padding: 2px; border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-small); background: transparent; cursor: pointer; }
+
+/* Формы разделов: «Сохранить» — слева под полями, полоса кнопок — цвета панели, а не страницы. */
+.hub-account-form .form__actions { --form-actions-color: var(--hub-card); justify-content: flex-start; }
+
+/* Поиск пула в окне выпуска токена: поле занимает место, оставшееся от кнопки. */
+.token-find { flex-wrap: nowrap; }
+.token-find > .field { flex: 1; min-width: 0; }
