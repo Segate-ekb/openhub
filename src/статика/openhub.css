@@ -251,8 +251,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .objcard__desc, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
 
 /* код — кеглем соседнего текста, команда и блок — 14 */
-.code { --code-size: 1em; }
-.code-block, .prose pre { --code-size: .875rem; }
+.code, .prose :not(pre) > code { --code-size: 1em; padding: 0; background: none; }
+.code-block { --code-size: .875rem; }
+.prose pre { --code-size: .9375rem; --code-shape: var(--md-sys-shape-corner-small); padding-block: 12px; }
 .copyable { --copyable-size: .875rem; }
 .prose h1 { font: var(--md-sys-typescale-headline-medium); }
 .prose h2 { font: var(--md-sys-typescale-title-large); }
