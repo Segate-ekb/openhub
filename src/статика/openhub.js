@@ -15,6 +15,16 @@
 (function () {
 	'use strict';
 
+	// Часть страницы без перезагрузки заменяет кит: после замены (kit:update) запуск повторяется
+	// и трогает только новые узлы.
+	var ожившие = new WeakSet();
+
+	function впервые(узел) {
+		if (ожившие.has(узел)) { return false; }
+		ожившие.add(узел);
+		return true;
+	}
+
 	function все(селектор, корень) {
 		return Array.prototype.slice.call((корень || document).querySelectorAll(селектор));
 	}
@@ -64,7 +74,7 @@
 		var панели = document.querySelectorAll('[data-savebar]');
 		Array.prototype.forEach.call(панели, function (панель) {
 			var форма = панель.closest('form');
-			if (!форма) { return; }
+			if (!форма || !впервые(панель)) { return; }
 			var изменено = false;
 			форма.addEventListener('input', function () {
 				if (изменено) { return; }
@@ -140,7 +150,8 @@
 		все('[data-filter]').forEach(function (область) {
 			var поле = область.querySelector('[name="' + область.getAttribute('data-filter') + '"]');
 			if (!поле) { return; }
-			поле.addEventListener('input', function () { отобрать(область); });
+			if (впервые(поле)) { поле.addEventListener('input', function () { отобрать(область); }); }
+			else { отобрать(область); }
 		});
 	}
 
@@ -171,12 +182,15 @@
 			&& (!макс || текст.length <= макс);
 	}
 
+	var подсказки = new WeakMap(); // список требований → как его перечитать
+
 	function оживитьПодсказки() {
 		все('[data-pwreq]').forEach(function (блок) {
 			var форма = блок.closest('form');
 			var поле = форма && форма.querySelector(
 				'[name="' + блок.getAttribute('data-pwreq') + '"]');
 			if (!поле) { return; }
+			if (!впервые(блок)) { подсказки.get(блок)(); return; }
 			// нейтральную отметку печатает сервер
 			var пусто = (блок.querySelector('[data-pwmark]') || {}).textContent || '';
 			var обновить = function () {
@@ -195,6 +209,7 @@
 					if (метка) { метка.textContent = итог ? '✓' : '✗'; }
 				});
 			};
+			подсказки.set(блок, обновить);
 			поле.addEventListener('input', обновить);
 			обновить();
 		});
@@ -331,11 +346,23 @@
 		if (!подтвердить(форма)) { событие.preventDefault(); }
 	});
 
-	function запустить() {
+	function оживить() {
 		следитьЗаФормами();
 		оживитьОтборы();
 		оживитьПодсказки();
+	}
+
+	function запустить() {
+		оживить();
 		оживитьМестаВидимые(document);
+		document.addEventListener('kit:update', function () {
+			оживить();
+			// место, которое ещё не оживало, сервер печатает скрытым
+			все('[data-sub-preview][hidden]').forEach(function (место) {
+				var окно = место.closest('dialog');
+				if (!окно || окно.open) { обновитьМесто(место); }
+			});
+		});
 		следитьЗаОкнами();
 		document.addEventListener('input', вводВФорму);
 		document.addEventListener('change', вводВФорму);
@@ -350,7 +377,9 @@
 
 /* --- Формы и окна ----------------------------------------------------------------------
  * Слова отказов словаря хаба вместо слов браузера: их несёт data-form-errors формы (СтрокиФорм).
- * Окно с data-close-to (секрет показан один раз) закрывается уходом со страницы. */
+ * Окно с data-close-to (секрет показан один раз) закрывается уходом со страницы.
+ * Удача ([data-notice], role=status), пришедшая без перезагрузки, — снекбаром: правят и внизу длинного
+ * списка, где верха страницы не видно. Отказ и всё, что было на странице сразу, стоит на месте. */
 (function () {
 	'use strict';
 
@@ -386,6 +415,22 @@
 		var куда = событие.target.getAttribute && событие.target.getAttribute('data-close-to');
 		if (куда) { location.assign(куда); }
 	}, true);
+
+	var прежние = new WeakSet();
+
+	function удачи() {
+		return Array.from(document.querySelectorAll('[data-notice][role="status"]'))
+			.filter(function (узел) { return !прежние.has(узел); });
+	}
+
+	удачи().forEach(function (узел) { прежние.add(узел); });
+
+	document.addEventListener('kit:update', function () {
+		удачи().forEach(function (узел) {
+			document.dispatchEvent(new CustomEvent('kit:snackbar', { detail: { text: узел.textContent.trim() } }));
+			узел.remove();
+		});
+	});
 })();
 
 /* --- трек кабинет: окно тега -------------------------------------------------------------
