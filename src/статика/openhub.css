@@ -367,11 +367,19 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hub-window { width: 100%; }
 .hub-window--wide { --dialog-width: 640px; }
 .hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
+/* поля окна — 20, от края экрана — 16; переменных полей у диалога кита нет */
+.hub-window[data-modal] { max-width: min(var(--dialog-width), 100% - 32px); }
+.hub-window .dialog__header { padding: 20px 56px 0 20px; }
+.hub-window > .modal__close { inset: 6px 6px auto auto; }
+.hub-window .dialog__body { padding: 16px 20px 20px; }
+.hub-window .dialog__body:has(> .dialog__note:first-child) { padding-top: 8px; }
+.hub-window .dialog__actions { padding: 0 20px 20px; }
+.hub-window--danger .dialog__note { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-body-large); }
 
 /* Во весь экран на телефоне (мастер, получатели): поверхность, заголовок и крестик — как у
    окна посередине, кнопки — сразу под полями. */
 @media (max-width: 599.98px) {
-	.hub-window.dialog--fullscreen { background: var(--md-sys-color-surface-container-high); }
+	.hub-window.dialog--fullscreen { max-width: none; background: var(--md-sys-color-surface-container-high); }
 	.hub-window .dialog__header { flex-direction: column; align-items: stretch; min-height: 0; }
 	.hub-window .dialog__headline { font: var(--md-sys-typescale-headline-small); }
 	.hub-window.dialog--fullscreen .dialog__body { flex: 0 1 auto; }
