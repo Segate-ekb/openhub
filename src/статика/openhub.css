@@ -730,7 +730,12 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 @media (max-width: 599px) {
 	.hub-provider { grid-template-columns: minmax(0, 1fr); }
 	.hub-provider > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
+	/* четыре вида провайдера в окне шириной с телефон: с галочкой «GitHub» обрывается */
+	.hub-presets > .segments__row .segment { padding-inline: 6px; }
+	.hub-presets > .segments__row .segment__check { display: none; }
 }
+/* первым в раскрывашке — поле: его всплывшей подписи нужно место над рамкой */
+.hub-fold .expander__body { padding-block-start: 10px; }
 
 /* --- трек кабинет: выбор значка тега (СеткаЗначковТега) ---------------------------------
    Переключатель невидим и растянут поверх ячейки: щелчок и стрелки клавиатуры — его. Поиск
