@@ -11,15 +11,15 @@
 Процедура ПриСозданииОбъекта(&Пластилин(Значение = "ТекстыИнтерфейса") _Тексты) Экспорт
 
 	Тексты = _Тексты;
-	Задать("window.cancel", Тексты.Текст("window.cancel"));
-	Задать("window.dismiss", Тексты.Текст("window.dismiss"));
-	Задать("confirm.ok", Тексты.Текст("confirm.ok"));
-	Задать("confirm.echo", Тексты.Текст("confirm.echo"));
-	Задать("search.submit", Тексты.Текст("search.submit"));
-	Задать("pagination.of", Тексты.Текст("pagination.of"));
+	Задать("form.window.cancel", Тексты.Текст("form.window.cancel"));
+	Задать("form.window.dismiss", Тексты.Текст("form.window.dismiss"));
+	Задать("form.confirm.ok", Тексты.Текст("form.confirm.ok"));
+	Задать("form.confirm.echo", Тексты.Текст("form.confirm.echo"));
+	Задать("form.filter.submit", Тексты.Текст("form.filter.submit"));
+	Задать("form.pages.of", Тексты.Текст("form.pages.of"));
 	Задать("form.config.secret", Тексты.Текст("form.config.secret"));
-	Задать("dialog.close", Тексты.Текст("window.close"));
-	Задать("form.save", Тексты.Текст("toggle.save"));
+	Задать("dialog.close", Тексты.Текст("form.window.close"));
+	Задать("form.save", Тексты.Текст("form.toggle.save"));
 
 	Задать("form.unsaved", Тексты.Текст("form.actions.unsaved"));
 
