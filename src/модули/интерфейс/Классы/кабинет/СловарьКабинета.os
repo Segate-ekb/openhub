@@ -503,6 +503,7 @@
 	Словарь.Добавить("settings.pool.upstreams.lead",
 		"Порядок обхода внешних хабов при промахе в пуле. Свои пакеты всегда первее.");
 	Словарь.Добавить("settings.pool.upstreams.add", "Добавить апстрим");
+	Словарь.Добавить("settings.pool.upstreams.menu", "Действия с апстримом %1");
 	Словарь.Добавить("settings.pool.upstreams.toggle.label", "Апстрим %1 опрашивается");
 	Словарь.Добавить("settings.pool.upstreams.button.create", "Добавить");
 	Словарь.Добавить("settings.pool.upstreams.badge.alive", "жив");
@@ -556,6 +557,7 @@
 	Словарь.Добавить("settings.pool.mirrors.title", "Зеркала");
 	Словарь.Добавить("settings.pool.mirrors.lead", "Плановая копия пакетов другого хаба в этот пул.");
 	Словарь.Добавить("settings.pool.mirrors.add", "Добавить зеркало");
+	Словарь.Добавить("settings.pool.mirrors.menu", "Действия с зеркалом %1");
 	Словарь.Добавить("settings.pool.mirrors.toggle.label", "Зеркало %1 синхронизируется");
 	Словарь.Добавить("settings.pool.mirrors.badge.run", "прогон: %1");
 	Словарь.Добавить("settings.pool.mirrors.prop.url", "адрес");

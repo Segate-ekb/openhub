@@ -68,26 +68,6 @@
 		if (тост) { тост.remove(); }
 	}
 
-	/* --- панель сохранения: подсветка несохранённых изменений --- */
-
-	function следитьЗаФормами() {
-		var панели = document.querySelectorAll('[data-savebar]');
-		Array.prototype.forEach.call(панели, function (панель) {
-			var форма = панель.closest('form');
-			if (!форма || !впервые(панель)) { return; }
-			var изменено = false;
-			форма.addEventListener('input', function () {
-				if (изменено) { return; }
-				изменено = true;
-				панель.classList.add('savebar--dirty');
-			});
-			форма.addEventListener('submit', function () {
-				изменено = false;
-				панель.classList.remove('savebar--dirty');
-			});
-		});
-	}
-
 	/* --- подтверждение отправки ([data-confirm]) ---
 	   Без скрипта первый POST только СПРАШИВАЕТ: страницу с вопросом рисует сервер, и
 	   он же сверяет поле подтверждения. Здесь тот же вопрос задаётся диалогом, а поле
@@ -347,7 +327,6 @@
 	});
 
 	function оживить() {
-		следитьЗаФормами();
 		оживитьОтборы();
 		оживитьПодсказки();
 	}
@@ -431,6 +410,98 @@
 			узел.remove();
 		});
 	});
+})();
+
+/* --- трек хаб-дом: несохранённое в форме, образец оформления, кружки акцента -------------
+ * Всё делегировано на document: страница меняется без перезагрузки, узлы после замены новые. */
+(function () {
+	'use strict';
+
+	var ЦВЕТ = /^#[0-9a-f]{6}$/i;
+
+	function каждый(селектор, дело, корень) {
+		Array.prototype.forEach.call((корень || document).querySelectorAll(селектор), дело);
+	}
+
+	/* --- образец: [data-mirror="имя"] повторяет поле [data-mirrors="имя"]; пустое поле — пример, то есть
+	   значение по умолчанию; [data-mirror-color] берёт поле цветом своего акцента --- */
+
+	function повторить(поле) {
+		var значение = поле.value.trim();
+		каждый('[data-mirror="' + поле.getAttribute('data-mirrors') + '"]', function (узел) {
+			if (!узел.hasAttribute('data-mirror-color')) {
+				узел.textContent = значение || поле.placeholder;
+			} else if (ЦВЕТ.test(значение)) {
+				узел.style.setProperty('--mirror-accent', значение);
+			} else {
+				узел.style.removeProperty('--mirror-accent');
+			}
+		});
+	}
+
+	/* --- кружки: выбранный пишет код в поле, набранный код отмечает свой кружок --- */
+
+	function записатьКод(группа, код) {
+		var поле = группа.querySelector('[data-mirrors]');
+		поле.value = код;
+		поле.dispatchEvent(new Event('input', { bubbles: true }));
+	}
+
+	function отметитьКружок(группа, код) {
+		var имя = группа.getAttribute('data-swatches-own');
+		var готовый = false;
+		код = код.trim().toLowerCase();
+		каждый('input[type="radio"]', function (кружок) {
+			кружок.checked = кружок.value === (код || 'none');
+			if (кружок.checked) { готовый = true; имя = кружок.getAttribute('aria-label'); }
+		}, группа);
+		var свой = группа.querySelector('.swatches__dot');
+		if (!готовый && ЦВЕТ.test(код)) {
+			свой.style.setProperty('--swatch', код);
+			группа.querySelector('input[type="color"]').value = код;
+		} else {
+			свой.removeAttribute('style');
+		}
+		группа.querySelector('.swatches__name').textContent = имя;
+	}
+
+	document.addEventListener('input', function (событие) {
+		var поле = событие.target;
+		var форма = поле.form;
+		if (форма && форма.querySelector('.form__actions--sticky')) { форма.classList.add('form--dirty'); }
+
+		var группа = поле.closest('[data-swatches]');
+		if (поле.hasAttribute('data-mirrors')) {
+			повторить(поле);
+			if (группа) { отметитьКружок(группа, поле.value); }
+		} else if (группа) {
+			записатьКод(группа, поле.value === 'none' ? '' : поле.value);
+		}
+	});
+
+	document.addEventListener('submit', function (событие) {
+		if (!событие.defaultPrevented) { событие.target.classList.remove('form--dirty'); }
+	});
+
+	/* --- тема рамки образца: выбранная переживает замену страницы --- */
+
+	var тема = '';
+
+	function поставитьТему() {
+		if (!тема) { return; }
+		каждый('[data-brand-frame]', function (рамка) { рамка.setAttribute('data-theme', тема); });
+		каждый('[data-brand-theme]', function (кнопка) {
+			кнопка.setAttribute('aria-pressed', String(кнопка.getAttribute('data-brand-theme') === тема));
+		});
+	}
+
+	document.addEventListener('click', function (событие) {
+		var кнопка = событие.target.closest && событие.target.closest('[data-brand-theme]');
+		if (!кнопка) { return; }
+		тема = кнопка.getAttribute('data-brand-theme');
+		поставитьТему();
+	});
+	document.addEventListener('kit:update', поставитьТему);
 })();
 
 /* --- трек кабинет: окно тега -------------------------------------------------------------
