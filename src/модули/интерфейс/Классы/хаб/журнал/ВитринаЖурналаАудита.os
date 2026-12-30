@@ -196,7 +196,7 @@
 			Кит.Тег("summary", Тексты.Текст("settings.hub.audit.details.summary"))
 				.Атрибут("aria-label", Тексты.Шаблон("settings.hub.audit.details.about", ИмяЗаписи(Когда, Кто))),
 			Свойства)
-		.Класс("hub-details");
+		.Класс("hub-audit-details");
 
 КонецФункции
 

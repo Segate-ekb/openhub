@@ -1151,6 +1151,9 @@
 	Словарь.Добавить("providers.field.label.hint", "Текст кнопки на странице входа");
 	Словарь.Добавить("providers.field.icon", "Значок");
 	Словарь.Добавить("providers.icon.default", "По издателю");
+	Словарь.Добавить("providers.icon.search", "Найти значок");
+	Словарь.Добавить("providers.icon.found", "Найдено: %1");
+	Словарь.Добавить("providers.icon.brands", "Бренды");
 	Словарь.Добавить("providers.field.scope", "Области (scope)");
 	Словарь.Добавить("providers.field.scope.example", "пусто — прежние области");
 	Словарь.Добавить("providers.field.scope.help",

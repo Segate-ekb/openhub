@@ -400,12 +400,147 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hub-instant { flex-flow: row wrap; align-items: center; }
 .hub-instant .form__actions { margin: 0; }
 
-/* --- трек каталог: главная, каталог, список пулов, страница пакета --- */
+/* --- общее экранов: одинаковое у нескольких экранов ----------------------------------------- */
 
 /* команды и блоки кода темнее своей панели, строки таблиц — на поверхности карточки */
 .code-block, .prose pre:not([class]) { --code-bg: var(--md-sys-color-surface-container-highest); }
 .copyable--filled { --copyable-color: var(--md-sys-color-surface-container-highest); }
 .table { --table-color: var(--hub-card); }
+
+/* Слово состояния тумблера — под подписью: рядом оно сжимало бы её до слогов. */
+.switch:not(.switch--label-start) .choice__row:has(> .switch__state) {
+	display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0;
+}
+.switch:not(.switch--label-start) .choice__row:has(> .switch__state) > .switch__track { grid-row: 1 / span 2; align-self: center; }
+.switch:not(.switch--label-start) .choice__label:has(+ .switch__state) { padding: 2px 0 0; }
+.switch:not(.switch--label-start) .switch__state { grid-column: 2; padding: 0 0 2px; font: var(--md-sys-typescale-body-small); }
+.switch:has(.switch__state) .choice__note { margin-top: 0; }
+
+/* Сегменты: длинная подпись переносится, а не обрывается. На телефоне ряд — во всю ширину;
+   четыре сегмента и три широких — столбиком. */
+.segment { height: auto; min-height: var(--segments-height); }
+.segment__label { white-space: normal; }
+@media (max-width: 599px) {
+	.segments { display: grid; width: 100%; }
+	.segment { padding-block: 4px; }
+	:is(.segments, .segments__row):has(> .segment:nth-child(4)),
+	:is(.segments--wide, .segments--wide > .segments__row):has(> .segment:nth-child(3)) {
+		grid-auto-flow: row;
+		& > .segment { margin: -1px 0 0; border-radius: 0; }
+		& > .segment:first-child { margin: 0; border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) 0 0; }
+		& > .segment:last-child { border-radius: 0 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large); }
+	}
+}
+
+/* «Сохранить» формы в панели — слева, под полями. Ряд, который остаётся на виду, — полосой; пояснение в
+   нём отодвигает кнопку вправо. В форме есть несохранённое — полоса подкрашена (openhub.js). */
+.panel .form__actions { justify-content: flex-start; }
+.panel .form__actions--sticky {
+	--form-actions-color: var(--md-sys-color-surface-container);
+	align-items: center;
+	padding-inline: var(--kit-space-4);
+	border-top: 0;
+	border-radius: var(--md-sys-shape-corner-large);
+}
+.form__actions--sticky > .text { margin: 0 auto 0 0; }
+.form--dirty .form__actions--sticky { --form-actions-color: var(--md-sys-color-secondary-container); }
+.form--dirty .form__actions--sticky > .text { color: var(--md-sys-color-on-secondary-container); }
+
+/* Запись реестра с действиями — источник пула, провайдер входа, подписка: формы стоят в ряду действий
+   кнопками. На телефоне действия — строкой над именем: рядом имени и адресу не хватает места. */
+.hub-entry { --icon-size: 24px; }
+.hub-entry form { width: auto; }
+@media (max-width: 599px) {
+	.hub-entry { grid-template-columns: minmax(0, 1fr); }
+	.hub-entry > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
+}
+
+/* Тихая раскрывашка — «Подробнее» в ячейке и под полем: строка со стрелкой вместо обведённой карточки. */
+.hub-details { --expander-padding: 0px; --expander-height: 32px; --expander-shape: var(--md-sys-shape-corner-small); border: 0; background: none; }
+.hub-details > .expander__summary { gap: 4px; min-height: 32px; padding-block: 0; }
+.hub-details > .expander__summary > * { flex: 0 1 auto; }
+.hub-details .expander__title { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
+
+/* Рамка образца — плашка тега и оформление хаба: подпись, выбор темы рамки и сама рамка. */
+.sample {
+	display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+	gap: var(--kit-space-2) var(--kit-space-3); margin: 0;
+}
+.sample__label { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); }
+.sample__themes { display: flex; gap: var(--kit-space-1); }
+.sample__theme {
+	display: inline-grid; place-items: center; min-height: 32px; padding: 0 var(--kit-space-3); cursor: pointer;
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-small);
+	background: none; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large);
+}
+.sample__theme:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.sample__theme:is([aria-pressed="true"], :has(:checked)) {
+	border-color: transparent;
+	background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+}
+.sample__theme:has(:focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.sample__frame {
+	grid-column: 1 / -1; min-width: 0; padding: var(--kit-space-4);
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
+	background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+}
+
+/* Выбор значка (СеткаЗначков). Переключатель невидим и растянут поверх ячейки: щелчок и стрелки
+   клавиатуры — его. Поиск без скрипта искать не умеет и потому спрятан. */
+.icongrid__search { display: none; max-width: 320px; margin-bottom: var(--kit-space-1); }
+@media (scripting: enabled) { .icongrid__search { display: block; } }
+.icongrid__group[hidden], .icongrid__cell[hidden] { display: none; }
+.icongrid__group { display: grid; gap: var(--kit-space-1); }
+.icongrid__cells { display: grid; grid-template-columns: repeat(auto-fill, 40px); gap: var(--kit-space-1); }
+.icongrid__cell {
+	position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px;
+	border-radius: var(--md-sys-shape-corner-small); color: var(--md-sys-color-on-surface-variant); cursor: pointer;
+}
+.icongrid__cell:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.icongrid__cell .icon { width: 24px; height: 24px; }
+.icongrid__radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.icongrid__cell:has(:checked) {
+	background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+	box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+}
+.icongrid__cell:has(:focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+/* «без значка» — перечёркнутый круг: пустая ячейка выглядела бы незагруженной */
+.icongrid__none {
+	width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor;
+	background: linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
+}
+
+/* Поле цвета (ОбразцыЦвета): готовые цвета кружками пишут код скриптом, без него ряда не видно. */
+.swatches { display: none; flex-wrap: wrap; gap: var(--kit-space-2); }
+@media (scripting: enabled) { .swatches { display: flex; } }
+.swatches__item { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.swatches__radio, .swatches__dot {
+	--_empty: var(--md-sys-color-surface-container-highest);
+	appearance: none; width: 32px; height: 32px; margin: 0; border-radius: 50%; cursor: pointer;
+	background: var(--swatch, var(--_empty)); box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+}
+.swatches__radio:checked,
+.swatches:not(:has(.swatches__radio:checked)) .swatches__dot[style*="--swatch"] {
+	box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 4px var(--md-sys-color-on-surface);
+}
+.swatches__item--default .swatches__radio {
+	background: linear-gradient(to top right, transparent calc(50% - 1px),
+		var(--md-sys-color-outline) 0 calc(50% + 1px), transparent 0), var(--_empty);
+}
+.swatches__dot:not([style*="--swatch"]) {
+	--_line: linear-gradient(var(--md-sys-color-on-surface-variant) 0 0);
+	background: var(--_line) center / 14px 2px no-repeat, var(--_line) center / 2px 14px no-repeat, var(--_empty);
+}
+/* выбор цвета браузера лежит поверх кружка невидимым */
+.swatches__picker { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.swatches__item:has(.swatches__picker:focus-visible) .swatches__dot {
+	outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px;
+}
+.swatches__name { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
+.swatch-field .field { flex: 0 1 10rem; }
+.swatch-field .field__input { font-family: var(--md-ref-typeface-mono); }
+
+/* --- трек каталог: главная, каталог, список пулов, страница пакета --- */
 
 /* поиск во всю колонку; значок в начале строки — кнопка отправки */
 .hubsearch {
@@ -451,31 +586,12 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
 
 /* --- трек пакет: карточка и версии в настройках пакета --- */
-/* «Сохранить» — слева, под полями; полоса — цвета панели, а не страницы */
-.hub-package-card .form__actions {
-	--form-actions-color: var(--hub-card);
-	justify-content: flex-start;
-}
 /* номер версии — заглавие строки: моноширинный, но без подложки кода */
 .hub-version-name { padding: 0; background: none; }
 
 /* --- трек пул: настройки пула, зеркала и заявки --- */
-/* «Сохранить» раздела — слева, под полями; полоса — цвета панели, а не страницы */
-.hub-pool-form .form__actions { --form-actions-color: var(--hub-card); justify-content: flex-start; }
 /* форма из одних кнопок стоит в ряду действий кнопкой, а не полосой на всю ширину */
-.hub-form-in-row,
-.hub-source .hub-instant { width: auto; }
-/* на телефоне действия источника — строкой над адресом: рядом адресу не хватает места */
-@media (max-width: 599px) {
-	.hub-source { grid-template-columns: minmax(0, 1fr); }
-	.hub-source > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
-}
-/* «Подробнее» в ячейке заявок: строка со стрелкой вместо обведённой карточки */
-.hub-details { --expander-padding: 0px; --expander-shape: var(--md-sys-shape-corner-small); border: 0; }
-.hub-details > .expander__summary { gap: 4px; min-height: 32px; padding-block: 0; }
-.hub-details > .expander__summary > * { flex: 0 1 auto; }
-.hub-details .expander__title { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
-
+.hub-form-in-row { width: auto; }
 /* --- трек хаб-дом: поля с источником значения, ряд «Сохранить», брендирование, журнал аудита --- */
 
 /* Поле настройки и плашка его источника — один узел (ПоляНастроек.Настройка). Плашка справа, вровень
@@ -491,30 +607,12 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 [data-setting]:has(> .fieldset) > :last-child { margin-top: 0; }
 /* чем занята настройка и как её освободить, читают и у запертого тумблера */
 [data-setting] .choice .choice__note { color: var(--md-sys-color-on-surface-variant); }
-[data-setting] .segments { width: fit-content; max-width: 100%; }
-/* пример — действующее умолчание: не спутать с набранным */
-[data-setting] ::placeholder { opacity: .6; }
+@media (min-width: 600px) { [data-setting] .segments { width: fit-content; } }
 @media (max-width: 640px) {
 	[data-setting] { grid-template-columns: minmax(0, 1fr); }
-	/* состояние тумблера — под подписью: рядом оно сжимало бы её до слогов */
-	[data-setting] .choice__row { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0; }
-	[data-setting] .switch__state { grid-column: 2; padding: 0 0 10px; }
-	[data-setting] .choice__label:has(+ .switch__state) { padding-bottom: 0; }
 	[data-setting] > :last-child,
 	[data-setting]:has(> .fieldset) > :last-child { grid-row: 1; justify-self: end; margin: 0 0 var(--kit-space-1); }
 }
-
-/* Ряд «Сохранить» остаётся на виду; в форме есть несохранённое — ряд подкрашен (openhub.js). */
-.panel .form__actions--sticky {
-	--form-actions-color: var(--md-sys-color-surface-container);
-	align-items: center;
-	padding-inline: var(--kit-space-4);
-	border-top: 0;
-	border-radius: var(--md-sys-shape-corner-large);
-}
-.form__actions--sticky > .text { margin: 0 auto 0 0; }
-.form--dirty .form__actions--sticky { --form-actions-color: var(--md-sys-color-secondary-container); }
-.form--dirty .form__actions--sticky > .text { color: var(--md-sys-color-on-secondary-container); }
 
 /* перечень под панелью: мелко и без отбивки */
 .hub-notes {
@@ -526,37 +624,16 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 @media (min-width: 600px) { .hub-audit .hub-filter > .field { flex-basis: 120px; } }
 
 /* Подробности записи журнала: строка «Подробнее» без рамки, раскрытое — под ней. */
-.hub-details > summary {
+.hub-audit-details > summary {
 	width: fit-content; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium);
 	cursor: pointer;
 }
-.hub-details[open] > summary { margin-bottom: var(--kit-space-2); }
+.hub-audit-details[open] > summary { margin-bottom: var(--kit-space-2); }
 
-/* Образец оформления: рамка в цветах выбранного пресета, их печатает ОбразецБренда. */
-.brand-preview {
-	display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-	gap: var(--kit-space-2) var(--kit-space-3); margin: 0;
-}
-.brand-preview__label { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); }
-.brand-preview__themes { display: none; }
-@media (scripting: enabled) { .brand-preview__themes { display: flex; } }
-.brand-preview__theme {
-	min-height: 32px; padding: 0 var(--kit-space-3); cursor: pointer;
-	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-small);
-	background: none; color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large);
-}
-.brand-preview__theme:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
-.brand-preview__theme[aria-pressed="true"] {
-	border-color: transparent;
-	background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
-}
-.brand-preview__frame {
-	grid-column: 1 / -1; min-width: 0; padding: var(--kit-space-4);
-	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
-	background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
-}
-.brand-preview__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
-.brand-preview__logo { width: auto; height: 28px; background: none; }
+/* тему рамки брендирования ставит скрипт: без него кнопок не видно */
+@media not (scripting: enabled) { [data-brand-preset] .sample__themes { display: none; } }
+.brand-sample__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kit-space-3); }
+.brand-sample__logo { width: auto; height: 28px; background: none; }
 [data-brand-preview="head"] {
 	padding: 0 var(--kit-space-5) var(--kit-space-3); border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
@@ -576,36 +653,6 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	--md-sys-color-on-primary-container: var(--md-sys-color-on-surface);
 	--md-sys-color-on-primary: oklch(from var(--mirror-accent) clamp(0, (0.6 - l) * 1000, 1) 0 0);
 }
-
-/* Готовые цвета акцента кружками: пишут код скриптом, без него ряда не видно. */
-.swatches { display: none; flex-wrap: wrap; gap: var(--kit-space-2); }
-@media (scripting: enabled) { .swatches { display: flex; } }
-.swatches__item { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
-.swatches__radio, .swatches__dot {
-	--_empty: var(--md-sys-color-surface-container-highest);
-	appearance: none; width: 32px; height: 32px; margin: 0; border-radius: 50%; cursor: pointer;
-	background: var(--swatch, var(--_empty)); box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
-}
-.swatches__radio:checked,
-.swatches:not(:has(.swatches__radio:checked)) .swatches__dot[style*="--swatch"] {
-	box-shadow: 0 0 0 2px var(--md-sys-color-surface), 0 0 0 4px var(--md-sys-color-on-surface);
-}
-.swatches__item--default .swatches__radio {
-	background: linear-gradient(to top right, transparent calc(50% - 1px),
-		var(--md-sys-color-outline) 0 calc(50% + 1px), transparent 0), var(--_empty);
-}
-.swatches__dot:not([style*="--swatch"]) {
-	--_line: linear-gradient(var(--md-sys-color-on-surface-variant) 0 0);
-	background: var(--_line) center / 14px 2px no-repeat, var(--_line) center / 2px 14px no-repeat, var(--_empty);
-}
-/* выбор цвета браузера лежит поверх кружка невидимым */
-.swatches__picker { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.swatches__item:has(.swatches__picker:focus-visible) .swatches__dot {
-	outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px;
-}
-.swatches__name { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
-.brand-accent .field { flex: 0 1 10rem; }
-.brand-accent .field__input { font-family: var(--md-ref-typeface-mono); }
 
 /* Слот картинки: снимок на шахматке, подпись, «Заменить» и меню. */
 .brand-slots {
@@ -674,109 +721,27 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .pwreq__item--ok { color: var(--md-sys-color-success); }
 .pwreq__item--fail { color: var(--md-sys-color-error); }
 
-/* Образцы цвета (ОбразцыЦвета): переключатель и есть кружок своего цвета. */
-.swatch {
-	appearance: none;
-	flex: none;
-	width: 28px;
-	height: 28px;
-	margin: 0;
-	border: 1px solid var(--md-sys-color-outline-variant);
-	border-radius: var(--md-sys-shape-corner-full);
-	background: var(--swatch-color, var(--md-sys-color-surface-container-highest));
-	cursor: pointer;
-}
-.swatch--default { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--md-sys-color-on-surface-variant) 50%, transparent calc(50% + 1px)), var(--md-sys-color-surface-container-highest); }
-.swatch--own { background: conic-gradient(in hsl longer hue, var(--md-sys-color-primary), var(--md-sys-color-primary)); }
-.swatch:checked, .swatch:focus-visible { outline: 2px solid var(--md-sys-color-on-surface); outline-offset: 2px; }
-.swatch:focus-visible { outline-color: var(--md-sys-color-secondary); }
-.swatch__label { display: inline-flex; align-items: center; gap: var(--kit-space-2); font: var(--md-sys-typescale-body-medium); cursor: pointer; }
-.swatch__color { width: 48px; height: 32px; padding: 2px; border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-small); background: transparent; cursor: pointer; }
-
-/* Формы разделов: «Сохранить» — слева под полями, полоса кнопок — цвета панели, а не страницы. */
-.hub-account-form .form__actions { --form-actions-color: var(--hub-card); justify-content: flex-start; }
-
 /* Поиск пула в окне выпуска токена: поле занимает место, оставшееся от кнопки. */
 .token-find { flex-wrap: nowrap; }
 .token-find > .field { flex: 1; min-width: 0; }
 
 /* --- трек хаб-люди: запись реестра провайдеров (ВитринаПровайдеровВхода) ------------------ */
-.hub-provider .hub-instant { width: auto; }
-@media (max-width: 599px) {
-	.hub-provider { grid-template-columns: minmax(0, 1fr); }
-	.hub-provider > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
-	/* четыре вида провайдера в окне шириной с телефон: с галочкой «GitHub» обрывается */
-	.hub-presets > .segments__row .segment { padding-inline: 6px; }
-	.hub-presets > .segments__row .segment__check { display: none; }
-}
 /* первым в раскрывашке — поле: его всплывшей подписи нужно место над рамкой */
 .hub-fold .expander__body { padding-block-start: 10px; }
-
-/* --- трек кабинет: выбор значка тега (СеткаЗначковТега) ---------------------------------
-   Переключатель невидим и растянут поверх ячейки: щелчок и стрелки клавиатуры — его. Поиск
-   без скрипта искать не умеет и потому спрятан. */
-
-.icongrid__search { display: none; max-width: 320px; margin-bottom: var(--kit-space-1); }
-@media (scripting: enabled) { .icongrid__search { display: block; } }
-.icongrid__group[hidden], .icongrid__cell[hidden] { display: none; }
-.icongrid__group { display: grid; gap: var(--kit-space-1); }
-.icongrid__cells { display: grid; grid-template-columns: repeat(auto-fill, 40px); gap: var(--kit-space-1); }
-.icongrid__cell {
-	position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px;
-	border-radius: var(--md-sys-shape-corner-small); color: var(--md-sys-color-on-surface-variant); cursor: pointer;
-}
-.icongrid__cell:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
-.icongrid__cell .icon { width: 24px; height: 24px; }
-.icongrid__radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.icongrid__cell:has(:checked) {
-	background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
-	box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
-}
-.icongrid__cell:has(:focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
-/* «без значка» — перечёркнутый круг: пустая ячейка выглядела бы незагруженной */
-.icongrid__none {
-	width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor;
-	background: linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
-}
-
-/* Вид правила: длинные подписи сегментов переносятся, а не обрываются многоточием. */
-.tagkinds .segment { height: auto; min-height: var(--segments-height, 40px); padding-block: 4px; }
-.tagkinds .segment__label { white-space: normal; text-align: center; }
-@media (width < 600px) {
-	.tagkinds .segment { padding-inline: 6px; }
-	.tagkinds .segment__check { display: none; }
-}
-
-/* На узком экране подпись тумблера и слово состояния рядом с ней переносятся по словам, а не рвутся посередине. */
-.switch__state, .choice__label:has(+ .switch__state) { min-width: min-content; overflow-wrap: break-word; }
 
 /* --- трек кабинет: образец плашки тега в окне «Оформление» (ПлашкаТега.Предпросмотр) ------
    Сервер печатает сохранённое; выбранный в окне стиль повторяет этот лист, без скрипта. Роли
    цвета — те же, что у плашки заведённого тега (ОформлениеТега.ВидПлашки и .tag--<вид> кита).
    Цвета темы — пары light-dark(), поэтому рамке хватает своей color-scheme. */
 
-.tagsample { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--kit-space-2) var(--kit-space-3); margin: 0; }
-.tagsample__label { font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant); }
-.tagsample__themes { display: inline-flex; gap: var(--kit-space-1); }
-.tagsample__theme {
-	display: inline-grid; place-items: center; min-height: 32px; padding: 0 var(--kit-space-3);
-	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-small);
-	color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); cursor: pointer;
-}
-.tagsample__theme:has(:checked) { border-color: transparent; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-.tagsample__theme:has(:focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
-.tagsample__frame {
-	grid-column: 1 / -1; padding: var(--kit-space-4); border: 1px solid var(--md-sys-color-outline-variant);
-	border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
-}
-.tagsample:has([value="light"]:checked) .tagsample__frame { color-scheme: light; }
-.tagsample:has([value="dark"]:checked) .tagsample__frame { color-scheme: dark; }
+.sample:has([value="light"]:checked) .sample__frame { color-scheme: light; }
+.sample:has([value="dark"]:checked) .sample__frame { color-scheme: dark; }
 
-form:has([name="стиль"][value="plain"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-surface-container-highest); --tag-text-color: var(--md-sys-color-on-surface-variant); }
-form:has([name="стиль"][value="stable"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-success-container); --tag-text-color: var(--md-sys-color-on-success-container); }
-form:has([name="стиль"][value="prerelease"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
-form:has([name="стиль"][value="deprecated"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
-form:has([name="стиль"][value="special"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
+form:has([name="стиль"][value="plain"]:checked) .sample .tag { --tag-color: var(--md-sys-color-surface-container-highest); --tag-text-color: var(--md-sys-color-on-surface-variant); }
+form:has([name="стиль"][value="stable"]:checked) .sample .tag { --tag-color: var(--md-sys-color-success-container); --tag-text-color: var(--md-sys-color-on-success-container); }
+form:has([name="стиль"][value="prerelease"]:checked) .sample .tag { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
+form:has([name="стиль"][value="deprecated"]:checked) .sample .tag { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
+form:has([name="стиль"][value="special"]:checked) .sample .tag { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
 
 /* --- трек кабинет: путь первой публикации (ВитринаПервойПубликации) --------------------- */
 .guide { display: grid; gap: var(--kit-space-3); margin: 0; padding: 0; list-style: none; }
@@ -792,22 +757,8 @@ form:has([name="стиль"][value="special"]:checked) .tagsample .tag { --tag-c
 .guide__step[aria-current] .guide__mark, .guide__step--done .guide__mark { color: var(--md-sys-color-primary); }
 
 /* --- трек подписки: реестр подписок, окна подписки, живая форма --- */
-/* запись реестра: значок канала — как у источников, действия-формы стоят кнопками */
-.hub-sub .expander__start { --icon-size: 24px; }
-.hub-sub form { width: auto; }
 .hub-sub__fact { color: var(--md-sys-color-on-surface-variant); }
 .hub-sub__value { color: var(--md-sys-color-on-surface); }
-/* на телефоне тумблер и меню — строкой над записью: рядом имени и адресу не хватает места */
-@media (max-width: 599px) {
-	.hub-sub { grid-template-columns: minmax(0, 1fr); }
-	.hub-sub > .expander__actions { grid-column: 1; min-height: 0; padding-block-start: 8px; }
-}
-/* способы доставки в окне шириной с телефон: длинная подпись переносится, а не обрывается */
-@media (max-width: 599px) {
-	.segments:has(> .segments__row > [data-sub-channel]) { --segments-height: 48px; }
-	.segment[data-sub-channel] { padding-inline: 8px; }
-	.segment[data-sub-channel] > .segment__label { white-space: normal; text-align: center; }
-}
 /* отметка получателя: чип, крестик которого — отправка формы */
 .hub-chip {
 	display: inline-flex; flex-flow: row nowrap; align-items: center; gap: var(--kit-space-1);
@@ -829,8 +780,6 @@ form:has([data-sub-channel="6"] :checked) [data-sub-channel-text]:not([data-sub-
 form:has([data-sub-channel="7"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="7"]),
 form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-channel-text="8"]) { display: none; }
 
-/* перечень вставок под полем текста — строкой со стрелкой, а не карточкой */
-.hub-sub-details { --expander-padding: 0px; border: 0; background: none; }
 .hub-sub-inserts { display: grid; gap: var(--kit-space-1); margin: 0; padding: 0; list-style: none; }
 
 /* Предпросмотр показывает уведомление так, как его покажет Telegram: простой текст с переносами
@@ -856,11 +805,10 @@ form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-
 .hub-tree, .hub-tree__found { display: grid; gap: var(--kit-space-3); min-width: 0; }
 .hub-tree__search { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--kit-space-2); }
 .hub-tree .expander { --expander-padding: 12px; }
-.hub-tree .expander__summary, .hub-tree .expander__actions { min-height: 48px; }
 .hub-tree .expander__summary { padding-block: 4px; }
 .hub-tree .expander__title, .hub-tree__title { font: var(--md-sys-typescale-body-large); }
 .hub-tree .expander__main > .expander__text { flex: 0 1 auto; }
-.hub-tree .segments { --segments-height: 32px; }
+.hub-tree .segments { --segments-height: 32px; width: auto; }
 .hub-tree .segment { gap: 4px; padding: 0 8px; font: var(--md-sys-typescale-label-medium); }
 .hub-tree__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kit-space-2); }
 .hub-tree__list { display: grid; margin: 0; padding: 0; list-style: none; }
