@@ -210,10 +210,14 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--panel-color: var(--hub-card);
 	--panel-border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
 	--panel-text-gap: var(--kit-space-2);
+	--panel-shadow: var(--md-sys-elevation-level1);
 }
 /* кегль пояснения и размер значка панели переменных не имеют */
 .settings__panes .panel__text { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
 .panel__icon { --icon-size: 20px; }
+/* на телефоне действия панели — во всю ширину под пояснением */
+@media (max-width: 599.98px) { .panel__actions, .panel__actions > * { flex: 1 1 100%; } }
+.settings__panes .panel { --panel-shadow: none; } /* разделов много, тень у каждого рябит */
 .panel--danger { --panel-border-color: var(--md-sys-color-error); }
 .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
 
@@ -349,6 +353,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	transition: box-shadow var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard);
 }
 .objcard:hover { box-shadow: var(--hub-ring), var(--md-sys-elevation-level2); }
+.panel .objcard { box-shadow: var(--hub-ring); }
+.panel .objcard:hover { box-shadow: var(--hub-ring), var(--md-sys-elevation-level1); }
 .objcard__head {
 	display: flex;
 	flex-wrap: wrap;
