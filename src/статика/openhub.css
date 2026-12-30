@@ -17,7 +17,6 @@
    УзкаяСтраница). Граница широкого и узкого экрана — 840px, как у каркаса кита: ниже неё
    дороги, тема, вход и разделы экрана живут в меню. */
 
-:root { --kit-space-5: calc(20px * var(--kit-space-scale)); }
 html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 .hub-header {
@@ -49,11 +48,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hubmenu__rows { gap: 0; }
 .hubmenu__title { padding: 16px 16px 8px; font: var(--md-sys-typescale-title-small); letter-spacing: var(--md-sys-typescale-title-small-tracking); }
 .hubmenu__rubric { padding: 12px 16px 4px 52px; font: var(--md-sys-typescale-label-medium); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
-.hubmenu__danger {
-	--nav-selected: var(--md-sys-color-error-container);
-	color: var(--md-sys-color-error);
-}
-.hubmenu__danger[aria-current] { color: var(--md-sys-color-on-error-container); }
 
 .hubmenu__account {
 	display: flex;
@@ -115,7 +109,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 }
 
 @media (min-width: 840px) {
-	:has(> .hub-header__narrow) { display: none; }
+	.hub-header__narrow { display: none; }
 	.hub-header { --icon-size: 16px; }
 
 	/* под шапкой, у правого края колонки страницы */
@@ -166,7 +160,12 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .btn--small { --btn-height: 28px; }
 .btn--small:not(.btn--text) { --btn-padding: 16px; }
 .icon-btn { --icon-btn-size: 36px; }
-.field { --field-height: 44px; --field-shape: var(--md-sys-shape-corner-small); }
+.field {
+	--field-height: 44px;
+	--field-shape: var(--md-sys-shape-corner-small);
+	/* образец ввода не спутать с набранным: в эхо-поле он — точное имя */
+	--field-example-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 85%, transparent);
+}
 .search { --search-height: 44px; --search-shape: var(--md-sys-shape-corner-small); }
 
 .tag { --tag-height: 22px; --tag-icon: 12px; --tag-shape: var(--md-sys-shape-corner-full); }
@@ -174,6 +173,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .panel {
 	--panel-color: var(--hub-card);
 	--panel-border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
+	--panel-text-gap: var(--kit-space-3);
 }
 .panel--danger { --panel-border-color: var(--md-sys-color-error); }
 .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
@@ -191,30 +191,25 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--table-card-padding: 12px;
 	--table-label-width: 100%;
 }
-/* имя в таблице узнают по цвету; подчёркивание — под указателем */
-.table .link:not(:hover) { text-decoration: none; }
+/* имя в таблице, карточке и шапке объекта узнают по цвету; подчёркивание — под указателем */
+.table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
 
 .alert { --alert-shape: var(--md-sys-shape-corner-small); --alert-padding: 12px; }
 
-/* пустое состояние на своей подложке, значок — в круге; переменных подложки и круга у кита нет */
+/* пустое состояние на своей подложке, значок — в круге; --empty-icon-size — сам значок, без круга */
 .empty {
 	--empty-padding: 48px;
-	--empty-icon-size: 64px;
 	--empty-title-font: var(--md-sys-typescale-title-medium);
-	border-radius: var(--md-sys-shape-corner-large);
-	background: var(--md-sys-color-surface-container-low);
+	--empty-color: var(--md-sys-color-surface-container-low);
+	--empty-shape: var(--md-sys-shape-corner-large);
+	--empty-icon-size: 32px;
+	--empty-icon-padding: 16px;
+	--empty-icon-color: var(--md-sys-color-surface-container-highest);
 }
-.empty__icon {
-	padding: 16px;
-	border-radius: var(--md-sys-shape-corner-full);
-	background: var(--md-sys-color-surface-container-highest);
-}
-/* компактное: пустой список внутри панели — слово .Класс("empty--compact") */
-.empty--compact { --empty-padding: 16px; --empty-icon-size: 40px; }
-.empty--compact .empty__icon { padding: 10px; }
+/* правило выше сильнее компактных размеров кита */
+.empty--compact { --empty-padding: 16px; --empty-icon-size: 20px; --empty-icon-padding: 10px; }
 
-/* высоты шапки раскрывашки переменной нет */
-.expander__summary, .expander__actions { min-height: 48px; }
+.expander { --expander-height: 48px; }
 
 /* ==== Узлы раскладки ============================================================
    Свои узлы хаба: общее/раскладка и общее/настройки/ДомНастроек. Классы здесь — хаба, не кита. */
@@ -244,23 +239,18 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	top: calc(var(--scaffold-header-height, 0px) + var(--kit-space-4));
 	flex: 0 0 220px;
 }
-/* у крошек цель нажатия 48, а строка пути места столько не занимает */
-.settings > .breadcrumbs { margin-block: -14px; }
 
-/* Колонка разделов плотнее ящика кита; зазора строк, полей и линии рубрики переменными не задать. */
-.settings__nav .nav { --nav-item-height: 36px; }
-.settings__nav .nav__list { display: grid; gap: 2px; }
-.settings__nav .nav__link { gap: var(--kit-space-2); padding-right: var(--kit-space-4); }
-.settings__nav .nav__title {
-	padding: var(--kit-space-3) var(--kit-space-4) var(--kit-space-1);
-	color: var(--md-sys-color-on-surface-variant);
+/* Колонка разделов плотнее ящика кита. */
+.settings__nav .nav {
+	--nav-item-height: 36px;
+	--nav-item-gap: 2px;
+	--nav-item-padding: 8px var(--kit-space-4) 8px 16px;
+	--nav-icon-gap: var(--kit-space-2);
+	--nav-title-padding: var(--kit-space-3) var(--kit-space-4) var(--kit-space-1);
+	--nav-title-color: var(--md-sys-color-on-surface-variant);
+	--nav-section-gap: 0px;
+	--nav-section-line: none;
 }
-.settings__nav .nav__item > .nav__section { margin-top: 0; padding-top: 0; border-top: 0; }
-.settings__danger {
-	--nav-selected: var(--md-sys-color-error-container);
-	--nav-on-selected: var(--md-sys-color-on-error-container);
-}
-.settings__danger:not([aria-current]) { color: var(--md-sys-color-error); }
 
 /* уже 840 — граница телефона у рамки: разделы — в едином меню, а шапка называет открытый */
 @media (max-width: 839.98px) {
@@ -342,9 +332,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	gap: var(--kit-space-1);
 	white-space: nowrap;
 }
-.objcard__name .link:not(:hover),
-.objcard__meta .link:not(:hover),
-.objhead__meta .link:not(:hover) { text-decoration: none; }
 
 /* --- метки, лишние — под «ещё N» (СвёрнутыйРяд) --- */
 
@@ -385,8 +372,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* окно без формы — той же ширины, что и с формой */
 .hub-window { width: 100%; }
-/* образец ввода не спутать с набранным: в эхо-поле он — точное имя */
-.hub-window ::placeholder { opacity: .6; }
 .hub-window--wide { --dialog-width: 640px; }
 .hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
 
