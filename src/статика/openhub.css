@@ -445,21 +445,6 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
 }
 
-/* ОЖИДАЕТ ПЕРЕНОСА вместе с окном тега: признак data-mirror-стиль печатал кит 0.13. */
-/* --- образец плашки тега в окне «Оформление» ----------------------------------------
-   Плашку образца сервер печатает в виде выбранного стиля, а выбранный стиль кит зеркалит в её
-   признак (data-mirror-стиль — слово ЗеркалоПризнаком): вид по нему задаёт этот лист. Роли
-   цвета те же, что у плашки заведённого тега (ОформлениеТега.ВидПлашки и .tag--<вид> кита;
-   соответствие сверяет СлойПредставления_Тесты). Значок, выбранный сеткой, скрипт кита кладёт
-   в плашку сам. Без скрипта признак — значение, напечатанное сервером. */
-
-.tag[data-mirror-стиль] { --tag-color: var(--md-sys-color-surface-container-highest); --tag-text-color: var(--md-sys-color-on-surface-variant); }
-.tag[data-mirror-стиль="stable"] { --tag-color: var(--md-sys-color-success-container); --tag-text-color: var(--md-sys-color-on-success-container); }
-.tag[data-mirror-стиль="prerelease"] { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
-.tag[data-mirror-стиль="deprecated"] { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
-.tag[data-mirror-стиль="special"] { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
-
-
 /* ОЖИДАЕТ ПЕРЕНОСА вместе с полями настроек: классов toggle, from-config, section__* в ките 1.0 нет. */
 /* --- источник значения у настройки ----------------------------------------------------
    Поле настройки и плашку его источника сервер печатает одним узлом с признаками
@@ -506,3 +491,58 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 /* Настройка, которая сохраняется сразу: запасная кнопка — в строке с ней. */
 .hub-instant { flex-flow: row wrap; align-items: center; }
 .hub-instant > .form__actions { margin: 0; }
+
+/* --- трек кабинет: выбор значка тега (СеткаЗначковТега) ---------------------------------
+   Переключатель невидим и растянут поверх ячейки: щелчок и стрелки клавиатуры — его. Поиск
+   без скрипта искать не умеет и потому спрятан. */
+
+.icongrid__search { display: none; max-width: 320px; margin-bottom: var(--kit-space-1); }
+@media (scripting: enabled) { .icongrid__search { display: block; } }
+.icongrid__group[hidden], .icongrid__cell[hidden] { display: none; }
+.icongrid__group { display: grid; gap: var(--kit-space-1); }
+.icongrid__cells { display: grid; grid-template-columns: repeat(auto-fill, 40px); gap: var(--kit-space-1); }
+.icongrid__cell {
+	position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px;
+	border-radius: var(--md-sys-shape-corner-small); color: var(--md-sys-color-on-surface-variant); cursor: pointer;
+}
+.icongrid__cell:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.icongrid__cell .icon { width: 24px; height: 24px; }
+.icongrid__radio { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.icongrid__cell:has(:checked) {
+	background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container);
+	box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+}
+.icongrid__cell:has(:focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+/* «без значка» — перечёркнутый круг: пустая ячейка выглядела бы незагруженной */
+.icongrid__none {
+	width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor;
+	background: linear-gradient(45deg, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0);
+}
+
+/* --- трек кабинет: образец плашки тега в окне «Оформление» (ПлашкаТега.Предпросмотр) ------
+   Сервер печатает сохранённое; выбранный в окне стиль повторяет этот лист, без скрипта. Роли
+   цвета — те же, что у плашки заведённого тега (ОформлениеТега.ВидПлашки и .tag--<вид> кита).
+   Цвета темы — пары light-dark(), поэтому рамке хватает своей color-scheme. */
+
+.tagsample { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--kit-space-2) var(--kit-space-3); margin: 0; }
+.tagsample__label { font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant); }
+.tagsample__themes { display: inline-flex; gap: var(--kit-space-1); }
+.tagsample__theme {
+	display: inline-grid; place-items: center; min-height: 32px; padding: 0 var(--kit-space-3);
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-small);
+	color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); cursor: pointer;
+}
+.tagsample__theme:has(:checked) { border-color: transparent; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.tagsample__theme:has(:focus-visible) { outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px; }
+.tagsample__frame {
+	grid-column: 1 / -1; padding: var(--kit-space-4); border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface);
+}
+.tagsample:has([value="light"]:checked) .tagsample__frame { color-scheme: light; }
+.tagsample:has([value="dark"]:checked) .tagsample__frame { color-scheme: dark; }
+
+form:has([name="стиль"][value="plain"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-surface-container-highest); --tag-text-color: var(--md-sys-color-on-surface-variant); }
+form:has([name="стиль"][value="stable"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-success-container); --tag-text-color: var(--md-sys-color-on-success-container); }
+form:has([name="стиль"][value="prerelease"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
+form:has([name="стиль"][value="deprecated"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
+form:has([name="стиль"][value="special"]:checked) .tagsample .tag { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
