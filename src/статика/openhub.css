@@ -890,6 +890,9 @@ form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-
 .hub-tree .segments { --segments-height: 32px; grid-auto-columns: auto; width: auto; }
 .hub-tree .segment, .hub-tree .segment:not(:has(> :checked)) { gap: 4px; padding: 0 8px; font: var(--md-sys-typescale-label-medium); }
 @media (max-width: 599px) {
+	/* список длинный или короткий — кнопки окна у нижнего края */
+	.hub-window.dialog--fullscreen:has(.hub-tree) .dialog__body { flex: 1 1 auto; }
+	.hub-window.dialog--fullscreen:has(.hub-tree) .dialog__actions { padding-block: 12px; border-top: 1px solid var(--md-sys-color-outline-variant); }
 	.hub-tree .expander { --expander-height: 28px; }
 	.hub-tree .expander__actions { flex: 1 1 100%; justify-content: flex-start; padding: 0 0 4px 24px; }
 }
