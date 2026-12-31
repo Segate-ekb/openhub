@@ -670,13 +670,10 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .expander:is(.install-config, .versions__more) > .expander__summary > .expander__arrow { order: -1; rotate: -90deg; }
 .expander:is(.install-config, .versions__more)[open] > .expander__summary > .expander__arrow { rotate: 0deg; }
 
-/* команда для терминала; длинной на телефоне кнопка копирования — строкой ниже */
-.command { padding-block: var(--kit-space-2); }
+/* команда для терминала; рядом с длинной кнопке копирования места нет — она встаёт строкой ниже */
+.command { flex-wrap: wrap; justify-content: flex-end; padding-block: var(--kit-space-2); }
+.command > .copyable__text { flex: 1 1 auto; }
 .command__note { max-width: none; margin-top: var(--kit-space-2); }
-@media (max-width: 599.98px) {
-	.command { flex-wrap: wrap; justify-content: flex-end; }
-	.command > .copyable__text { flex: 1 1 auto; }
-}
 
 /* таблицы версий: колонка команды не уже 280 — на телефоне таблица листается вбок */
 .versions .table__caption { padding-top: 12px; font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
@@ -684,6 +681,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
 
 .deps__empty { --empty-padding: var(--kit-space-3); }
+.deps__empty .empty__icon { margin-bottom: 0; }
 .deps__empty .empty__title { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
 
 /* список пулов на телефоне: карточки строк — в общей рамке */
