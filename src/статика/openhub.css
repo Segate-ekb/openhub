@@ -469,8 +469,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hub-echo { width: 100%; max-width: 420px; }
 /* длинное окно прокручивается, а не ужимает оповещение и раскрывашку */
 .hub-window .dialog__body > * { flex-shrink: 0; }
-/* и не подступает к кнопкам вплотную: прежние 20 поделены между краем прокрутки и рядом кнопок */
-.hub-window .dialog__body { padding-bottom: 8px; }
+/* и не подступает к кнопкам вплотную; 13 — вылет кружка последнего флажка, меньше — ложная прокрутка */
+.hub-window .dialog__body { padding-bottom: 13px; }
 .hub-window .dialog__actions { padding-top: 12px; }
 /* место под крестик: переменной у него нет, кит отводит 40 к полю */
 .hub-window .dialog__header { padding-inline-end: 56px; }
