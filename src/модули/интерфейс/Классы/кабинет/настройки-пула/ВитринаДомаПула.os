@@ -141,7 +141,7 @@
 						Кит.Сегменты(ИмяПоляВидимости(),
 								Кит.Сегмент("public", Тексты.Текст("settings.pool.visibility.option.public")),
 								Кит.Сегмент("private", Тексты.Текст("settings.pool.visibility.option.private")))
-							.Подпись(Подпись).Значение(?(ЭтоПриватный(Пул), "private", "public")))),
+							.Класс("hub-visibility").Подпись(Подпись).Значение(?(ЭтоПриватный(Пул), "private", "public")))),
 				Новый Пояснение(Тексты.Текст("settings.pool.visibility.hint"))))
 		.Пояснение(Тексты.Текст("settings.pool.visibility.lead")).Иконка("замок");
 

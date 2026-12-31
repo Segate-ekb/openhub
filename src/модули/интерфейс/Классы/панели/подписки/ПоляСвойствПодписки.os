@@ -25,6 +25,7 @@
 		.Пример(Тексты.Текст("subscriptions.form.name.placeholder"))
 		.Пояснение(Тексты.Текст("subscriptions.form.name.optional"))
 		.Справка(Тексты.Текст("subscriptions.form.name.hint"))
+		.АтрибутВвода("autofocus")
 		.Ошибка(Окна.Отказ(Состояние, Имя));
 
 КонецФункции
