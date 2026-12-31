@@ -69,7 +69,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hubmenu__theme { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 8px 0 16px; font: var(--md-sys-typescale-label-large); letter-spacing: var(--md-sys-typescale-label-large-tracking); }
 [data-theme="dark"] .hubmenu__scheme--light,
 [data-theme="light"] .hubmenu__scheme--dark { display: none; }
-.hubmenu__exit {
+.btn.hubmenu__exit {
 	--btn-height: 56px;
 	--btn-icon: 24px;
 	--btn-gap: 12px;
@@ -103,7 +103,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	html:has(.hubmenu:popover-open) { overflow: hidden; }
 
 	.hubmenu__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-	.hubmenu__head > .brand { font: var(--md-sys-typescale-title-large); }
+	.hubmenu__head > .brand { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-title-large); }
 	.hubmenu__section { margin-top: 16px; }
 	.hubmenu__account { border-radius: var(--md-sys-shape-corner-full); }
 	.hubmenu__foot { margin-top: 12px; padding-top: 12px; }
@@ -126,12 +126,15 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 		box-shadow: var(--md-sys-elevation-level2), 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
 	}
 	.hubmenu::backdrop { background: transparent; }
-	.hubmenu__rows { --nav-item-height: 48px; --nav-item-shape: 0px; --icon-size: 20px; }
+	.hubmenu__rows { --nav-item-height: 48px; --nav-item-shape: 0px; --nav-item-padding: 8px 12px; --icon-size: 20px; }
+	.hubmenu__rows .nav__link:not([aria-current]) { color: var(--md-sys-color-on-surface); }
+	.hubmenu :is(.nav__link:not([aria-current]), .hubmenu__exit) .icon { color: var(--md-sys-color-on-surface-variant); }
+	.hubmenu__account { padding-inline: 12px; }
 	.hubmenu__section { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--md-sys-color-outline-variant); }
-	.hubmenu__title { padding: 4px 16px; font: var(--md-sys-typescale-label-medium); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
+	.hubmenu__title { padding: 4px 12px; font: var(--md-sys-typescale-label-medium); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
 	.hubmenu__avatar { --avatar-size: 32px; }
 	.hubmenu__foot { margin-top: 8px; padding-top: 8px; }
-	.hubmenu__exit { --btn-height: 48px; --btn-icon: 20px; --btn-shape: 0px; }
+	.btn.hubmenu__exit { --btn-height: 48px; --btn-icon: 20px; --btn-shape: 0px; --btn-padding: 12px; --btn-text-color: var(--md-sys-color-on-surface); }
 
 	/* это уже стоит в шапке и на самой странице */
 	.hubmenu__head,
