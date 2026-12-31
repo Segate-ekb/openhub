@@ -356,7 +356,6 @@
 	Словарь.Добавить("settings.hub.audit.source.missing",
 		"Источник журнала недоступен: файл журнала не читается. Записи есть, но показать их нечем.");
 	Словарь.Добавить("settings.hub.audit.page.first", "В начало журнала");
-	Словарь.Добавить("settings.hub.audit.page.number", "Страница %1");
 	Словарь.Добавить("settings.hub.audit.cell.empty", "—");
 	Словарь.Добавить("settings.hub.audit.details.summary", "Подробнее");
 	Словарь.Добавить("settings.hub.audit.details.about", "Подробнее: %1");

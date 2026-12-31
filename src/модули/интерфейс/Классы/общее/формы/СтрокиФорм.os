@@ -20,6 +20,7 @@
 	Задать("form.filter.submit", Тексты.Текст("form.filter.submit"));
 	Задать("form.pages.of", Тексты.Текст("form.pages.of"));
 	Задать("form.pages.status", Тексты.Текст("form.pages.status"));
+	Задать("form.pages.number", Тексты.Текст("form.pages.number"));
 	Задать("form.pages.prev", Тексты.Текст("form.pages.prev"));
 	Задать("form.pages.next", Тексты.Текст("form.pages.next"));
 	Задать("form.pages.label", Тексты.Текст("form.pages.label"));
