@@ -199,6 +199,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .switch { --switch-state-color: var(--md-sys-color-on-surface-variant); --switch-state-font: var(--md-sys-typescale-body-small); }
 .switch:not(.switch--label-start) { --choice-note-padding: 0px; }
 @media (min-width: 600px) { .switch--state-below:not(.switch--label-start) { --choice-height: 24px; --choice-note-padding: 1px 0 0; } }
+@media (max-width: 599.98px) { .switch--state-below:not(.switch--label-start) { --choice-note-padding: 12px 0 0; } }
 .tag { --tag-height: 22px; --tag-icon: 12px; --tag-shape: var(--md-sys-shape-corner-full); }
 
 .panel {
@@ -675,7 +676,8 @@ html[data-theme="light"] .pkgdoc pre[style] > code { filter: brightness(.7); }
 }
 
 /* Тумблер настройки: «?» по середине строки, пояснение сразу под ней, на телефоне — без полей строки. */
-[data-setting] .switch { --choice-height: 24px; --choice-note-padding: 3px 0 0; }
+[data-setting] .switch { --choice-height: 22px; --choice-note-padding: 1px 0 0; }
+[data-setting] .switch:not(:has(.help)) { --choice-note-padding: 3px 0 0; }
 [data-setting] .switch .help { align-self: center; margin-block: -4px; }
 /* пояснение группы сегментов — под ними, обычным текстом */
 [data-setting] > .fieldset { display: flex; flex-direction: column; }
