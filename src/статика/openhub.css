@@ -206,22 +206,23 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--panel-border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
 	--panel-text-gap: var(--kit-space-2);
 	--panel-shadow: var(--md-sys-elevation-level1);
+	--panel-icon-size: 20px;
 }
-/* кегль пояснения и размер значка панели переменных не имеют */
-.settings__panes .panel__text { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
-.panel__icon { --icon-size: 20px; }
 /* на телефоне действия панели — во всю ширину под пояснением */
-@media (max-width: 599.98px) { .panel__actions, .panel__actions > * { flex: 1 1 100%; } }
-.settings__panes .panel { --panel-shadow: none; } /* разделов много, тень у каждого рябит */
+@media (max-width: 599.98px) { .panel { --panel-actions-width: 100%; } }
+.settings__panes .panel {
+	--panel-shadow: none; /* разделов много, тень у каждого рябит */
+	--panel-text-font: var(--md-sys-typescale-body-large);
+	--panel-text-tracking: var(--md-sys-typescale-body-large-tracking);
+}
 .panel--danger { --panel-border-color: var(--md-sys-color-error); }
 .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
 
 .props { --props-gap: 4px; --props-name-width: max-content; }
 @media (max-width: 599.98px) {
-	.props { --props-gap: 12px; }
-	.props__name { font: var(--md-sys-typescale-body-medium); }
+	.props { --props-gap: 12px; --props-name-font: var(--md-sys-typescale-body-medium); }
 }
-.hub-window .props__value { color: var(--md-sys-color-on-surface); }
+.hub-window .props { --props-value-color: var(--md-sys-color-on-surface); }
 
 .table {
 	--table-border-width: 1px;
@@ -230,18 +231,14 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--table-head-height: 40px;
 	--table-row-height: 40px;
 	--table-padding: 12px;
-	--table-card-padding: 12px;
+	--table-cell-padding: 10px;
+	--table-color: var(--hub-card);
+	/* на телефоне записи разделяет линия, а не рамка у каждой */
+	--table-card-padding: 12px 16px;
+	--table-card-gap: 0px;
+	--table-card-border-width: 0px;
+	--table-card-shape: 0px;
 	--table-label-width: 100%;
-}
-/* строка — в высоту содержимого и по 10 сверху и снизу; переменной полей ячейки у кита нет.
-   Карточками таблица становится уже 600 — там поля свои */
-.table:not(.table--cards) .table__cell { padding-block: 10px; }
-@container table (min-width: 600px) { .table__cell { padding-block: 10px; } }
-/* на телефоне записи разделяет линия, а не рамка у каждой */
-@container table (max-width: 599.98px) {
-	.table__row, .table__details { padding-inline: 16px; border-width: 0 0 1px; border-radius: 0; }
-	.table__row--detailed, .table__row:last-child, .table__details:last-child { border-bottom-width: 0; }
-	.table__row:not(:first-child) { margin-top: 0; }
 }
 /* имя в таблице, карточке и шапке объекта узнают по цвету; подчёркивание — под указателем */
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
@@ -250,19 +247,14 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .command__note, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
 
 /* код — кеглем соседнего текста, команда и блок — 14 */
-.code, .prose :not(pre) > code { --code-size: 1em; padding: 0; background: none; }
-.code-block { --code-size: .875rem; }
-.prose pre { --code-size: .9375rem; --code-shape: var(--md-sys-shape-corner-small); padding-block: 12px; }
+.code, .prose :not(pre) > code { --code-size: 1em; --code-padding: 0; --code-bg: transparent; }
+.code-block, .prose pre { --code-size: .875rem; --code-bg: var(--md-sys-color-surface-container-highest); }
+.prose pre { --code-shape: var(--md-sys-shape-corner-small); padding-block: 12px; }
 .copyable { --copyable-size: .875rem; }
-.prose h1 { font: var(--md-sys-typescale-headline-medium); }
-.prose h2 { font: var(--md-sys-typescale-title-large); }
+.prose { --prose-h1-font: var(--md-sys-typescale-headline-medium); --prose-h2-font: var(--md-sys-typescale-title-large); }
 
-/* крошки: открытая страница — тоном пути; на телефоне путь целиком */
-.breadcrumbs__current { color: inherit; }
-@media (max-width: 599.98px) {
-	.breadcrumbs .breadcrumbs__item { display: flex; }
-	.breadcrumbs .breadcrumbs__item::before { content: none; }
-}
+/* крошки: открытая страница — тоном пути */
+.breadcrumbs { --breadcrumbs-current-color: var(--md-sys-color-on-surface-variant); }
 
 .alert { --alert-shape: var(--md-sys-shape-corner-small); --alert-padding: 12px; }
 
@@ -424,16 +416,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .tag-row__more[open] > .tag-row__count { margin-bottom: var(--kit-space-1); }
 .tag-row__more[open] { display: block; }
 
-/* --- подсветка кода в README ----------------------------------------------------
-   Блок кода с языком раскрашивает в браузере скрипт oscript-md: он заменяет блок своим
-   <pre>, а фон темы GitHub пишет в его атрибут style. Других <pre> с атрибутом style в
-   README нет — санитайзер его не пропускает. Блок остаётся блоком страницы: фон у него
-   тот же, что у кода без языка, а от темы GitHub приходят только цвета слов, и те
-   выбирает color-scheme темы хаба. Атрибут style перебивает только !important; поля, шрифт и
-   прокрутку блоку даёт кит. */
-
-.prose pre[style] { background-color: var(--md-sys-color-surface-container-highest) !important; }
-
 /* --- Формы и окна ----------------------------------------------------------------------
    Узлы общее/формы: размеры прежнего вида — переменными кита. */
 
@@ -475,18 +457,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* --- общее экранов: одинаковое у нескольких экранов ----------------------------------------- */
 
-/* команды и блоки кода темнее своей панели, строки таблиц — на поверхности карточки */
-.code-block, .prose pre:not([class]) { --code-bg: var(--md-sys-color-surface-container-highest); }
-.prose pre { --code-size: .875rem; }
-.code-block { --code-size: .875rem; }
-.copyable { --copyable-size: .875rem; }
-.code--text { --code-size: 1em; }
-
-/* панель публичной страницы приподнята, в доме настроек — плоская */
-.panel { --panel-shadow: var(--md-sys-elevation-level1); }
-.settings__panes .panel { --panel-shadow: none; }
+/* команда темнее своей панели, как и блок кода */
 .copyable--filled { --copyable-color: var(--md-sys-color-surface-container-highest); }
-.table { --table-color: var(--hub-card); }
 
 /* Длинная подпись сегмента переносится и на широком экране: в окне тега кит оборвал бы её многоточием. */
 .segment { height: auto; min-height: var(--segments-height); }
