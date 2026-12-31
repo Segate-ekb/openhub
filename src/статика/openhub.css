@@ -274,7 +274,17 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 /* правило выше сильнее компактных размеров кита */
 .empty--compact { --empty-padding: 16px; --empty-icon-size: 20px; --empty-icon-padding: 10px; }
 
-.expander { --expander-height: 48px; }
+/* полоса заполнения: серая дорожка, подпись — кеглем текста вокруг */
+.progress { --progress-track: var(--md-sys-color-surface-container-highest); }
+.progress__caption { font: var(--md-sys-typescale-body-medium); }
+
+.expander:not(.expander--text) { --expander-height: 48px; }
+/* строка «Подробнее» и тихие блоки — со стрелкой в начале: закрытая смотрит вправо, открытая вниз */
+.expander--text { --icon-size: 14px; }
+/* под карточкой записи на телефоне строке «Подробнее» — место под палец */
+@media (max-width: 599.98px) { .table .expander--text { --expander-height: 48px; } }
+:is(.expander--text, .install-config, .hub-fold) > .expander__summary > .expander__arrow, .hub-tree .expander__arrow { order: -1; rotate: -90deg; }
+:is(.expander--text, .install-config, .hub-fold, .hub-tree details)[open] > .expander__summary > .expander__arrow { rotate: 0deg; }
 
 /* ==== Узлы раскладки ============================================================
    Свои узлы хаба: общее/раскладка и общее/настройки/ДомНастроек. Классы здесь — хаба, не кита. */
@@ -812,32 +822,7 @@ html:has(.narrow-page) .hub-header { --top-bar-height: 52px; }
 .form:has(.look-choice) { gap: var(--kit-space-3); }
 .form:has(.look-choice) > .form__actions { padding-top: 0; }
 
-/* Записи реестров — токены, конвейеры, подписки, источники, зеркала, провайдеры входа: метки стоят сразу за
-   именем, уточнение и факты — строками под ними во всю ширину, значок, стрелка и действия — вровень с именем. */
-:is(.records, .hub-records, .hub-provider) .expander__summary { align-items: flex-start; gap: 12px; }
-:is(.records, .hub-records, .hub-provider) .expander__main { gap: 4px 8px; }
-:is(.records, .hub-records, .hub-provider) .expander__text,
-:is(.records, .hub-records) .expander__end { display: contents; }
-:is(.records, .hub-records, .hub-provider) .expander__supporting { order: 1; flex: 1 0 100%; }
-:is(.records, .hub-records) .expander__actions { align-self: flex-start; }
-/* раскрытая: черта под шапкой и над кнопками */
-.records .expander, .hub-provider { --expander-body-gap: var(--kit-space-4); }
-:is(.records, .hub-provider) .expander__body, .record-actions { border-top: 1px solid var(--md-sys-color-outline-variant); }
-.record-actions { padding-top: var(--kit-space-4); }
-.record-fact { display: flex; flex-wrap: wrap; column-gap: 12px; order: 1; flex: 1 0 100%; min-width: 0; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-body-medium); overflow-wrap: anywhere; }
-.record-fact__name { min-width: 68px; color: var(--md-sys-color-on-surface-variant); }
-@media (max-width: 599.98px) {
-	.records .record-actions > .btn { flex: 1; }
-	.record-fact__name { flex: 1 0 100%; }
-}
-
-/* --- трек хаб-люди: запись реестра провайдеров (ВитринаПровайдеровВхода), пулы хаба ------- */
-.hub-provider .expander__arrow { align-self: center; }
-.hub-provider .record-actions { margin-top: var(--kit-space-3); padding-top: var(--kit-space-3); }
-
-/* подпись полосы занятого места — вровень с соседними ячейками */
-.table .progress__caption { font: var(--md-sys-typescale-body-medium); }
-
+/* --- трек хаб-люди: пулы хаба, провайдеры входа ------- */
 /* редкое — под тихой строкой */
 .hub-fold {
 	--icon-size: 18px;
@@ -895,7 +880,6 @@ form:has([name="стиль"][value="special"]:checked) .sample .tag { --tag-colo
 /* сведения под строкой заявки; полоса места в «Общих»; видимость на телефоне — во всю ширину */
 .hub-request > p { font: var(--md-sys-typescale-body-medium); }
 .hub-request > p a { text-decoration: underline; }
-.hub-meter .progress__caption { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface); }
 .hub-space { max-width: 480px; }
 @media (max-width: 599px) { .hub-visibility { flex: 1 1 100%; display: grid; } }
 
