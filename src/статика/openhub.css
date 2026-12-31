@@ -742,6 +742,14 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 
 /* --- трек аккаунт: вход, регистрация и настройки аккаунта --- */
 
+/* Страницы-ворота: шапка без дорог ниже, поля формы плотнее, заголовок без разрядки. */
+html:has(.narrow-page) { --scaffold-header-height: 53px; }
+html:has(.narrow-page) .hub-header { --top-bar-height: 52px; }
+.narrow-page__head { gap: 16px; letter-spacing: normal; }
+.narrow-page__head > .type-headline-small { letter-spacing: normal; }
+.narrow-page__head > p { margin-top: -8px; letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.narrow-page > .form { gap: var(--kit-space-3); }
+
 /* Рамочная строка под формой: «Нет аккаунта? Зарегистрироваться» (СтраницаДоступа.Рамка). */
 .access-frame {
 	padding: var(--kit-space-4);
@@ -766,6 +774,23 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .token-find { flex-wrap: nowrap; }
 .token-find > .field { flex: 1; min-width: 0; }
 
+/* «Вид и язык»: на телефоне выбор — во всю ширину; «Сохранить» — вплотную к последнему. */
+@media (max-width: 599.98px) { .look-choice > .segments { flex: 1; } }
+.form:has(.look-choice) { gap: var(--kit-space-3); }
+.form:has(.look-choice) > .form__actions { padding-top: 0; }
+
+/* Списки токенов и доверенных конвейеров: метки — сразу за именем, уточнение — строкой под ними.
+   На телефоне стрелка и меню — вровень с именем. */
+.records .expander__text { display: contents; }
+.records .expander__main { gap: 4px 8px; }
+.records .expander__supporting { order: 1; flex: 1 0 100%; }
+@media (max-width: 599.98px) {
+	.records .expander__arrow { align-self: flex-start; }
+	.records .expander__actions { align-items: flex-start; }
+}
+.record-empty { --empty-title-font: var(--md-sys-typescale-body-medium); }
+.record-empty .empty__title { max-width: 490px; color: var(--md-sys-color-on-surface-variant); }
+
 /* --- трек хаб-люди: запись реестра провайдеров (ВитринаПровайдеровВхода) ------------------ */
 /* первым в раскрывашке — поле: его всплывшей подписи нужно место над рамкой */
 .hub-fold .expander__body { padding-block-start: 10px; }
@@ -783,6 +808,16 @@ form:has([name="стиль"][value="stable"]:checked) .sample .tag { --tag-color
 form:has([name="стиль"][value="prerelease"]:checked) .sample .tag { --tag-color: var(--md-sys-color-warning-container); --tag-text-color: var(--md-sys-color-on-warning-container); }
 form:has([name="стиль"][value="deprecated"]:checked) .sample .tag { --tag-color: var(--md-sys-color-error-container); --tag-text-color: var(--md-sys-color-on-error-container); }
 form:has([name="стиль"][value="special"]:checked) .sample .tag { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
+
+/* Две строки в сегменте вида правила: рамке нужны поля сверху и снизу. */
+.tag-kind .segment { padding-block: 4px; }
+
+/* «Дополнительно» в окне конвейера — на поверхности карточки, заголовок обычным весом. */
+.ci-more { background: var(--hub-card); }
+.ci-more .expander__title { font: var(--md-sys-typescale-body-large); }
+
+/* «?» — в строке пояснения, сразу за последним словом. */
+.access-note > .tooltip { vertical-align: middle; margin-block: -8px; }
 
 /* --- трек подписки: реестр подписок, окна подписки, живая форма --- */
 .hub-sub__fact { color: var(--md-sys-color-on-surface-variant); }
