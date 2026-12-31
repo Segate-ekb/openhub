@@ -299,8 +299,8 @@
 	Имена = ПравкиДерева.ИменаПолей();
 	Возврат Кит.Тег("div",
 		Кит.Поле(Имена.Найти, Тексты.Текст("subscriptions.tree.search")).ТипВвода("search").Значение(Запрос)
-			.Автозаполнение("off").Иконка("поиск"),
-		Кит.Кнопка(Тексты.Текст("subscriptions.tree.search.go")).Вид("tonal").Атрибут("formaction", Адрес)
+			.Автозаполнение("off"),
+		Кит.КнопкаИконка("поиск", Тексты.Текст("subscriptions.tree.search.go")).Атрибут("formaction", Адрес)
 			.Атрибут("formnovalidate"))
 		.Класс("hub-tree__search").Атрибут("role", "search").Атрибут("data-checktree-search");
 КонецФункции
