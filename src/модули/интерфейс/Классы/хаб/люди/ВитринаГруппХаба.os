@@ -95,6 +95,7 @@
 
 	Возврат Кит.СтрокаПоиска("q").Адрес(Адрес).Значение(Отбор.Подстрока)
 		.Пример(Тексты.Текст("settings.hub.groups.filter.search.example"))
+		.Атрибут("aria-label", Тексты.Текст("settings.hub.groups.filter.search"))
 		.БезПерезагрузки().Класс("hubsearch");
 
 КонецФункции
