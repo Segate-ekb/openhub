@@ -674,6 +674,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 [data-setting] > :last-child { justify-self: start; margin-top: 11px; }
 [data-setting]:has(> .fieldset) > :last-child { margin-top: 0; }
 [data-setting]:has(> .hub-fixed) > :last-child { margin-top: 28px; } /* вровень с полем внутри врезки */
+[data-setting] .field__icon { width: 20px; height: 20px; } /* замок — ростом с «?» */
 @media (min-width: 600px) { [data-setting] .segments { width: fit-content; } }
 @media (max-width: 640px) {
 	[data-setting] { grid-template-columns: minmax(0, 1fr); }
@@ -813,6 +814,10 @@ form:has(input[name="accent"]:placeholder-shown) [data-brand-preview="own-accent
 .hub-provider .expander__main { column-gap: var(--kit-space-2); }
 .hub-provider .expander__text { display: contents; }
 .hub-provider .expander__supporting { flex: 1 0 100%; order: 1; }
+/* раскрытая: черта под шапкой и над кнопками; меню прячется — его команды на виду */
+.hub-provider > [open] > .expander__body { padding-top: var(--kit-space-4); border-top: 1px solid var(--md-sys-color-outline-variant); }
+.hub-provider .expander__body > .row { margin-top: var(--kit-space-3); padding-top: var(--kit-space-3); border-top: 1px solid var(--md-sys-color-outline-variant); }
+.hub-provider:has(> [open]) .menu { display: none; }
 
 /* подпись полосы занятого места — вровень с соседними ячейками */
 .table .progress__caption { font: var(--md-sys-typescale-body-medium); }
