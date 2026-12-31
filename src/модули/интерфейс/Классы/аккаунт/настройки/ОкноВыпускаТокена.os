@@ -187,7 +187,7 @@
 
 	Возврат Кит.Поле(ИмяПоляИмени(), Тексты.Текст("settings.account.tokens.field.name"))
 		.Значение(Заявка.Имя)
-		.Пример(Тексты.Текст("settings.account.tokens.field.name.example"))
+		.Пример(Тексты.Текст("settings.account.tokens.field.name.example")).АтрибутВвода("autofocus")
 		.Пояснение(Тексты.Текст("settings.account.tokens.field.name.hint"))
 		.Ошибка(Окна.Отказ(Состояние, ИмяПоляИмени()));
 

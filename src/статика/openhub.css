@@ -780,13 +780,21 @@ html:has(.narrow-page) .hub-header { --top-bar-height: 52px; }
 .form:has(.look-choice) > .form__actions { padding-top: 0; }
 
 /* Списки токенов и доверенных конвейеров: метки — сразу за именем, уточнение — строкой под ними.
-   На телефоне стрелка и меню — вровень с именем. */
+   Значок, стрелка и меню — вровень с именем. */
+.records .expander__summary { gap: 12px; }
+.records .expander__start, .records .expander__arrow { align-self: flex-start; }
+.records .expander__actions { align-items: flex-start; }
 .records .expander__text { display: contents; }
 .records .expander__main { gap: 4px 8px; }
+.records .expander__end { display: contents; }
 .records .expander__supporting { order: 1; flex: 1 0 100%; }
+.record-fact { display: flex; flex-wrap: wrap; column-gap: 12px; order: 1; flex: 1 0 100%; min-width: 0; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-body-medium); overflow-wrap: anywhere; }
+.record-fact__name { min-width: 68px; color: var(--md-sys-color-on-surface-variant); }
+.records .expander__body { padding-top: var(--kit-space-4); border-top: 1px solid var(--md-sys-color-outline-variant); }
+.records .expander__body > .row { padding-top: var(--kit-space-4); border-top: 1px solid var(--md-sys-color-outline-variant); }
 @media (max-width: 599.98px) {
-	.records .expander__arrow { align-self: flex-start; }
-	.records .expander__actions { align-items: flex-start; }
+	.records .expander__body > .row > .btn { flex: 1; }
+	.record-fact__name { flex: 1 0 100%; }
 }
 .record-empty { --empty-title-font: var(--md-sys-typescale-body-medium); }
 .record-empty .empty__title { max-width: 490px; color: var(--md-sys-color-on-surface-variant); }
