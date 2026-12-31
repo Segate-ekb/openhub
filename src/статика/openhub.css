@@ -594,16 +594,16 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	.showcase .grid { gap: var(--kit-space-3); }
 }
 
-/* раскрывашки со стрелкой в начале строки: настройка opm.cfg и «версий: N» */
+/* раскрывашки со стрелкой в начале строки: настройка opm.cfg, «версий: N» и ветка дерева галок */
 .install-config {
 	--icon-size: 14px; --expander-height: 44px; --expander-shape: var(--md-sys-shape-corner-large);
+	--expander-title-font: var(--md-sys-typescale-title-small);
 	background: var(--hub-card); box-shadow: var(--md-sys-elevation-level1);
 }
 .install-config > .expander__summary { gap: var(--kit-space-2); --_fg: var(--md-sys-color-on-surface-variant); }
-.install-config > .expander__summary .expander__title { font: var(--md-sys-typescale-title-small); }
 .versions__more { --icon-size: 14px; min-width: 7rem; }
-.expander:is(.install-config, .versions__more) > .expander__summary > .expander__arrow { order: -1; rotate: -90deg; }
-.expander:is(.install-config, .versions__more)[open] > .expander__summary > .expander__arrow { rotate: 0deg; }
+:is(.install-config, .versions__more, .hub-tree) .expander__arrow { order: -1; rotate: -90deg; }
+:is(.install-config[open], .versions__more[open], .hub-tree [open]) > .expander__summary > .expander__arrow { rotate: 0deg; }
 
 /* команда для терминала; рядом с длинной кнопке копирования места нет — она встаёт строкой ниже */
 .command { flex-wrap: wrap; justify-content: flex-end; padding-block: var(--kit-space-2); }
@@ -615,13 +615,17 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .versions__install { min-width: 280px; }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
 
+/* пустой список: значок и обычная строка, а не заголовок */
+:is(.deps__empty, .record-empty, .hub-records-none) { --empty-title-font: var(--md-sys-typescale-body-medium); }
+:is(.deps__empty, .record-empty, .hub-records-none) .empty__title { color: inherit; }
+.deps__empty, .hub-records-none { gap: 0; }
 .deps__empty { --empty-padding: var(--kit-space-3); }
-.deps__empty .empty__icon { margin-bottom: 0; }
-.deps__empty .empty__title { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
+.record-empty { padding-inline: max(16px, (100% - 490px) / 2); }
 
 /* список пулов на телефоне: карточки строк — в общей рамке */
-@container table (max-width: 599.98px) {
-	.poolslist .table__scroll { border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); }
+.poolslist { container: poolslist / inline-size; }
+@container poolslist (max-width: 599.98px) {
+	.poolslist > .table { overflow: clip; border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); }
 }
 
 /* описание пакета (README): отступы и списки обычного документа. Цвета подсветки кода рассчитаны на белый
@@ -679,14 +683,14 @@ html[data-theme="light"] .pkgdoc pre[style] > code { filter: brightness(.7); }
 [data-setting] > .fieldset .field__note { font: var(--md-sys-typescale-body-large); }
 
 /* «Показать тонкие настройки» — кнопкой */
-.hub-fine { --expander-height: 36px; --icon-size: 18px; }
+.hub-fine { --expander-height: 36px; --expander-title-font: var(--md-sys-typescale-label-large); --expander-body-gap: var(--kit-space-4); --icon-size: 18px; }
 .hub-fine > .expander__summary {
 	--_fg: var(--md-sys-color-primary);
 	margin: 0; padding: 0 var(--kit-space-3) 0 var(--kit-space-5);
 	border: 1px solid var(--md-sys-color-outline); border-radius: var(--md-sys-shape-corner-full);
 }
-.hub-fine > .expander__summary :is(.expander__title, .expander__arrow) { color: inherit; font: var(--md-sys-typescale-label-large); }
-.hub-fine > .expander__body { padding: var(--kit-space-4) 0 0; font: inherit; }
+.hub-fine > .expander__summary > .expander__arrow { color: inherit; }
+.hub-fine > .expander__body { padding-bottom: 0; font: inherit; }
 
 /* перечень под панелью: мелко и без отбивки */
 .hub-notes {
@@ -802,46 +806,41 @@ html:has(.narrow-page) .hub-header { --top-bar-height: 52px; }
 .form:has(.look-choice) { gap: var(--kit-space-3); }
 .form:has(.look-choice) > .form__actions { padding-top: 0; }
 
-/* Списки токенов и доверенных конвейеров: метки — сразу за именем, уточнение — строкой под ними.
-   Значок, стрелка и меню — вровень с именем. */
-.records .expander__summary { gap: 12px; }
-.records .expander__start, .records .expander__arrow { align-self: flex-start; }
-.records .expander__actions { align-items: flex-start; }
-.records .expander__text { display: contents; }
-.records .expander__main { gap: 4px 8px; }
-.records .expander__end { display: contents; }
-.records .expander__supporting { order: 1; flex: 1 0 100%; }
+/* Записи реестров — токены, конвейеры, подписки, источники, зеркала, провайдеры входа: метки стоят сразу за
+   именем, уточнение и факты — строками под ними во всю ширину, значок, стрелка и действия — вровень с именем. */
+:is(.records, .hub-records, .hub-provider) .expander__summary { align-items: flex-start; gap: 12px; }
+:is(.records, .hub-records, .hub-provider) .expander__main { gap: 4px 8px; }
+:is(.records, .hub-records, .hub-provider) .expander__text,
+:is(.records, .hub-records) .expander__end { display: contents; }
+:is(.records, .hub-records, .hub-provider) .expander__supporting { order: 1; flex: 1 0 100%; }
+:is(.records, .hub-records) .expander__actions { align-self: flex-start; }
+/* раскрытая: черта под шапкой и над кнопками */
+.records .expander, .hub-provider { --expander-body-gap: var(--kit-space-4); }
+:is(.records, .hub-provider) .expander__body, .record-actions { border-top: 1px solid var(--md-sys-color-outline-variant); }
+.record-actions { padding-top: var(--kit-space-4); }
 .record-fact { display: flex; flex-wrap: wrap; column-gap: 12px; order: 1; flex: 1 0 100%; min-width: 0; color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-body-medium); overflow-wrap: anywhere; }
 .record-fact__name { min-width: 68px; color: var(--md-sys-color-on-surface-variant); }
-.records .expander__body { padding-top: var(--kit-space-4); border-top: 1px solid var(--md-sys-color-outline-variant); }
-.records .expander__body > .row { padding-top: var(--kit-space-4); border-top: 1px solid var(--md-sys-color-outline-variant); }
 @media (max-width: 599.98px) {
-	.records .expander__body > .row > .btn { flex: 1; }
+	.records .record-actions > .btn { flex: 1; }
 	.record-fact__name { flex: 1 0 100%; }
 }
-.record-empty { --empty-title-font: var(--md-sys-typescale-body-medium); }
-.record-empty .empty__title { max-width: 490px; color: var(--md-sys-color-on-surface-variant); }
 
 /* --- трек хаб-люди: запись реестра провайдеров (ВитринаПровайдеровВхода), пулы хаба ------- */
-/* плашки — сразу за именем, под ними пояснение во всю ширину; значок — вровень с именем */
-.hub-provider .expander__summary { align-items: flex-start; gap: var(--kit-space-3); }
 .hub-provider .expander__arrow { align-self: center; }
-.hub-provider .expander__main { column-gap: var(--kit-space-2); }
-.hub-provider .expander__text { display: contents; }
-.hub-provider .expander__supporting { flex: 1 0 100%; order: 1; }
-/* раскрытая: черта под шапкой и над кнопками; меню прячется — его команды на виду */
-.hub-provider > [open] > .expander__body { padding-top: var(--kit-space-4); border-top: 1px solid var(--md-sys-color-outline-variant); }
-.hub-provider .expander__body > .row { margin-top: var(--kit-space-3); padding-top: var(--kit-space-3); border-top: 1px solid var(--md-sys-color-outline-variant); }
-.hub-provider:has(> [open]) .menu { display: none; }
+.hub-provider .record-actions { margin-top: var(--kit-space-3); padding-top: var(--kit-space-3); }
 
 /* подпись полосы занятого места — вровень с соседними ячейками */
 .table .progress__caption { font: var(--md-sys-typescale-body-medium); }
 
 /* редкое — под тихой строкой */
-.hub-fold { --icon-size: 18px; --expander-shape: var(--md-sys-shape-corner-large); background: var(--hub-card); }
-.hub-fold > .expander__summary .expander__title { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-label-large); }
-/* первым в раскрывашке — поле: его всплывшей подписи нужно место над рамкой */
-.hub-fold .expander__body { padding-block-start: 10px; }
+.hub-fold {
+	--icon-size: 18px;
+	--expander-shape: var(--md-sys-shape-corner-large);
+	--expander-title-font: var(--md-sys-typescale-label-large);
+	--expander-body-gap: 10px; /* первым — поле */
+	background: var(--hub-card);
+}
+.hub-fold > .expander__summary .expander__title { color: var(--md-sys-color-on-surface-variant); }
 
 /* --- трек кабинет: образец плашки тега в окне «Оформление» (ПлашкаТега.Предпросмотр) ------
    Сервер печатает сохранённое; выбранный в окне стиль повторяет этот лист, без скрипта. Роли
@@ -858,44 +857,32 @@ form:has([name="стиль"][value="deprecated"]:checked) .sample .tag { --tag-c
 form:has([name="стиль"][value="special"]:checked) .sample .tag { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
 
 /* Две строки в сегменте вида правила: рамке нужны поля сверху и снизу. */
-.tag-kind .segment { padding-block: 4px; }
+.tag-kind { --segments-height: 50px; }
 
 /* «Дополнительно» в окне конвейера — на поверхности карточки, заголовок обычным весом. */
-.ci-more { background: var(--hub-card); }
-.ci-more .expander__title { font: var(--md-sys-typescale-body-large); }
+.ci-more { --expander-title-font: var(--md-sys-typescale-body-large); background: var(--hub-card); }
 
 /* «?» — в строке пояснения, сразу за последним словом. */
 .access-note > .tooltip { vertical-align: middle; margin-block: -8px; }
 
 /* --- трек подписки: реестр подписок, окна подписки, живая форма --- */
-/* Реестр подписок, источников и зеркал: каждая запись — своя карточка; плашки стоят сразу за именем,
-   подпись и факты — строками под ним, действия — по первой строке. */
+/* Реестр подписок, источников и зеркал: каждая запись — своя карточка. */
 .hub-records { display: grid; gap: var(--kit-space-2); overflow: visible; border: 0; border-radius: 0; }
 .hub-records .hub-entry { border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); }
-.hub-records .hub-entry .expander__summary { align-items: flex-start; gap: 12px; }
-.hub-records .expander__main { gap: 4px 8px; }
-.hub-records .expander__text, .hub-records .expander__end { display: contents; }
-.hub-records .expander__title { min-width: 0; overflow-wrap: anywhere; }
-.hub-records .expander__end > * { order: 1; }
-.hub-records .expander__supporting { order: 2; flex: 1 0 100%; min-width: 0; overflow-wrap: anywhere; }
-.hub-records .expander__end > .hub-records__fact { order: 3; flex: 1 0 100%; display: flex; gap: 12px; min-width: 0; font: var(--md-sys-typescale-body-medium); }
+.hub-records__fact { order: 1; flex: 1 0 100%; display: flex; gap: 12px; min-width: 0; font: var(--md-sys-typescale-body-medium); }
 .hub-records__fact > :first-child { flex: none; min-width: 80px; color: var(--md-sys-color-on-surface-variant); }
 .hub-records__fact > :last-child { min-width: 0; color: var(--md-sys-color-on-surface); overflow-wrap: anywhere; }
-.hub-records .expander__actions { align-self: flex-start; }
-/* действия раскрытой записи — кнопками внизу, поэтому ⚙ у неё убрана; форма из одной кнопки стоит в ряду */
-.hub-entry:has(> .expander__details[open] .hub-records__buttons) > .expander__actions > .menu { display: none; }
+/* действия раскрытой записи — кнопками внизу, поэтому меню у неё убрано; форма из одной кнопки стоит в ряду */
+.hub-entry:has(> [open] :is(.hub-records__buttons, .record-actions)) .menu { display: none; }
 .hub-records__buttons > form { flex: none; width: auto; }
 @media (max-width: 599px) { .hub-records__buttons { flex-direction: column; align-items: stretch; } }
-/* реестр пуст: значок и обычная строка, а не заголовок */
-.hub-records-none { --empty-title-font: var(--md-sys-typescale-body-medium); gap: 0; }
-.hub-records-none .empty__title { color: inherit; }
 /* телефон: действия остаются вверху справа, стрелка — под значком; у источников действия — строкой над адресом */
 @media (max-width: 599px) {
 	.hub-records .expander__actions { flex: none; gap: 4px; }
 	.hub-records .expander__details > .expander__summary { display: grid; flex: 1 1 140px; grid-template: auto 1fr / 24px minmax(0, 1fr); padding-inline-end: 8px; }
 	.hub-records .expander__main { grid-area: 1 / 2 / 3 / 3; }
 	.hub-records .expander__arrow { grid-area: 2 / 1; }
-	.hub-records .expander__end > .hub-records__fact { flex-direction: column; gap: 0; }
+	.hub-records__fact { flex-direction: column; gap: 0; }
 	.hub-records--numbered .expander__actions { order: -1; flex: 1 0 100%; padding-bottom: 0; }
 	.hub-records--numbered .expander__details > .expander__summary { padding-inline-end: var(--expander-padding); }
 }
@@ -958,26 +945,41 @@ form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-
 .hub-tree__search > .field input { padding-inline-end: 32px; }
 .hub-tree__search > button { grid-area: 1 / 2; margin-inline-end: 2px; }
 .hub-tree .accordion, .hub-tree .expander { border: 0; border-radius: 0; }
-.hub-tree .expander { --expander-padding: 0px; --expander-height: 38px; }
-.hub-tree .expander__summary { gap: 0; padding-block: 0; }
+.hub-tree .expander {
+	--expander-padding: 0px;
+	--expander-height: 38px;
+	--expander-summary-padding: 0px;
+	--expander-body-gap: 0px;
+	--expander-title-font: var(--md-sys-typescale-body-large);
+	--expander-text-flex: 0 1 auto;
+	--expander-actions-padding: 2px 0;
+}
+.hub-tree .expander__summary { --icon-size: 20px; gap: 4px; }
 .hub-tree .expander__main { gap: 0 8px; }
-.hub-tree .expander__end { font: var(--md-sys-typescale-body-small); }
-.hub-tree .expander__arrow { --icon-size: 20px; order: -1; width: 20px; margin-inline-end: 4px; rotate: -90deg; }
-.hub-tree .expander__details[open] > .expander__summary > .expander__arrow { rotate: 0deg; }
-.hub-tree .expander__actions { padding: 2px 0; }
-.hub-tree .expander__body { gap: 0; margin-inline-start: 10px; padding: 0 0 0 38px; border-inline-start: 1px solid var(--md-sys-color-outline-variant); }
-.hub-tree .expander__body .hub-tree__list > li { position: relative; }
-.hub-tree .expander__body .hub-tree__list > li::before { content: ""; position: absolute; inset: 14px auto auto -38px; width: 10px; border-top: 1px solid var(--md-sys-color-outline-variant); }
-.hub-tree .expander__title, .hub-tree__title { font: var(--md-sys-typescale-body-large); }
-.hub-tree .expander__main > .expander__text { flex: 0 1 auto; }
-.hub-tree .segments { --segments-height: 32px; grid-auto-columns: auto; width: auto; }
-.hub-tree .segment, .hub-tree .segment:not(:has(> :checked)) { gap: 4px; padding: 0 8px; font: var(--md-sys-typescale-label-medium); }
+.hub-tree__title { font: var(--md-sys-typescale-body-large); }
+.hub-tree__branch { margin-inline-start: 10px; padding-inline-start: 38px; border-inline-start: 1px solid var(--md-sys-color-outline-variant); }
+.hub-tree__branch .hub-tree__list > li { position: relative; }
+.hub-tree__branch .hub-tree__list > li::before { content: ""; position: absolute; inset: 14px auto auto -38px; width: 10px; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.hub-tree .segments {
+	--segments-height: 32px;
+	--segments-padding: 8px;
+	--segments-gap: 4px;
+	--segments-font: var(--md-sys-typescale-label-medium);
+	grid-auto-columns: auto;
+	width: auto;
+}
+/* места под галочку невыбранный не держит */
+.hub-tree .segment:not(:has(> :checked)) { padding-inline: 8px; }
 @media (max-width: 599px) {
 	/* список длинный или короткий — кнопки окна у нижнего края */
 	.hub-window.dialog--fullscreen:has(.hub-tree) .dialog__body { flex: 1 1 auto; }
 	.hub-window.dialog--fullscreen:has(.hub-tree) .dialog__actions { padding-block: 12px; border-top: 1px solid var(--md-sys-color-outline-variant); }
-	.hub-tree .expander { --expander-height: 28px; }
-	.hub-tree .expander__actions { flex: 1 1 100%; justify-content: flex-start; padding: 0 0 4px 24px; }
+	.hub-tree .expander {
+		--expander-height: 28px;
+		--expander-actions-width: 100%;
+		--expander-actions-justify: flex-start;
+		--expander-actions-padding: 0 0 4px 24px;
+	}
 }
 .hub-tree__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kit-space-2); }
 .hub-tree__list { display: grid; margin: 0; padding: 0; list-style: none; }
