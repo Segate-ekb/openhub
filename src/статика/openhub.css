@@ -428,6 +428,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--dialog-text-gap: 8px;
 	width: 100%;
 }
+/* место под крестик: переменной у него нет, кит отводит 40 к полю */
+.hub-window .dialog__header { padding-inline-end: 56px; }
 .hub-window--wide { --dialog-width: 640px; }
 .hub-window--danger {
 	--dialog-title-color: var(--md-sys-color-error);
