@@ -188,15 +188,17 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* Группа полей и отметки — плотно, как раньше: флажок у края, пояснение мелко. */
 .fieldset__legend { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
-.fieldset__body { gap: 8px; padding-top: 8px; }
-.choice__note { font: var(--md-sys-typescale-body-small); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
-.switch:not(.switch--label-start) .choice__note { padding: 0; }
-.choice:has(.choice__input:disabled) .choice__label { color: var(--md-sys-color-on-surface); }
-.switch:has(.switch__input:disabled) .switch__state { color: var(--md-sys-color-on-surface-variant); }
-.checkbox .choice__row { gap: 0; padding: 0; }
-.checkbox .choice__control { margin: -7px -3px -7px -11px; }
-.checkbox .choice__label { padding: 2px 0; }
-.checkbox .choice__note { margin-top: 0; padding: 0 0 0 26px; }
+.fieldset { --fieldset-gap: 8px; }
+.choice {
+	--choice-label-color: var(--md-sys-color-on-surface); /* закрытую настройку можно прочесть */
+	--choice-note-font: var(--md-sys-typescale-body-small);
+	--choice-note-tracking: var(--md-sys-typescale-body-small-tracking);
+}
+.checkbox { --choice-height: 26px; --choice-control-margin: -11px -7px; --choice-note-padding: 1px 0 0 26px; }
+/* слово состояния тумблера — под подписью мелко; пояснение — вровень с подписью тумблера */
+.switch { --switch-state-color: var(--md-sys-color-on-surface-variant); --switch-state-font: var(--md-sys-typescale-body-small); }
+.switch:not(.switch--label-start) { --choice-note-padding: 0px; }
+@media (min-width: 600px) { .switch--state-below:not(.switch--label-start) { --choice-height: 24px; --choice-note-padding: 1px 0 0; } }
 .tag { --tag-height: 22px; --tag-icon: 12px; --tag-shape: var(--md-sys-shape-corner-full); }
 
 .panel {
@@ -486,18 +488,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .copyable--filled { --copyable-color: var(--md-sys-color-surface-container-highest); }
 .table { --table-color: var(--hub-card); }
 
-/* Слово состояния тумблера — под подписью мелко; на телефоне туда же его ставит сам кит. */
-.switch__state { font: var(--md-sys-typescale-body-small); }
-.switch:has(.switch__state) .choice__note { margin-top: 0; }
-@media (min-width: 600px) {
-	.switch:not(.switch--label-start) .choice__row:has(> .switch__state) {
-		display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0; padding-block: 0;
-	}
-	.switch:not(.switch--label-start) .choice__row:has(> .switch__state) > .switch__track { grid-row: 1 / span 2; align-self: center; }
-	.switch:not(.switch--label-start) .choice__label:has(+ .switch__state) { padding: 0; }
-	.switch:not(.switch--label-start) .switch__state { grid-column: 2; padding: 0; }
-}
-
 /* Длинная подпись сегмента переносится и на широком экране: в окне тега кит оборвал бы её многоточием. */
 .segment { height: auto; min-height: var(--segments-height); }
 .segment__label { white-space: normal; }
@@ -717,14 +707,8 @@ html[data-theme="light"] .pkgdoc pre[style] > code { filter: brightness(.7); }
 }
 
 /* Тумблер настройки: «?» по середине строки, пояснение сразу под ней, на телефоне — без полей строки. */
-[data-setting] .switch .choice__line { align-items: center; }
-[data-setting] .switch .help { height: 40px; }
-[data-setting] .switch .help__button { margin-block: -4px; }
-[data-setting] .switch .choice__note { margin-top: 2px; }
-@media (max-width: 599.98px) {
-	[data-setting] .switch :is(.choice__row, .choice__label, .switch__state) { padding: 0; }
-	[data-setting] .switch .switch__track { align-self: center; }
-}
+[data-setting] .switch { --choice-height: 24px; --choice-note-padding: 3px 0 0; }
+[data-setting] .switch .help { align-self: center; margin-block: -4px; }
 /* пояснение группы сегментов — под ними, обычным текстом */
 [data-setting] > .fieldset { display: flex; flex-direction: column; }
 [data-setting] > .fieldset > .field__notes { order: 1; margin-top: var(--kit-space-2); }
@@ -1035,8 +1019,6 @@ form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-
 .hub-tree__list { display: grid; margin: 0; padding: 0; list-style: none; }
 .hub-tree > [data-checktree] > .hub-tree__list { padding-inline-start: 24px; }
 .hub-tree__list > li { min-height: 28px; }
-.hub-tree__list .choice__row { padding: 0; }
-.hub-tree__list .choice__note { margin-top: -8px; }
 /* режим сменили — пояснение, почему пакет был заперт, уже неправда */
 .hub-tree__list .choice:has(:enabled) .choice__note { display: none; }
 .hub-tree__note { margin: 0; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); }
