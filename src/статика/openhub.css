@@ -632,33 +632,86 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	gap: 4px;
 	box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
 }
+.hubsearch-band { padding-top: var(--kit-space-4); }
 
-/* вкладки-страницы: открытая — цветом темы, счётчик остальных нейтральный */
+/* вкладки-страницы: открытая — цветом темы, черта под подписью, счётчик остальных нейтральный;
+   тесному ряду — вторая строка, а не прокрутка вбок */
 .pagetabs {
-	--icon-size: 18px;
+	--icon-size: 14px;
+	--_indicator-inset: 0px;
+	--_indicator-height: 3px;
+	--_indicator-shape: 3px 3px 0 0;
 	--tabs-active-color: var(--md-sys-color-primary);
 	--tabs-badge-color: var(--md-sys-color-surface-container-highest);
 	--tabs-badge-text-color: var(--md-sys-color-on-surface-variant);
 	--tabs-active-badge-color: var(--md-sys-color-primary);
 	--tabs-active-badge-text-color: var(--md-sys-color-on-primary);
 }
+.pagetabs .tabs__row { flex-wrap: wrap; box-shadow: inset 0 -1px var(--md-sys-color-surface-variant); }
 
-/* витрины главной: карточки внутри панели — контуром, без своей поверхности */
+/* витрины главной и «Мои пакеты»: карточки внутри панели — контуром, без своей поверхности */
 .showcase .objcard { background: none; box-shadow: var(--hub-ring); }
 .showcase .objcard:hover { box-shadow: var(--hub-ring), var(--md-sys-elevation-level1); }
 /* на телефоне карточка в карточке съедала бы поля: рамка остаётся у одной */
 @media (max-width: 599.98px) {
 	.showcase { --panel-padding: var(--kit-space-3) 0; --panel-color: transparent; --panel-border-color: transparent; --panel-shadow: none; }
 	.showcase .objcard { background: var(--hub-card); box-shadow: var(--hub-ring), var(--md-sys-elevation-level1); }
+	.showcase .grid { gap: var(--kit-space-3); }
 }
 
-.install-config { --icon-size: 18px; --expander-shape: var(--md-sys-shape-corner-large); background: var(--hub-card); box-shadow: var(--md-sys-elevation-level1); }
-.command__note { max-width: none; }
+/* раскрывашки со стрелкой в начале строки: настройка opm.cfg и «версий: N» */
+.install-config {
+	--icon-size: 14px; --expander-height: 44px; --expander-shape: var(--md-sys-shape-corner-large);
+	background: var(--hub-card); box-shadow: var(--md-sys-elevation-level1);
+}
+.install-config > .expander__summary { gap: var(--kit-space-2); --_fg: var(--md-sys-color-on-surface-variant); }
+.install-config > .expander__summary .expander__title { font: var(--md-sys-typescale-title-small); }
+.versions__more { --icon-size: 14px; min-width: 7rem; }
+.expander:is(.install-config, .versions__more) > .expander__summary > .expander__arrow { order: -1; rotate: -90deg; }
+.expander:is(.install-config, .versions__more)[open] > .expander__summary > .expander__arrow { rotate: 0deg; }
 
-/* таблицы версий: колонка команды не уже 280, история канала раскрывается строками */
-@media (min-width: 600px) { .versions__install { min-width: 280px; } }
-.versions__more { min-width: 7rem; }
+/* команда для терминала; рядом с длинной кнопке копирования места нет — она встаёт строкой ниже */
+.command { flex-wrap: wrap; justify-content: flex-end; padding-block: var(--kit-space-2); }
+.command > .copyable__text { flex: 1 1 auto; }
+.command__note { max-width: none; margin-top: var(--kit-space-2); }
+
+/* таблицы версий: колонка команды не уже 280 — на телефоне таблица листается вбок */
+.versions .table__caption { padding-top: 12px; font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
+.versions__install { min-width: 280px; }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
+
+.deps__empty { --empty-padding: var(--kit-space-3); }
+.deps__empty .empty__icon { margin-bottom: 0; }
+.deps__empty .empty__title { font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant); }
+
+/* список пулов на телефоне: карточки строк — в общей рамке */
+@container table (max-width: 599.98px) {
+	.poolslist .table__scroll { border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); }
+}
+
+/* описание пакета (README): отступы и списки обычного документа. Цвета подсветки кода рассчитаны на белый
+   фон; на нашей подложке в светлой теме бледные не дотягивают до 4.5:1 — затемняем */
+.pkgdoc :is(h2, h3):not(:first-child) { margin: 32px 0 var(--kit-space-4); }
+.pkgdoc :is(ul, ol) { padding-inline-start: 40px; }
+.pkgdoc :is(ul, ol) > li { margin-block: 0; }
+.pkgdoc pre { --code-size: .9375rem; line-height: 22px; }
+html[data-theme="light"] .pkgdoc pre[style] > code { filter: brightness(.7); }
+
+/* первые шаги: каждый — карточкой, текущий выделен рамкой и заливкой */
+.firststeps { display: grid; gap: var(--kit-space-3); margin: 0; padding: 0; list-style: none; }
+.firststeps__step {
+	display: flex; gap: var(--kit-space-3); padding: var(--kit-space-4); border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-medium); background: var(--md-sys-color-surface-container-low);
+}
+.firststeps__step > .icon { margin-top: 5px; color: var(--md-sys-color-on-surface-variant); }
+.firststeps__step--current {
+	border-color: var(--md-sys-color-primary);
+	background: color-mix(in srgb, var(--md-sys-color-primary) 8%, var(--md-sys-color-surface-container-low));
+}
+.firststeps__step--done > .icon { color: var(--md-sys-color-primary); }
+
+/* адрес источника зеркала — одной строкой, пока колонке хватает места */
+.mirrors__upstream .code { overflow-wrap: break-word; }
 
 /* --- трек хаб-дом: поля с источником значения, ряд «Сохранить», брендирование, журнал аудита --- */
 
