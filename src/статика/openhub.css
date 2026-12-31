@@ -31,14 +31,17 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .brand:hover { color: var(--md-sys-color-primary); }
 
 .hub-page { padding-block: 32px 64px; }
-.hub-footer { --footer-color: transparent; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.hub-footer { --footer-color: transparent; margin-top: 64px; border-top: 1px solid var(--md-sys-color-outline-variant); }
+
+.hub-footer .footer__inner { padding-block: 20px; }
+@media (max-width: 599.98px) { .hub-page { padding-block-start: 20px; } }
 
 .narrow-page { max-width: 360px; margin: 32px auto 0; }
 .narrow-page__head { text-align: center; }
 .narrow-page__head > img { width: auto; height: 48px; }
 .narrow-page__head > p { max-width: 100%; color: var(--md-sys-color-on-surface-variant); text-wrap: balance; overflow-wrap: anywhere; }
 
-.hubmenu__opener { --badge-inset: 8px; }
+.hubmenu__opener { --badge-inset: 5px; }
 .hubmenu {
 	color: var(--md-sys-color-on-surface-variant);
 	border: 0;
@@ -110,7 +113,9 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 @media (min-width: 840px) {
 	.hub-header__narrow { display: none; }
-	.hub-header { --icon-size: 16px; }
+	.hub-header { --icon-size: 14px; }
+	.hub-header .nav__list { gap: 20px; }
+	.hub-header .nav__link { min-height: 36px; }
 
 	/* под шапкой, у правого края колонки страницы */
 	.hubmenu {
@@ -150,6 +155,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	/* пятый шаг отступов — 20: поля панели и колонки страницы */
 	--kit-space-5: calc(20px * var(--kit-space-scale));
 
+	/* шкала шрифта прежнего хаба: основной текст 15, заголовок панели 20, заголовки чуть разрежены */
+	--md-sys-typescale-body-large: 400 .9375rem/1.375rem var(--md-ref-typeface-plain);
+	--md-sys-typescale-title-large: 400 1.25rem/1.75rem var(--md-ref-typeface-brand);
+	--md-sys-typescale-headline-medium-tracking: .5px;
+	--md-sys-typescale-headline-small-tracking: .5px;
+	--md-sys-typescale-title-large-tracking: .5px;
+
 	/* поверхность панели и карточки: в тёмной теме на тон выше */
 	--hub-card: light-dark(var(--md-sys-color-surface-container-low), var(--md-sys-color-surface-container));
 	--hub-ring: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
@@ -157,29 +169,75 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 .btn { --btn-height: 36px; --btn-icon: 14px; }
 .btn:not(.btn--text) { --btn-padding: 20px; }
-.btn--small { --btn-height: 28px; }
+.btn--small { --btn-height: 28px; font: var(--md-sys-typescale-label-medium); letter-spacing: var(--md-sys-typescale-label-medium-tracking); }
 .btn--small:not(.btn--text) { --btn-padding: 16px; }
-.icon-btn { --icon-btn-size: 36px; }
+.icon-btn { --icon-btn-size: 32px; --icon-btn-icon: 20px; }
+:is(.hub-header, .hubmenu) .icon-btn { --icon-btn-size: 36px; --icon-btn-icon: 24px; }
 .field {
 	--field-height: 44px;
 	--field-shape: var(--md-sys-shape-corner-small);
 	/* образец ввода не спутать с набранным: в эхо-поле он — точное имя */
 	--field-example-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 85%, transparent);
 }
+/* Поле с рамкой, заливкой и мелкой подписью внутри. У кита вид либо с рамкой, либо с заливкой, поэтому
+   к виду outlined добавлена заливка, а подпись опущена с рамки в поле. */
+.field--outlined .field__box { background: var(--md-sys-color-surface-container-highest); }
+.field--outlined .field__box:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-hover), var(--md-sys-color-surface-container-highest)); }
+.field--outlined:has(.field__input:disabled) .field__box { background: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent); }
+.field--outlined .field__outline { inset: 0; }
+.field--outlined .field__notch { display: none; }
+.field--outlined .field__box:has(.field__label) .field__input { padding: 18px 0 4px; }
+/* поле-список: строка набора лежит глубже, рядом с плашками; обёртку ставит скрипт кита */
+.field--outlined .field__box:has(.field__label) > :not(.field__input):has(.field__input) { padding: 20px 0 4px; }
+/* набранные значения — залитые плашки */
+.field .chip {
+	--chip-height: 28px;
+	--_bg: var(--md-sys-color-secondary-container);
+	--_fg: var(--md-sys-color-on-secondary-container);
+	--_line: transparent;
+}
+.field--outlined .field__box:has(.field__label) > :not(.field__input) .field__input { padding: 0; }
+.field--outlined :is(.field__input:focus, :has(.field__input:focus)) ~ .field__label,
+.field--outlined .field__input:not(:placeholder-shown) ~ .field__label,
+.field--outlined .field__input:autofill ~ .field__label,
+.field--outlined.field--floated .field__label { top: 12px; left: var(--_label-left); max-width: calc(100% - var(--_label-left) - 16px); }
+.help { --help-icon: 20px; }
 .search { --search-height: 44px; --search-shape: var(--md-sys-shape-corner-small); }
 
+/* Группа полей и отметки — плотно, как раньше: флажок у края, пояснение мелко. */
+.fieldset__legend { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.fieldset__body { gap: 8px; padding-top: 8px; }
+.choice__note { font: var(--md-sys-typescale-body-small); letter-spacing: var(--md-sys-typescale-body-small-tracking); }
+.switch:not(.switch--label-start) .choice__note { padding: 0; }
+.choice:has(.choice__input:disabled) .choice__label { color: var(--md-sys-color-on-surface); }
+.switch:has(.switch__input:disabled) .switch__state { color: var(--md-sys-color-on-surface-variant); }
+.checkbox .choice__row { gap: 0; padding: 0; }
+.checkbox .choice__control { margin: -7px -3px -7px -11px; }
+.checkbox .choice__label { padding: 2px 0; }
+.checkbox .choice__note { margin-top: 0; padding: 0 0 0 26px; }
 .tag { --tag-height: 22px; --tag-icon: 12px; --tag-shape: var(--md-sys-shape-corner-full); }
 
 .panel {
 	--panel-color: var(--hub-card);
 	--panel-border-color: color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
-	--panel-text-gap: var(--kit-space-3);
+	--panel-text-gap: var(--kit-space-2);
+	--panel-shadow: var(--md-sys-elevation-level1);
 }
+/* кегль пояснения и размер значка панели переменных не имеют */
+.settings__panes .panel__text { font: var(--md-sys-typescale-body-large); letter-spacing: var(--md-sys-typescale-body-large-tracking); }
+.panel__icon { --icon-size: 20px; }
+/* на телефоне действия панели — во всю ширину под пояснением */
+@media (max-width: 599.98px) { .panel__actions, .panel__actions > * { flex: 1 1 100%; } }
+.settings__panes .panel { --panel-shadow: none; } /* разделов много, тень у каждого рябит */
 .panel--danger { --panel-border-color: var(--md-sys-color-error); }
 .card { --card-shape: var(--md-sys-shape-corner-large); --card-padding: var(--kit-space-5); }
 
 .props { --props-gap: 4px; --props-name-width: max-content; }
-@media (max-width: 599.98px) { .props { --props-gap: 12px; } }
+@media (max-width: 599.98px) {
+	.props { --props-gap: 12px; }
+	.props__name { font: var(--md-sys-typescale-body-medium); }
+}
+.hub-window .props__value { color: var(--md-sys-color-on-surface); }
 
 .table {
 	--table-border-width: 1px;
@@ -191,8 +249,36 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--table-card-padding: 12px;
 	--table-label-width: 100%;
 }
+/* строка — в высоту содержимого и по 10 сверху и снизу; переменной полей ячейки у кита нет.
+   Карточками таблица становится уже 600 — там поля свои */
+.table:not(.table--cards) .table__cell { padding-block: 10px; }
+@container table (min-width: 600px) { .table__cell { padding-block: 10px; } }
+/* на телефоне записи разделяет линия, а не рамка у каждой */
+@container table (max-width: 599.98px) {
+	.table__row, .table__details { padding-inline: 16px; border-width: 0 0 1px; border-radius: 0; }
+	.table__row--detailed, .table__row:last-child, .table__details:last-child { border-bottom-width: 0; }
+	.table__row:not(:first-child) { margin-top: 0; }
+}
 /* имя в таблице, карточке и шапке объекта узнают по цвету; подчёркивание — под указателем */
 .table .link, .objcard__name .link, .objcard__meta .link, .objhead__meta .link { --link-line: none; }
+
+/* пояснение внутри карточки, пустого состояния и рядом с кнопкой — 14, в прочих местах 15 */
+.command__note, .empty .text--muted, .form__actions .text--muted { font: var(--md-sys-typescale-body-medium); letter-spacing: var(--md-sys-typescale-body-medium-tracking); }
+
+/* код — кеглем соседнего текста, команда и блок — 14 */
+.code, .prose :not(pre) > code { --code-size: 1em; padding: 0; background: none; }
+.code-block { --code-size: .875rem; }
+.prose pre { --code-size: .9375rem; --code-shape: var(--md-sys-shape-corner-small); padding-block: 12px; }
+.copyable { --copyable-size: .875rem; }
+.prose h1 { font: var(--md-sys-typescale-headline-medium); }
+.prose h2 { font: var(--md-sys-typescale-title-large); }
+
+/* крошки: открытая страница — тоном пути; на телефоне путь целиком */
+.breadcrumbs__current { color: inherit; }
+@media (max-width: 599.98px) {
+	.breadcrumbs .breadcrumbs__item { display: flex; }
+	.breadcrumbs .breadcrumbs__item::before { content: none; }
+}
 
 .alert { --alert-shape: var(--md-sys-shape-corner-small); --alert-padding: 12px; }
 
@@ -219,8 +305,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .settings__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--kit-space-3); }
 .settings__object {
 	color: var(--md-sys-color-primary);
-	font: var(--md-sys-typescale-body-large);
-	font-family: var(--md-ref-typeface-mono);
+	font: 400 .9375rem/2.25rem var(--md-ref-typeface-mono);
 }
 .settings__lead { max-width: 70ch; margin-top: var(--kit-space-2); }
 .settings__current {
@@ -231,10 +316,11 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	color: var(--md-sys-color-on-surface-variant);
 	font: var(--md-sys-typescale-title-small);
 }
-.settings__layout { display: flex; align-items: flex-start; gap: var(--kit-space-6); }
+.settings > .breadcrumbs { margin-bottom: -4px; }
+.settings__layout { margin-top: 4px; display: flex; align-items: flex-start; gap: var(--kit-space-6); }
 .settings__panes { flex: 1; }
 .settings__nav {
-	--icon-size: 16px;
+	--icon-size: 14px;
 	position: sticky;
 	top: calc(var(--scaffold-header-height, 0px) + var(--kit-space-4));
 	flex: 0 0 220px;
@@ -244,7 +330,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .settings__nav .nav {
 	--nav-item-height: 36px;
 	--nav-item-gap: 2px;
-	--nav-item-padding: 8px var(--kit-space-4) 8px 16px;
+	--nav-item-padding: 0 var(--kit-space-4) 0 16px;
 	--nav-icon-gap: var(--kit-space-2);
 	--nav-title-padding: var(--kit-space-3) var(--kit-space-4) var(--kit-space-1);
 	--nav-title-color: var(--md-sys-color-on-surface-variant);
@@ -290,6 +376,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	transition: box-shadow var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard);
 }
 .objcard:hover { box-shadow: var(--hub-ring), var(--md-sys-elevation-level2); }
+.panel .objcard { box-shadow: var(--hub-ring); }
+.panel .objcard:hover { box-shadow: var(--hub-ring), var(--md-sys-elevation-level1); }
 .objcard__head {
 	display: flex;
 	flex-wrap: wrap;
@@ -311,6 +399,8 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .objcard__desc {
 	display: -webkit-box;
 	margin-top: var(--kit-space-1);
+	font: var(--md-sys-typescale-body-medium);
+	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 	overflow: hidden;
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
@@ -367,12 +457,33 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hub-window { width: 100%; }
 .hub-window--wide { --dialog-width: 640px; }
 .hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
+/* поля окна — 20, от края экрана — 16; переменных полей у диалога кита нет */
+.hub-window[data-modal] { max-width: min(var(--dialog-width), 100% - 32px); }
+.hub-window .dialog__header { padding: 20px 56px 0 20px; }
+.hub-window > .modal__close { inset: 6px 6px auto auto; }
+.hub-window .dialog__body { padding: 16px 20px 20px; }
+.hub-window .dialog__body:has(> .dialog__note:first-child) { padding-top: 8px; }
+.hub-window .dialog__actions { padding: 0 20px 20px; }
+.hub-window--danger .dialog__note { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-body-large); }
+
+/* Во весь экран на телефоне (мастер, получатели): поверхность, заголовок и крестик — как у
+   окна посередине, кнопки — сразу под полями. */
+@media (max-width: 599.98px) {
+	.hub-window.dialog--fullscreen { max-width: none; background: var(--md-sys-color-surface-container-high); }
+	.hub-window .dialog__header { flex-direction: column; align-items: stretch; min-height: 0; }
+	.hub-window .dialog__headline { font: var(--md-sys-typescale-headline-small); }
+	.hub-window.dialog--fullscreen .dialog__body { flex: 0 1 auto; }
+	.hub-window .dialog__actions { border-top: 0; }
+}
 
 /* Отбор списка: поля в ряд делят место поровну, на телефоне каждое в своей строке. */
 .hub-filter > .field { flex: 1 1 180px; }
 @media (max-width: 599px) {
-	.hub-filter > * { flex: 1 1 100%; }
+	.hub-filter > :not(.btn) { flex: 1 1 100%; }
 }
+
+/* Значение из конфигурации — врезкой: видно, что правят его не здесь. */
+.hub-fixed { padding: var(--kit-space-4); border: 1px dashed var(--md-sys-color-outline-variant); border-radius: 12px; }
 
 /* Настройка, которая сохраняется сразу: без скрипта кнопка — в строке с ней. */
 .hub-instant { flex-flow: row wrap; align-items: center; }
@@ -398,11 +509,11 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .switch:has(.switch__state) .choice__note { margin-top: 0; }
 @media (min-width: 600px) {
 	.switch:not(.switch--label-start) .choice__row:has(> .switch__state) {
-		display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0;
+		display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 0; padding-block: 0;
 	}
 	.switch:not(.switch--label-start) .choice__row:has(> .switch__state) > .switch__track { grid-row: 1 / span 2; align-self: center; }
-	.switch:not(.switch--label-start) .choice__label:has(+ .switch__state) { padding: 2px 0 0; }
-	.switch:not(.switch--label-start) .switch__state { grid-column: 2; padding: 0 0 2px; }
+	.switch:not(.switch--label-start) .choice__label:has(+ .switch__state) { padding: 0; }
+	.switch:not(.switch--label-start) .switch__state { grid-column: 2; padding: 0; }
 }
 
 /* Длинная подпись сегмента переносится и на широком экране: в окне тега кит оборвал бы её многоточием. */

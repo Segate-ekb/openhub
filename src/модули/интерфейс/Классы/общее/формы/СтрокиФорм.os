@@ -17,6 +17,10 @@
 	Задать("form.confirm.echo", Тексты.Текст("form.confirm.echo"));
 	Задать("form.filter.submit", Тексты.Текст("form.filter.submit"));
 	Задать("form.pages.of", Тексты.Текст("form.pages.of"));
+	Задать("form.pages.status", Тексты.Текст("form.pages.status"));
+	Задать("form.pages.prev", Тексты.Текст("form.pages.prev"));
+	Задать("form.pages.next", Тексты.Текст("form.pages.next"));
+	Задать("form.pages.label", Тексты.Текст("form.pages.label"));
 	Задать("form.config.secret", Тексты.Текст("form.config.secret"));
 	Задать("dialog.close", Тексты.Текст("form.window.close"));
 	Задать("form.save", Тексты.Текст("form.toggle.save"));
