@@ -465,6 +465,10 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .hub-instant { flex-flow: row wrap; align-items: center; }
 
 /* --- общее экранов: одинаковое у нескольких экранов ----------------------------------------- */
+/* поле с именем в подтверждении удаления — не во всю ширину: имя короткое */
+.hub-echo { width: 100%; max-width: 420px; }
+/* длинное окно прокручивается, а не ужимает оповещение и раскрывашку */
+.hub-window .dialog__body > * { flex-shrink: 0; }
 
 /* команда темнее своей панели, как и блок кода */
 .copyable--filled { --copyable-color: var(--md-sys-color-surface-container-highest); }
@@ -654,9 +658,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	background: var(--hub-card); box-shadow: var(--md-sys-elevation-level1);
 }
 .install-config > .expander__summary { gap: var(--kit-space-2); --_fg: var(--md-sys-color-on-surface-variant); }
-.versions__more { --icon-size: 14px; min-width: 7rem; }
-:is(.install-config, .versions__more, .hub-tree) .expander__arrow { order: -1; rotate: -90deg; }
-:is(.install-config[open], .versions__more[open], .hub-tree [open]) > .expander__summary > .expander__arrow { rotate: 0deg; }
+.versions__more { min-width: 7rem; }
 
 /* команда для терминала; рядом с длинной кнопке копирования места нет — она встаёт строкой ниже */
 .command { flex-wrap: wrap; justify-content: flex-end; padding-block: var(--kit-space-2); }
@@ -975,7 +977,6 @@ form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-
 @media (max-width: 599px) {
 	/* список длинный или короткий — кнопки окна у нижнего края */
 	.hub-window.dialog--fullscreen:has(.hub-tree) .dialog__body { flex: 1 1 auto; }
-	.hub-window.dialog--fullscreen:has(.hub-tree) .dialog__actions { padding-block: 12px; border-top: 1px solid var(--md-sys-color-outline-variant); }
 	.hub-tree .expander {
 		--expander-height: 28px;
 		--expander-actions-width: 100%;
@@ -985,6 +986,8 @@ form:has([data-sub-channel="8"] :checked) [data-sub-channel-text]:not([data-sub-
 }
 .hub-tree__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kit-space-2); }
 .hub-tree__list { display: grid; margin: 0; padding: 0; list-style: none; }
+/* список длиннее окна прокручивается над кнопками */
+.hub-window:has(.hub-tree) .dialog__actions { padding-block: 12px; border-top: 1px solid var(--md-sys-color-outline-variant); }
 .hub-tree > [data-checktree] > .hub-tree__list { padding-inline-start: 24px; }
 .hub-tree__list > li { min-height: 28px; }
 /* режим сменили — пояснение, почему пакет был заперт, уже неправда */

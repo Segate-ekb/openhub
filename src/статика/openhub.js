@@ -89,6 +89,7 @@
 /* --- Формы и окна ----------------------------------------------------------------------
  * Подтверждение с вводом имени: кнопка [data-echo-ok] выключена, пока поле [data-echo] той же формы не
  * совпало с образцом (его судит pattern поля). Закрытое окно введённое забывает.
+ * Фокус открытого окна — на первом поле, у окна без полей — на нём самом.
  * Удача ([data-notice], role=status), пришедшая без перезагрузки, — снекбаром: правят и внизу длинного
  * списка, где верха страницы не видно. Отказ и всё, что было на странице сразу, стоит на месте. */
 (function () {
@@ -111,6 +112,28 @@
 	document.addEventListener('kit:update', запереться);
 	window.addEventListener('pageshow', запереться); // «Назад» возвращает введённое
 	запереться();
+
+	// Куда встаёт фокус окна: поле с отказом, иначе первое поле, которое видно; полей нет — само окно, и
+	// Enter сразу после открытия ничего не нажмёт.
+	function кудаВстать(окно) {
+		var поля = Array.from(окно.querySelectorAll('.dialog__body :is(input:not([type="hidden"]), select, textarea)'))
+			.filter(function (поле) {
+				return !поле.disabled && !поле.closest('[hidden], details:not([open])')
+					&& (поле.type !== 'radio' || поле.checked);
+			});
+		return поля.find(function (поле) { return поле.getAttribute('aria-invalid') === 'true'; }) || поля[0] || окно;
+	}
+
+	// выбор свой браузер узнаёт по autofocus; окно, которое страница принесла открытым, он уже открыл
+	document.addEventListener('beforetoggle', function (событие) {
+		var окно = событие.target;
+		if (событие.newState === 'open' && окно.matches('.hub-window')) {
+			[окно].concat(Array.from(окно.querySelectorAll('[autofocus]')))
+				.forEach(function (узел) { узел.removeAttribute('autofocus'); });
+			кудаВстать(окно).setAttribute('autofocus', '');
+		}
+	}, true);
+	document.querySelectorAll('.hub-window:modal').forEach(function (окно) { кудаВстать(окно).focus(); });
 
 	var прежние = new WeakSet();
 
