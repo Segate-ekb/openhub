@@ -494,8 +494,43 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	--form-actions-text-color: var(--md-sys-color-on-secondary-container);
 }
 
-/* Запись реестра с действиями — источник пула, провайдер входа, подписка. */
-.hub-entry { --icon-size: 24px; }
+/* Записи реестров — токены, конвейеры, подписки, источники, зеркала, теги пула, провайдеры входа. Реестр —
+   аккордеон с классом hub-records, запись — hub-entry: своя карточка, метки сразу за именем, уточнение и факты
+   (ФактЗаписи) строками под ними, значок, стрелка и действия вровень с именем. У раскрытой черта под шапкой, те же
+   действия кнопками внизу (hub-records__buttons), а меню убрано. */
+.hub-records { display: grid; gap: var(--kit-space-2); overflow: visible; border: 0; border-radius: 0; }
+.hub-entry {
+	--icon-size: 24px; --expander-body-gap: var(--kit-space-4);
+	border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium);
+}
+.hub-records .expander__summary { align-items: flex-start; gap: 12px; }
+.hub-records .expander__main { gap: 4px 8px; }
+.hub-records :is(.expander__text, .expander__end) { display: contents; }
+.hub-records .expander__supporting { order: 1; flex: 1 0 100%; }
+.hub-records .expander__actions { align-self: flex-start; }
+.hub-records .expander__body, .hub-records__buttons { border-top: 1px solid var(--md-sys-color-outline-variant); }
+.hub-records__buttons { padding-top: var(--kit-space-4); }
+.hub-records__buttons > form { flex: none; width: auto; } /* форма из одной кнопки стоит в ряду */
+.hub-entry:has(> [open] .hub-records__buttons) .menu { display: none; }
+.hub-records__fact { order: 1; flex: 1 0 100%; display: flex; gap: 12px; min-width: 0; font: var(--md-sys-typescale-body-medium); }
+.hub-records__fact > :first-child { flex: none; min-width: 80px; color: var(--md-sys-color-on-surface-variant); }
+.hub-records__fact > :last-child { min-width: 0; color: var(--md-sys-color-on-surface); overflow-wrap: anywhere; }
+/* телефон: действия остаются вверху справа, стрелка — под значком; у источников действия — строкой над адресом */
+@media (max-width: 599.98px) {
+	.hub-records .expander__actions { flex: none; gap: 4px; }
+	.hub-records .expander__details > .expander__summary { flex: 1 1 140px; padding-inline-end: 8px; }
+	.hub-records .expander__summary:has(> .expander__start) { display: grid; grid-template: auto 1fr / 24px minmax(0, 1fr); }
+	.hub-records .expander__start ~ .expander__main { grid-area: 1 / 2 / 3 / 3; }
+	.hub-records .expander__start ~ .expander__arrow { grid-area: 2 / 1; }
+	.hub-records__fact { flex-direction: column; gap: 0; }
+	.hub-records__buttons { flex-direction: column; align-items: stretch; }
+	.hub-records--numbered .expander__actions { order: -1; flex: 1 0 100%; padding-bottom: 0; }
+	.hub-records--numbered .expander__details > .expander__summary { padding-inline-end: var(--expander-padding); }
+}
+
+/* Список, в котором ещё ничего нет (ПустойСписок): значок и обычная строка, а не заголовок. */
+.hub-none { --empty-title-font: var(--md-sys-typescale-body-medium); gap: 0; }
+.hub-none > .empty__title { max-width: 60ch; color: inherit; }
 
 /* Рамка образца — плашка тега и оформление хаба: подпись, выбор темы рамки и сама рамка. */
 .sample {
@@ -632,13 +667,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .versions .table__caption { padding-top: 12px; font: var(--md-sys-typescale-body-large); color: var(--md-sys-color-on-surface-variant); }
 .versions__install { min-width: 280px; }
 .versions__history { display: grid; gap: var(--kit-space-1); margin: var(--kit-space-1) 0 0; padding: 0; list-style: none; }
-
-/* пустой список: значок и обычная строка, а не заголовок */
-:is(.deps__empty, .record-empty, .hub-records-none) { --empty-title-font: var(--md-sys-typescale-body-medium); }
-:is(.deps__empty, .record-empty, .hub-records-none) .empty__title { color: inherit; }
-.deps__empty, .hub-records-none { gap: 0; }
-.deps__empty { --empty-padding: var(--kit-space-3); }
-.record-empty { padding-inline: max(16px, (100% - 490px) / 2); }
 
 /* список пулов на телефоне: карточки строк — в общей рамке */
 .poolslist { container: poolslist / inline-size; }
@@ -851,6 +879,7 @@ form:has([name="стиль"][value="deprecated"]:checked) .sample .tag { --tag-c
 form:has([name="стиль"][value="special"]:checked) .sample .tag { --tag-color: var(--md-sys-color-primary-container); --tag-text-color: var(--md-sys-color-on-primary-container); }
 
 /* Две строки в сегменте вида правила: рамке нужны поля сверху и снизу. */
+.hub-fold > .expander__summary { gap: var(--kit-space-2); }
 .tag-kind { --segments-height: 50px; }
 
 /* «Дополнительно» в окне конвейера — на поверхности карточки, заголовок обычным весом. */
@@ -860,26 +889,6 @@ form:has([name="стиль"][value="special"]:checked) .sample .tag { --tag-colo
 .access-note > .tooltip { vertical-align: middle; margin-block: -8px; }
 
 /* --- трек подписки: реестр подписок, окна подписки, живая форма --- */
-/* Реестр подписок, источников и зеркал: каждая запись — своя карточка. */
-.hub-records { display: grid; gap: var(--kit-space-2); overflow: visible; border: 0; border-radius: 0; }
-.hub-records .hub-entry { border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); }
-.hub-records__fact { order: 1; flex: 1 0 100%; display: flex; gap: 12px; min-width: 0; font: var(--md-sys-typescale-body-medium); }
-.hub-records__fact > :first-child { flex: none; min-width: 80px; color: var(--md-sys-color-on-surface-variant); }
-.hub-records__fact > :last-child { min-width: 0; color: var(--md-sys-color-on-surface); overflow-wrap: anywhere; }
-/* действия раскрытой записи — кнопками внизу, поэтому меню у неё убрано; форма из одной кнопки стоит в ряду */
-.hub-entry:has(> [open] :is(.hub-records__buttons, .record-actions)) .menu { display: none; }
-.hub-records__buttons > form { flex: none; width: auto; }
-@media (max-width: 599px) { .hub-records__buttons { flex-direction: column; align-items: stretch; } }
-/* телефон: действия остаются вверху справа, стрелка — под значком; у источников действия — строкой над адресом */
-@media (max-width: 599px) {
-	.hub-records .expander__actions { flex: none; gap: 4px; }
-	.hub-records .expander__details > .expander__summary { display: grid; flex: 1 1 140px; grid-template: auto 1fr / 24px minmax(0, 1fr); padding-inline-end: 8px; }
-	.hub-records .expander__main { grid-area: 1 / 2 / 3 / 3; }
-	.hub-records .expander__arrow { grid-area: 2 / 1; }
-	.hub-records__fact { flex-direction: column; gap: 0; }
-	.hub-records--numbered .expander__actions { order: -1; flex: 1 0 100%; padding-bottom: 0; }
-	.hub-records--numbered .expander__details > .expander__summary { padding-inline-end: var(--expander-padding); }
-}
 /* сведения под строкой заявки; полоса места в «Общих»; видимость на телефоне — во всю ширину */
 .hub-request > p { font: var(--md-sys-typescale-body-medium); }
 .hub-request > p a { text-decoration: underline; }
