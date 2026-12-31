@@ -419,27 +419,19 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 /* --- Формы и окна ----------------------------------------------------------------------
    Узлы общее/формы: размеры прежнего вида — переменными кита. */
 
-/* окно без формы — той же ширины, что и с формой */
-.hub-window { width: 100%; }
+/* окно без формы — той же ширины, что и с формой; поля окна — 20, от края экрана — 16 */
+.hub-window {
+	--dialog-padding: 20px;
+	--dialog-margin: 16px;
+	--dialog-close-inset: 6px;
+	--dialog-text-gap: 8px;
+	width: 100%;
+}
 .hub-window--wide { --dialog-width: 640px; }
-.hub-window--danger .dialog__headline { color: var(--md-sys-color-error); }
-/* поля окна — 20, от края экрана — 16; переменных полей у диалога кита нет */
-.hub-window[data-modal] { max-width: min(var(--dialog-width), 100% - 32px); }
-.hub-window .dialog__header { padding: 20px 56px 0 20px; }
-.hub-window > .modal__close { inset: 6px 6px auto auto; }
-.hub-window .dialog__body { padding: 16px 20px 20px; }
-.hub-window .dialog__body:has(> .dialog__note:first-child) { padding-top: 8px; }
-.hub-window .dialog__actions { padding: 0 20px 20px; }
-.hub-window--danger .dialog__note { color: var(--md-sys-color-on-surface); font: var(--md-sys-typescale-body-large); }
-
-/* Во весь экран на телефоне (мастер, получатели): поверхность, заголовок и крестик — как у
-   окна посередине, кнопки — сразу под полями. */
-@media (max-width: 599.98px) {
-	.hub-window.dialog--fullscreen { max-width: none; background: var(--md-sys-color-surface-container-high); }
-	.hub-window .dialog__header { flex-direction: column; align-items: stretch; min-height: 0; }
-	.hub-window .dialog__headline { font: var(--md-sys-typescale-headline-small); }
-	.hub-window.dialog--fullscreen .dialog__body { flex: 0 1 auto; }
-	.hub-window .dialog__actions { border-top: 0; }
+.hub-window--danger {
+	--dialog-title-color: var(--md-sys-color-error);
+	--dialog-text-color: var(--md-sys-color-on-surface);
+	--dialog-text-font: var(--md-sys-typescale-body-large);
 }
 
 /* Отбор списка: поля в ряд делят место поровну, на телефоне каждое в своей строке. */
@@ -453,7 +445,6 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 
 /* Настройка, которая сохраняется сразу: без скрипта кнопка — в строке с ней. */
 .hub-instant { flex-flow: row wrap; align-items: center; }
-.hub-instant .form__actions { margin: 0; }
 
 /* --- общее экранов: одинаковое у нескольких экранов ----------------------------------------- */
 
@@ -461,13 +452,14 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .copyable--filled { --copyable-color: var(--md-sys-color-surface-container-highest); }
 
 /* Длинная подпись сегмента переносится и на широком экране: в окне тега кит оборвал бы её многоточием. */
-.segment { height: auto; min-height: var(--segments-height); }
-.segment__label { white-space: normal; }
+.segments { --segments-label-wrap: normal; }
 
 /* «Сохранить» формы в панели — слева, под полями. Ряд, который остаётся на виду, — полосой; пока в форме
    есть несохранённое (класс ставит кит), полоса подкрашена. */
-.panel .form__actions { --form-actions-justify: flex-start; align-items: center; }
-.panel .form__actions--sticky {
+.panel .form__actions {
+	--form-actions-justify: flex-start;
+	--form-actions-align: center;
+	--form-unsaved-order: 1; /* «Сохранить» у начала ряда с места не сходит: слово о несохранённом — за ним */
 	--form-actions-color: var(--md-sys-color-surface-container);
 	--form-actions-border-color: transparent;
 	--form-actions-shape: var(--md-sys-shape-corner-large);
@@ -476,13 +468,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 /* на телефоне полоса заняла бы пятую часть экрана: там ряд стоит в конце формы, а пояснение, слово о
    несохранённом и кнопка — каждый своей строкой */
 @media (max-width: 640px) {
-	.form__actions--sticky { position: static; }
-	.form__actions-start:has(> .text) + .form__unsaved { flex: 1 0 100%; }
+	.form__actions { --form-actions-position: static; }
+	.form__actions:has(.text) { --form-unsaved-width: 100%; }
 }
-/* «Сохранить» у начала ряда с места не сходит: слово о несохранённом — за ним */
-.panel .form__unsaved:first-child { order: 1; margin-inline-end: 0; }
-.form--dirty .form__actions--sticky { --form-actions-color: var(--md-sys-color-secondary-container); }
-.form--dirty .form__actions--sticky :is(.text, .form__unsaved-text) { color: var(--md-sys-color-on-secondary-container); }
+.form--dirty .form__actions--sticky {
+	--form-actions-color: var(--md-sys-color-secondary-container);
+	--form-actions-text-color: var(--md-sys-color-on-secondary-container);
+}
 
 /* Запись реестра с действиями — источник пула, провайдер входа, подписка. */
 .hub-entry { --icon-size: 24px; }
