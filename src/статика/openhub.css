@@ -31,9 +31,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 .brand:hover { color: var(--md-sys-color-primary); }
 
 .hub-page { padding-block: 32px 64px; }
-.hub-footer { --footer-color: transparent; margin-top: 64px; border-top: 1px solid var(--md-sys-color-outline-variant); }
-
-.hub-footer .footer__inner { padding-block: 20px; }
+.hub-footer { --footer-color: transparent; --footer-padding: 20px; margin-top: 64px; border-top: 1px solid var(--md-sys-color-outline-variant); }
 @media (max-width: 599.98px) { .hub-page { padding-block-start: 20px; } }
 
 .narrow-page { max-width: 360px; margin: 32px auto 0; }
@@ -114,8 +112,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 @media (min-width: 840px) {
 	.hub-header__narrow { display: none; }
 	.hub-header { --icon-size: 14px; }
-	.hub-header .nav__list { gap: 20px; }
-	.hub-header .nav__link { min-height: 36px; }
+	.hub-header .nav { --nav-links-gap: 20px; --nav-links-height: 36px; }
 
 	/* под шапкой, у правого края колонки страницы */
 	.hubmenu {
@@ -179,28 +176,13 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	/* образец ввода не спутать с набранным: в эхо-поле он — точное имя */
 	--field-example-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 85%, transparent);
 }
-/* Поле с рамкой, заливкой и мелкой подписью внутри. У кита вид либо с рамкой, либо с заливкой, поэтому
-   к виду outlined добавлена заливка, а подпись опущена с рамки в поле. */
-.field--outlined .field__box { background: var(--md-sys-color-surface-container-highest); }
-.field--outlined .field__box:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) var(--kit-state-hover), var(--md-sys-color-surface-container-highest)); }
-.field--outlined:has(.field__input:disabled) .field__box { background: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent); }
-.field--outlined .field__outline { inset: 0; }
-.field--outlined .field__notch { display: none; }
-.field--outlined .field__box:has(.field__label) .field__input { padding: 18px 0 4px; }
-/* поле-список: строка набора лежит глубже, рядом с плашками; обёртку ставит скрипт кита */
-.field--outlined .field__box:has(.field__label) > :not(.field__input):has(.field__input) { padding: 20px 0 4px; }
-/* набранные значения — залитые плашки */
+/* набранные значения поля-списка — залитые плашки */
 .field .chip {
 	--chip-height: 28px;
-	--_bg: var(--md-sys-color-secondary-container);
-	--_fg: var(--md-sys-color-on-secondary-container);
-	--_line: transparent;
+	--chip-color: var(--md-sys-color-secondary-container);
+	--chip-text-color: var(--md-sys-color-on-secondary-container);
+	--chip-border-color: transparent;
 }
-.field--outlined .field__box:has(.field__label) > :not(.field__input) .field__input { padding: 0; }
-.field--outlined :is(.field__input:focus, :has(.field__input:focus)) ~ .field__label,
-.field--outlined .field__input:not(:placeholder-shown) ~ .field__label,
-.field--outlined .field__input:autofill ~ .field__label,
-.field--outlined.field--floated .field__label { top: 12px; left: var(--_label-left); max-width: calc(100% - var(--_label-left) - 16px); }
 .help { --help-icon: 20px; }
 .search { --search-height: 44px; --search-shape: var(--md-sys-shape-corner-small); }
 
@@ -619,8 +601,7 @@ html:has(.hub-header) { --scaffold-header-height: 61px; }
 	outline: 3px solid var(--md-sys-color-secondary); outline-offset: 2px;
 }
 .swatches__name { color: var(--md-sys-color-on-surface-variant); font: var(--md-sys-typescale-body-medium); }
-.swatch-field .field { flex: 0 1 10rem; }
-.swatch-field .field__input { font-family: var(--md-ref-typeface-mono); }
+.swatch-field .field { --field-font: 400 .9375rem/1.375rem var(--md-ref-typeface-mono); flex: 0 1 10rem; }
 
 /* --- трек каталог: главная, каталог, список пулов, страница пакета --- */
 
@@ -727,7 +708,7 @@ html[data-theme="light"] .pkgdoc pre[style] > code { filter: brightness(.7); }
 [data-setting] > :last-child { justify-self: start; margin-top: 11px; }
 [data-setting]:has(> .fieldset) > :last-child { margin-top: 0; }
 [data-setting]:has(> .hub-fixed) > :last-child { margin-top: 28px; } /* вровень с полем внутри врезки */
-[data-setting] .field__icon { width: 20px; height: 20px; } /* замок — ростом с «?» */
+[data-setting] .field { --icon-size: 20px; } /* замок — ростом с «?» */
 @media (min-width: 600px) { [data-setting] .segments { width: fit-content; } }
 @media (max-width: 640px) {
 	[data-setting] { grid-template-columns: minmax(0, 1fr); }
