@@ -51,6 +51,9 @@
 	Словарь.Добавить("package.tags.more", "ещё %1");
 	Словарь.Добавить("settings.package.tag-new.preview.chip", "Так будет выглядеть плашка");
 	Словарь.Добавить("settings.package.tag-new.preview.sample", "тег");
+	Словарь.Добавить("settings.tags.preview.theme", "Тема образца");
+	Словарь.Добавить("settings.tags.preview.light", "Светлая");
+	Словарь.Добавить("settings.tags.preview.dark", "Тёмная");
 
 КонецПроцедуры
 

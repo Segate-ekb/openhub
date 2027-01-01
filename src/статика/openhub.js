@@ -1,147 +1,25 @@
-/* OpenHub — прогрессивные улучшения интерфейса.
+/* OpenHub — прогрессивные улучшения интерфейса, скрипт каждой страницы.
  *
- * Ванильный JS без сборки, бюджет 32 КБ. ВСЁ ЗДЕСЬ — ТОЛЬКО УЛУЧШЕНИЕ: страницы
- * обязаны оставаться осмысленными и работоспособными без этого файла (каждый раздел
- * имеет свой URL, каждая мутация — обычную POST-форму). Ни один сценарий ниже не
- * является единственным способом что-либо сделать.
+ * Ванильный JS без сборки, бюджет файла 32 КБ. ВСЁ ЗДЕСЬ — ТОЛЬКО УЛУЧШЕНИЕ: страницы обязаны
+ * оставаться работоспособными без скрипта (каждый раздел имеет свой URL, каждая мутация — обычную
+ * POST-форму).
  *
- * Разметку ищем ТОЛЬКО по data-атрибутам, инлайновых обработчиков нет вовсе: обработка
- * делегирована на document, а имена полей форм приезжают из этих же атрибутов — сервер
- * остаётся единственным владельцем контракта формы, здесь его копии нет.
+ * Нужное не всем лежит рядом: settings.js — дома настроек, checktree.js — дерево галок в подписках.
+ * Их подключает экран узлом СкриптЭкрана.
  *
- * Имя файла на диске — без версии; хеш содержимого добавляет в АДРЕС желудь
- * АктивыСтатики (шаг 6.A-0), поэтому правка этого файла сама меняет URL.
+ * Разметку ищем по data-атрибутам, инлайновых обработчиков нет; имена полей форм приезжают из этих же
+ * атрибутов — владелец контракта формы один, сервер. Обработчики — на document: кит меняет часть
+ * страницы без перезагрузки и после замены шлёт kit:update.
+ *
+ * Имя файла на диске — без версии; хеш содержимого добавляет в адрес АктивыСтатики.
  */
+
+/* --- Требования к паролю --------------------------------------------------------------- */
 (function () {
 	'use strict';
 
 	function все(селектор, корень) {
 		return Array.prototype.slice.call((корень || document).querySelectorAll(селектор));
-	}
-
-	/* --- копирование команды/ENV-сниппета (кнопки [data-copy]) --- */
-
-	function скопировать(кнопка) {
-		var текст = кнопка.getAttribute('data-copy') || '';
-		var подпись = кнопка.querySelector('span') || кнопка;
-		var прежний = подпись.textContent;
-
-		function отчитаться(успех) {
-			подпись.textContent = успех ? 'Скопировано' : 'Не вышло';
-			setTimeout(function () { подпись.textContent = прежний; }, 1200);
-		}
-
-		if (navigator.clipboard && navigator.clipboard.writeText) {
-			navigator.clipboard.writeText(текст).then(function () { отчитаться(true); },
-				function () { отчитаться(false); });
-			return;
-		}
-
-		// запасной путь для http-контекста без Clipboard API
-		var поле = document.createElement('textarea');
-		поле.value = текст;
-		поле.setAttribute('readonly', '');
-		поле.style.position = 'absolute';
-		поле.style.left = '-9999px';
-		document.body.appendChild(поле);
-		поле.select();
-		var получилось = false;
-		try { получилось = document.execCommand('copy'); } catch (e) { получилось = false; }
-		document.body.removeChild(поле);
-		отчитаться(получилось);
-	}
-
-	/* --- тосты: закрытие --- */
-
-	function закрытьТост(кнопка) {
-		var тост = кнопка.closest('.toast');
-		if (тост) { тост.remove(); }
-	}
-
-	/* --- панель сохранения: подсветка несохранённых изменений --- */
-
-	function следитьЗаФормами() {
-		var панели = document.querySelectorAll('[data-savebar]');
-		Array.prototype.forEach.call(панели, function (панель) {
-			var форма = панель.closest('form');
-			if (!форма) { return; }
-			var изменено = false;
-			форма.addEventListener('input', function () {
-				if (изменено) { return; }
-				изменено = true;
-				панель.classList.add('savebar--dirty');
-			});
-			форма.addEventListener('submit', function () {
-				изменено = false;
-				панель.classList.remove('savebar--dirty');
-			});
-		});
-	}
-
-	/* --- подтверждение отправки ([data-confirm]) ---
-	   Без скрипта первый POST только СПРАШИВАЕТ: страницу с вопросом рисует сервер, и
-	   он же сверяет поле подтверждения. Здесь тот же вопрос задаётся диалогом, а поле
-	   подтверждения добавляется только после согласия — серверная сверка не ослабляется. */
-
-	function подтвердить(форма) {
-		// диалог доступен не везде (песочница iframe): без него отправляем форму КАК ЕСТЬ,
-		// то есть без подтверждения, — вопрос задаст серверный шаг
-		if (typeof window.confirm !== 'function') { return true; }
-		if (!window.confirm(форма.getAttribute('data-confirm'))) { return false; }
-
-		var имя = форма.getAttribute('data-confirm-field');
-		if (!имя) { return true; }
-
-		var поле = форма.querySelector('input[type="hidden"][name="' + имя + '"]');
-		if (!поле) {
-			поле = document.createElement('input');
-			поле.type = 'hidden';
-			поле.name = имя;
-			форма.appendChild(поле);
-		}
-		поле.value = форма.getAttribute('data-confirm-value') || '';
-		return true;
-	}
-
-	/* --- отбор показанного списка ([data-filter]) ---
-	   Сужает СТРОКИ, УЖЕ отданные сервером. Серверный отбор остаётся кнопкой «Найти»:
-	   он один видит записи за пределами выдачи, и пока введена подстрока, оговорка об
-	   этом показана — иначе усечённый список читался бы как полный. */
-
-	function текстСтроки(строка) {
-		var куски = [];
-		все('td', строка).forEach(function (ячейка) {
-			// ячейка действий — это форма; её кнопки к отбору отношения не имеют
-			if (!ячейка.querySelector('form')) { куски.push(ячейка.textContent); }
-		});
-		return куски.join(' ').toLowerCase();
-	}
-
-	function отобрать(область) {
-		var поле = область.querySelector('[name="' + область.getAttribute('data-filter') + '"]');
-		var запрос = поле ? поле.value.trim().toLowerCase() : '';
-		var видимых = 0;
-
-		все('tbody tr', область).forEach(function (строка) {
-			var подходит = !запрос || текстСтроки(строка).indexOf(запрос) >= 0;
-			строка.hidden = !подходит;
-			if (подходит) { видимых += 1; }
-		});
-
-		все('[data-filter-partial]', область).forEach(function (узел) {
-			узел.hidden = !запрос;
-		});
-		все('[data-filter-empty]', область).forEach(function (узел) {
-			узел.hidden = !запрос || видимых > 0;
-		});
-	}
-
-	function оживитьОтборы() {
-		все('[data-filter]').forEach(function (область) {
-			var поле = область.querySelector('[name="' + область.getAttribute('data-filter') + '"]');
-			if (!поле) { return; }
-			поле.addEventListener('input', function () { отобрать(область); });
-		});
 	}
 
 	/* --- требования к паролю по мере набора ([data-pwreq]) ---
@@ -171,12 +49,15 @@
 			&& (!макс || текст.length <= макс);
 	}
 
+	var подсказки = new WeakMap(); // список требований → как его перечитать
+
 	function оживитьПодсказки() {
 		все('[data-pwreq]').forEach(function (блок) {
 			var форма = блок.closest('form');
 			var поле = форма && форма.querySelector(
 				'[name="' + блок.getAttribute('data-pwreq') + '"]');
 			if (!поле) { return; }
+			if (подсказки.has(блок)) { подсказки.get(блок)(); return; }
 			// нейтральную отметку печатает сервер
 			var пусто = (блок.querySelector('[data-pwmark]') || {}).textContent || '';
 			var обновить = function () {
@@ -195,155 +76,78 @@
 					if (метка) { метка.textContent = итог ? '✓' : '✗'; }
 				});
 			};
+			подсказки.set(блок, обновить);
 			поле.addEventListener('input', обновить);
 			обновить();
 		});
 	}
 
-	/* --- живая форма подписки: предпросмотр на лету ([data-sub-preview]) и проба без
-	   перезагрузки ([data-sub-trial]) ---
-	   Сообщение собирает только сервер — той же дверью, что боевая доставка; здесь его ответ
-	   лишь вставляется на место. Адрес, который отвечает кусочком, и имена секретных полей,
-	   которые в предпросмотр не уходят, печатает сервер. Место живёт в окне подписки: окно новой
-	   подписки стоит на странице закрытым, окно правки кит приносит запросом, — поэтому место
-	   оживает, когда его окно открылось или в его форме набирают. Без скрипта место скрыто,
-	   а обе кнопки шлют форму окна, и сервер возвращает окно открытым с итогом. */
+	document.addEventListener('kit:update', оживитьПодсказки);
+	оживитьПодсказки();
+})();
 
-	// ответ — разметка с узлом [data-sub-result]; страница отказа гейта его не несёт
-	function вставитьОтвет(цель, текст, запасной) {
-		var узел = new DOMParser().parseFromString(текст, 'text/html').querySelector('[data-sub-result]');
-		цель.textContent = '';
-		if (узел) {
-			цель.appendChild(document.importNode(узел, true));
-		} else {
-			цель.textContent = запасной;
-		}
+/* --- Формы и окна ----------------------------------------------------------------------
+ * Подтверждение с вводом имени: кнопка [data-echo-ok] выключена, пока поле [data-echo] той же формы не
+ * совпало с образцом (его судит pattern поля). Закрытое окно введённое забывает.
+ * Фокус открытого окна — на первом поле, у окна без полей — на нём самом.
+ * Удача ([data-notice], role=status), пришедшая без перезагрузки, — снекбаром: правят и внизу длинного
+ * списка, где верха страницы не видно. Отказ и всё, что было на странице сразу, стоит на месте. */
+(function () {
+	'use strict';
+
+	function запереть(эхо) {
+		var кнопка = эхо.form && эхо.form.querySelector('[data-echo-ok]');
+		if (кнопка) { кнопка.disabled = !эхо.validity.valid; }
 	}
 
-	function отправитьКусочек(адрес, поля, сигнал) {
-		return fetch(адрес, { method: 'POST', body: поля, credentials: 'same-origin', signal: сигнал })
-			.then(function (ответ) { return ответ.text(); });
-	}
+	function запереться() { document.querySelectorAll('[data-echo]').forEach(запереть); }
 
-	function поляФормы(форма, пропустить) {
-		var поля = new URLSearchParams();
-		new FormData(форма).forEach(function (значение, имя) {
-			if (пропустить.indexOf(имя) < 0 && typeof значение === 'string') { поля.append(имя, значение); }
-		});
-		return поля;
-	}
+	document.addEventListener('input', function (событие) {
+		if (событие.target.matches('[data-echo]')) { запереть(событие.target); }
+	});
+	document.addEventListener('close', function (событие) {
+		var эхо = событие.target.querySelector && событие.target.querySelector('[data-echo]');
+		if (эхо) { эхо.value = ''; запереть(эхо); }
+	}, true);
+	document.addEventListener('kit:update', запереться);
+	window.addEventListener('pageshow', запереться); // «Назад» возвращает введённое
+	запереться();
 
-	// предпросмотр, который сейчас в пути, и таймер ввода — у каждого места свои
-	var запросыМест = new WeakMap();
-	var таймерыМест = new WeakMap();
-
-	function обновитьМесто(место) {
-		var форма = место.closest('form');
-		var цель = место.querySelector('[data-sub-preview-target]');
-		if (!форма || !цель || typeof fetch !== 'function') { return; }
-
-		все('[data-sub-preview-button]', форма).forEach(function (кнопка) { кнопка.hidden = true; });
-		место.hidden = false;
-
-		var прежний = запросыМест.get(место);
-		if (прежний) { прежний.abort(); }
-		var текущий = new AbortController();
-		запросыМест.set(место, текущий);
-		var секреты = (место.getAttribute('data-sub-omit') || '').split(' ').filter(Boolean);
-		отправитьКусочек(место.getAttribute('data-sub-preview'), поляФормы(форма, секреты), текущий.signal)
-			.then(function (текст) { вставитьОтвет(цель, текст, место.getAttribute('data-sub-failed')); },
-				function (ошибка) {
-					if (ошибка.name !== 'AbortError') { цель.textContent = место.getAttribute('data-sub-failed'); }
-				});
-	}
-
-	function отложитьМеста(форма) {
-		все('[data-sub-preview]', форма).forEach(function (место) {
-			clearTimeout(таймерыМест.get(место));
-			таймерыМест.set(место, setTimeout(function () { обновитьМесто(место); }, 300));
-		});
-	}
-
-	// место в закрытом окне ждёт, пока окно откроют: страница не спрашивает сервер зря
-	function оживитьМестаВидимые(корень) {
-		все('[data-sub-preview]', корень).forEach(function (место) {
-			var окно = место.closest('dialog');
-			if (!окно || окно.open) { обновитьМесто(место); }
-		});
-	}
-
-	function следитьЗаОкнами() {
-		if (typeof MutationObserver !== 'function') { return; }
-		new MutationObserver(function (записи) {
-			записи.forEach(function (запись) {
-				var узел = запись.target;
-				if (запись.type === 'attributes' && узел.tagName === 'DIALOG' && узел.open) {
-					оживитьМестаВидимые(узел);
-				}
+	// Куда встаёт фокус окна: поле с отказом, иначе первое поле, которое видно; полей нет — само окно, и
+	// Enter сразу после открытия ничего не нажмёт.
+	function кудаВстать(окно) {
+		var поля = Array.from(окно.querySelectorAll('.dialog__body :is(input:not([type="hidden"]), select, textarea)'))
+			.filter(function (поле) {
+				return !поле.disabled && !поле.closest('[hidden], details:not([open])')
+					&& (поле.type !== 'radio' || поле.checked);
 			});
-		}).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+		return поля.find(function (поле) { return поле.getAttribute('aria-invalid') === 'true'; }) || поля[0] || окно;
 	}
 
-	function вводВФорму(событие) {
-		var форма = событие.target && событие.target.form;
-		if (форма && форма.querySelector('[data-sub-preview]')) { отложитьМеста(форма); }
-	}
-
-	function пробовать(кнопка) {
-		var проба = кнопка.closest('[data-sub-trial]');
-		var форма = кнопка.form;
-		var итог = проба.querySelector('[data-sub-trial-result]');
-		if (!форма || !итог || typeof fetch !== 'function') { return false; }
-
-		кнопка.disabled = true;
-		итог.textContent = проба.getAttribute('data-sub-busy');
-		отправитьКусочек(проба.getAttribute('data-sub-trial'), поляФормы(форма, []))
-			.then(function (текст) { вставитьОтвет(итог, текст, проба.getAttribute('data-sub-failed')); },
-				function () { итог.textContent = проба.getAttribute('data-sub-failed'); })
-			.then(function () { кнопка.disabled = false; });
-		return true;
-	}
-
-	/* --- общая делегированная обработка событий --- */
-
-	document.addEventListener('click', function (событие) {
-		var цель = событие.target;
-		if (!цель || !цель.closest) { return; }
-
-		var копия = цель.closest('[data-copy]');
-		if (копия) { скопировать(копия); return; }
-
-		var закрытие = цель.closest('[data-close]');
-		if (закрытие) { закрытьТост(закрытие); return; }
-
-		var проба = цель.closest('[data-sub-trial] button');
-		if (проба) {
-			if (пробовать(проба)) { событие.preventDefault(); }
+	// выбор свой браузер узнаёт по autofocus; окно, которое страница принесла открытым, он уже открыл
+	document.addEventListener('beforetoggle', function (событие) {
+		var окно = событие.target;
+		if (событие.newState === 'open' && окно.matches('.hub-window')) {
+			[окно].concat(Array.from(окно.querySelectorAll('[autofocus]')))
+				.forEach(function (узел) { узел.removeAttribute('autofocus'); });
+			кудаВстать(окно).setAttribute('autofocus', '');
 		}
-	});
+	}, true);
+	document.querySelectorAll('.hub-window:modal').forEach(function (окно) { кудаВстать(окно).focus(); });
 
-	document.addEventListener('submit', function (событие) {
-		var форма = событие.target;
-		if (!форма || !форма.getAttribute || !форма.getAttribute('data-confirm')) { return; }
-		// data-confirm, который называет окно подтверждения кита, спрашивает кит своим окном
-		var окно = document.getElementById(форма.getAttribute('data-confirm'));
-		if (окно && окно.tagName === 'DIALOG') { return; }
-		if (!подтвердить(форма)) { событие.preventDefault(); }
-	});
+	var прежние = new WeakSet();
 
-	function запустить() {
-		следитьЗаФормами();
-		оживитьОтборы();
-		оживитьПодсказки();
-		оживитьМестаВидимые(document);
-		следитьЗаОкнами();
-		document.addEventListener('input', вводВФорму);
-		document.addEventListener('change', вводВФорму);
+	function удачи() {
+		return Array.from(document.querySelectorAll('[data-notice][role="status"]'))
+			.filter(function (узел) { return !прежние.has(узел); });
 	}
 
-	if (document.readyState === 'loading') {
-		document.addEventListener('DOMContentLoaded', запустить);
-	} else {
-		запустить();
-	}
+	удачи().forEach(function (узел) { прежние.add(узел); });
+
+	document.addEventListener('kit:update', function () {
+		удачи().forEach(function (узел) {
+			document.dispatchEvent(new CustomEvent('kit:snackbar', { detail: { text: узел.textContent.trim() } }));
+			узел.remove();
+		});
+	});
 })();

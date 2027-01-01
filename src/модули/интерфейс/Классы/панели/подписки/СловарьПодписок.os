@@ -12,6 +12,7 @@
 	КлючиДереваПолучателей(Словарь);
 	КлючиСводкиИРазделовФормы(Словарь);
 	КлючиПроверкиДоСохранения(Словарь);
+	КлючиДерева(Словарь);
 
 КонецПроцедуры
 
@@ -24,6 +25,7 @@
 		"Страница устарела: ничего не изменено. Обновите её и повторите действие.");
 	Словарь.Добавить("subscriptions.button.edit", "Изменить");
 	Словарь.Добавить("subscriptions.button.recipients", "Получатели");
+	Словарь.Добавить("subscriptions.entry.menu", "Действия с подпиской «%1»");
 	Словарь.Добавить("subscriptions.toggle.label", "Подписка «%1» включена");
 	Словарь.Добавить("subscriptions.fact.events", "события");
 	Словарь.Добавить("subscriptions.fact.recipients", "получатели");
@@ -229,8 +231,6 @@
 	Словарь.Добавить("subscriptions.recipients.brief.pools", "пулы: %1 из %2");
 	Словарь.Добавить("subscriptions.recipients.brief.picked.of", "выбранные: %1 из %2");
 	Словарь.Добавить("subscriptions.recipients.brief.picked.pools", "%1; выбранные: %2 в %3");
-	Словарь.Добавить("subscriptions.recipients.chip.pool", "Вернуть пул «%1»");
-	Словарь.Добавить("subscriptions.recipients.chip.drop", "Убрать «%1» из выбранных");
 	Словарь.Добавить("subscriptions.recipients.chip.more", "ещё %1");
 
 	Словарь.Добавить("subscriptions.recipients.amendment.all",
@@ -286,6 +286,35 @@
 	Словарь.Добавить("subscriptions.trial.ok", "✓ Пробное дошло: %1");
 	Словарь.Добавить("subscriptions.trial.failed", "✗ Пробное не дошло: %1");
 	Словарь.Добавить("subscriptions.live.failed", "Хаб не ответил — обновите страницу и попробуйте снова.");
+
+КонецПроцедуры
+
+// Дерево получателей: ветки с режимом, поиск и собранные правки.
+Процедура КлючиДерева(Словарь)
+
+	Словарь.Добавить("subscriptions.tree.more", "Показать ещё");
+	Словарь.Добавить("subscriptions.tree.shown", "Показано %1 из %2");
+	Словарь.Добавить("subscriptions.tree.search", "Найти в дереве");
+	Словарь.Добавить("subscriptions.tree.search.go", "Найти");
+	Словарь.Добавить("subscriptions.tree.found", "По запросу «%1» найдено: %2");
+	Словарь.Добавить("subscriptions.tree.found.none", "По запросу «%1» ничего не нашлось");
+	Словарь.Добавить("subscriptions.tree.found.cut", "Показано %1 из %2 — уточните запрос");
+	Словарь.Добавить("subscriptions.tree.found.on", "Включить найденные");
+	Словарь.Добавить("subscriptions.tree.found.off", "Снять найденные");
+	Словарь.Добавить("subscriptions.tree.mode", "Режим ветки «%1»");
+	Словарь.Добавить("subscriptions.tree.mode.all", "Все");
+	Словарь.Добавить("subscriptions.tree.mode.picked", "Выбранные");
+	Словарь.Добавить("subscriptions.tree.mode.none", "Никто");
+	Словарь.Добавить("subscriptions.tree.edits", "Правки");
+	Словарь.Добавить("subscriptions.tree.edit.on", "+ %1");
+	Словарь.Добавить("subscriptions.tree.edit.off", "− %1");
+	Словарь.Добавить("subscriptions.tree.edit.mode", "%1: %2");
+	Словарь.Добавить("subscriptions.tree.edit.undo", "Отменить правку «%1»");
+	Словарь.Добавить("subscriptions.tree.picked.drop", "Снять «%1»");
+	Словарь.Добавить("subscriptions.tree.picked.return", "Вернуть «%1»");
+	Словарь.Добавить("subscriptions.tree.picked.more", "ещё %1");
+	Словарь.Добавить("subscriptions.tree.changes", "Изменений: %1");
+	Словарь.Добавить("subscriptions.tree.changes.split", "(+%1 −%2)");
 
 КонецПроцедуры
 

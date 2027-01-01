@@ -47,6 +47,11 @@ jobs:
           opm install opm
           opm install -l
 
+      - name: Патчи библиотек
+        # Исправления чужих библиотек, не вышедшие выпуском (tools/патчи-библиотек/README.md): opm ставит
+        # выпуск без них. Не лёг патч — шаг красный.
+        run: tools/патчи-библиотек/наложить.sh
+
       - name: Настройка buildx
         uses: docker/setup-buildx-action@v3
 

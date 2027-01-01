@@ -272,6 +272,17 @@
 	Словарь.Добавить("settings.hub.storage.env.note", "Меняется переменными окружения");
 
 	// брендирование: образец шапки, логотип и иконка
+	Словарь.Добавить("settings.hub.branding.assets.replace", "Заменить");
+	Словарь.Добавить("settings.hub.branding.assets.send", "Отправить файл");
+	Словарь.Добавить("settings.hub.branding.assets.actions", "Действия: %1");
+	Словарь.Добавить("settings.hub.branding.assets.reset", "Вернуть стандартную");
+	Словарь.Добавить("settings.hub.branding.assets.reset.title", "Вернуть стандартную картинку: %1?");
+	Словарь.Добавить("settings.hub.branding.assets.reset.lead",
+		"Загруженная картинка удалится, на её место встанет стандартная.");
+	Словарь.Добавить("settings.hub.branding.assets.reset.ok", "Вернуть стандартную");
+	Словарь.Добавить("settings.hub.branding.preview.theme", "Тема образца");
+	Словарь.Добавить("settings.hub.branding.preview.light", "Светлая");
+	Словарь.Добавить("settings.hub.branding.preview.dark", "Тёмная");
 	Словарь.Добавить("settings.hub.branding.preview.title", "Так увидят посетители");
 	Словарь.Добавить("settings.hub.branding.preset.accent", "+ свой акцент");
 	Словарь.Добавить("settings.hub.branding.preview.button", "Кнопка акцента");
@@ -956,6 +967,17 @@
 		"Как часто хаб снимает записи отработавших фоновых заданий: сами они реестр"
 		+ " не покидают и занимают память процесса до перезапуска.");
 
+	Словарь.Добавить("settings.key.oshub-start-ready-wait-sec.label",
+		"Ожидание готовности после старта, секунд");
+	Словарь.Добавить("settings.key.oshub-start-ready-wait-sec.hint",
+		"Сколько задачи, отложенные до готовности хаба, её ждут. Не дождались —"
+		+ " до следующего запуска не исполняются.");
+	Словарь.Добавить("settings.key.oshub-start-release-bean-metadata.label",
+		"Освобождать память после старта");
+	Словарь.Добавить("settings.key.oshub-start-release-bean-metadata.hint",
+		"Когда хаб готов, он отпускает служебные таблицы, нужные только при запуске,"
+		+ " — процесс занимает меньше памяти.");
+
 	Словарь.Добавить("settings.key.oshub-incidents-max-per-object.label", "Причин на один объект");
 	Словарь.Добавить("settings.key.oshub-incidents-max-per-object.hint",
 		"Сколько разных причин неудач хаб помнит по одному объекту; всё сверх этого"
@@ -1088,6 +1110,7 @@
 	Словарь.Добавить("providers.list.empty", "Провайдеров входа пока нет.");
 
 	// запись реестра
+	Словарь.Добавить("providers.entry.menu", "Действия с провайдером «%1»");
 	Словарь.Добавить("providers.badge.kind", "%1 · %2");
 	Словарь.Добавить("providers.badge.oauth2", "OAuth2");
 	Словарь.Добавить("providers.badge.oidc", "OIDC");
@@ -1150,6 +1173,9 @@
 	Словарь.Добавить("providers.field.label.hint", "Текст кнопки на странице входа");
 	Словарь.Добавить("providers.field.icon", "Значок");
 	Словарь.Добавить("providers.icon.default", "По издателю");
+	Словарь.Добавить("providers.icon.search", "Найти значок");
+	Словарь.Добавить("providers.icon.found", "Найдено: %1");
+	Словарь.Добавить("providers.icon.brands", "Бренды");
 	Словарь.Добавить("providers.field.scope", "Области (scope)");
 	Словарь.Добавить("providers.field.scope.example", "пусто — прежние области");
 	Словарь.Добавить("providers.field.scope.help",
