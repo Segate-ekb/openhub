@@ -51,6 +51,11 @@ jobs:
           opm install opm
           opm install -l --dev
 
+      - name: Патчи библиотек
+        # Исправления чужих библиотек, не вышедшие выпуском (tools/патчи-библиотек/README.md): opm ставит
+        # выпуск без них. Не лёг патч — шаг красный.
+        run: tools/патчи-библиотек/наложить.sh
+
       - name: Установка OneUnit
         # Глобально, а не `-l`: scripts/смоук.sh зовёт oneunit из PATH.
         run: opm install oneunit@0.4.1
@@ -98,6 +103,11 @@ jobs:
         run: |
           opm install opm
           opm install -l --dev
+
+      - name: Патчи библиотек
+        # Исправления чужих библиотек, не вышедшие выпуском (tools/патчи-библиотек/README.md): opm ставит
+        # выпуск без них. Не лёг патч — шаг красный.
+        run: tools/патчи-библиотек/наложить.sh
 
       - name: Установка OneUnit
         run: opm install oneunit@0.4.1
